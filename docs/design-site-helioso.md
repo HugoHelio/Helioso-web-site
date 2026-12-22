@@ -418,7 +418,7 @@ Menu principal : **Orbit · Services · À propos · Contact** (le Learning Cent
 | 1 | Réparer : routage, 404, build de production, cache | Déc. 2026 | **Fait, en ligne le 22 déc.** (reste L1-10) |
 | 2 | Socle Eleventy, sans Bootstrap ni Font Awesome, images, mesure | Déc. 2026 | **Fait, en ligne le 22 déc.** (GoatCounter compris) |
 | 3 | Contenu : FR/EN, accueil, À propos, page Orbit, Learning Center, Fontainebleau Live | Avant le 1er févr. 2027 (mise en ligne d'Orbit, S3) | À faire |
-| 4 | Légal et vente : adresse, mentions, CGV, devis ; Stripe ensuite | Devis en févr. ; Stripe après S9 | **En cours** : pages légales en ligne, CGV et page devis codées (22 déc.) ; restent juriste, modèle de devis, Chorus Pro, Stripe (Q5) |
+| 4 | Légal et vente : adresse, mentions, CGV, devis ; Stripe ensuite | Devis en févr. ; Stripe après S9 | **En cours** : pages légales en ligne, CGV et page devis en ligne (22 déc.) ; restent juriste, modèle de devis, Chorus Pro, Stripe (Q5) |
 | 5 | Témoignages, page animateurs, espace client | 2e semestre 2027 | Idée |
 
 ### 11.2 Le backlog
@@ -464,9 +464,9 @@ Menu principal : **Orbit · Services · À propos · Contact** (le Learning Cent
 | L3-8 | Grille à la place du carrousel, `<a>` boutons, séparateurs retirés | ✅ codé | A1, A2, C6 |
 | L3-9 | Vérifier le débordement horizontal sur mobile (texte coupé à droite sur les captures à 390 px, avant comme après le lot 2 ; peut venir de la largeur minimale de Chrome en mode capture) | ✅ nouveau visuel vérifié à 500 px, sans débordement | Constat du lot 2 |
 | L4-1 | Choisir l'adresse publique | ✅ | Q8 : adresse personnelle, seulement sur les pages et documents légaux |
-| L4-2 | Mentions légales, confidentialité, CGV (FR/EN) ; relecture juriste avec la licence d'Orbit | 🔄 conditions d'utilisation, confidentialité et mentions légales en ligne (22 déc.) ; CGV codées (22 déc., `/cgv`, `/en/terms-of-sale`) ; reste la relecture juriste (CGV, licence d'Orbit ; droit applicable pour Helioso Singapour). Engagement à tenir : supprimer les messages de contact (Formspree et boîte mail) 3 ans après le dernier échange | C2 ; après L4-1 |
+| L4-2 | Mentions légales, confidentialité, CGV (FR/EN) ; relecture juriste avec la licence d'Orbit | 🔄 conditions d'utilisation, confidentialité et mentions légales en ligne (22 déc.) ; CGV en ligne (22 déc., `/cgv`, `/en/terms-of-sale`) ; reste la relecture juriste (CGV, licence d'Orbit ; droit applicable pour Helioso Singapour). Engagement à tenir : supprimer les messages de contact (Formspree et boîte mail) 3 ans après le dernier échange | C2 ; après L4-1 |
 | L4-3 | Formulaire : objet, mention RGPD, anti-spam, erreurs dans la page | ✅ objet, mention, champ anti-spam de Formspree faits (lot 3) ; page de confidentialité faite (22 déc.) ; formulaire testé par l'utilisateur (22 déc.) : les messages arrivent ; erreur affichée dans la page (22 déc., avec la page devis) | A4 |
-| L4-4 | Parcours « Demander un devis » | 🔧 | Page `/devis` et `/en/quote` codée le 22 déc. ; à mettre en ligne. Les demandes arrivent sur contact@helioso.com (Formspree, objet « Demande de devis ») |
+| L4-4 | Parcours « Demander un devis » | ✅ | Page `/devis` et `/en/quote` en ligne le 22 déc. (devis sous 3 jours ouvrés). Les demandes arrivent sur contact@helioso.com (Formspree, objet « Demande de devis ») |
 | L4-7 | **Modèle de devis et de facture** (numérotation, mentions obligatoires : vendeur, SIREN, adresse, client, date, validité 3 mois, lignes, total, « TVA non applicable, art. 293 B du CGI », conditions de paiement, pénalités et indemnité de 40 €, renvoi aux CGV) ; version Helioso Singapour | ⏳ | Outil à choisir : Stripe Invoicing (déjà prévu, L4-5) ou un modèle à part ; aucune donnée client dans le dépôt |
 | L4-8 | Compte **Chorus Pro** (fournisseur) pour facturer les établissements publics | 👤 | Avant la première facture publique |
 | L4-5 | Stripe : Payment Links et Invoicing, mention art. 293 B | ⏳ | Après S9 (Q5) |
