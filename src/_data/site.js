@@ -9,9 +9,9 @@ module.exports = {
   // Mettre ici le sous-domaine créé sur goatcounter.com (« helioso » pour helioso.goatcounter.com).
   // Vide = aucun script chargé.
   goatcounter: 'helioso',
-  // Pages légales provisoires (celles du Learning Center), jusqu'aux pages du lot 4.
-  termsUrl: 'https://hlc.helioso.com/TermsofUse/index.html',
-  privacyUrl: 'https://hlc.helioso.com/PrivacyPolicy/index.html',
+  // Identité de l'éditeur (pages légales). Pas d'adresse postale ici : elle n'ira que dans les mentions légales.
+  publisher: 'Hugues Ricour, entrepreneur individuel',
+  siren: '933 662 553',
   // Adresse de contact publique (renvoie vers la boîte professionnelle de l'utilisateur).
   email: 'contact@helioso.com',
   linkedin: {

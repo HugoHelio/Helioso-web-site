@@ -35,7 +35,7 @@ module.exports = function (eleventyConfig) {
   // Les deux arborescences sont symétriques : /services <-> /en/services, / <-> /en.
   // Ces filtres prennent une adresse publique (après cleanUrl) et donnent celle de l'autre langue.
   // Pages dont l'adresse change d'une langue à l'autre (les autres gardent le même nom, préfixé par /en).
-  const enNames = { '/a-propos': '/en/about' };
+  const enNames = { '/a-propos': '/en/about', '/conditions-utilisation': '/en/terms', '/confidentialite': '/en/privacy' };
   const frNames = Object.fromEntries(Object.entries(enNames).map(([fr, en]) => [en, fr]));
   const toEn = (url) => (url === '/' ? '/en' : url.startsWith('/en/') || url === '/en' ? url : enNames[url] || `/en${url}`);
   const toFr = (url) => (url === '/en' ? '/' : frNames[url] || (url.startsWith('/en/') ? url.slice(3) : url));
@@ -44,7 +44,8 @@ module.exports = function (eleventyConfig) {
 
   // Date du jour (AAAA-MM-JJ) et année, pour le sitemap et le pied de page
   eleventyConfig.addFilter('isoDate', (date) => new Date(date).toISOString().slice(0, 10));
-  eleventyConfig.addShortcode('year', () => String(new Date().getFullYear()));
+  // Année du « © » : 2027 au minimum (année de lancement de l'offre, décision de l'utilisateur), puis l'année en cours.
+  eleventyConfig.addShortcode('year', () => String(Math.max(new Date().getFullYear(), 2027)));
 
   // Serveur de développement : mêmes adresses qu'en ligne (/services sert services.html),
   // comme le fait Firebase avec cleanUrls.

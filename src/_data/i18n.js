@@ -13,7 +13,8 @@ module.exports = {
     switchLabel: 'English version',
     terms: "Conditions d'utilisation",
     privacy: 'Confidentialité',
-    legalSuffix: '',
+    termsUrl: '/conditions-utilisation',
+    privacyUrl: '/confidentialite',
   },
   en: {
     locale: 'en_US',
@@ -27,6 +28,7 @@ module.exports = {
     switchLabel: 'Version française',
     terms: 'Terms of use',
     privacy: 'Privacy policy',
-    legalSuffix: '#en',
+    termsUrl: '/en/terms',
+    privacyUrl: '/en/privacy',
   },
 };

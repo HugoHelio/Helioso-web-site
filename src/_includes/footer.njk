@@ -1,5 +1,4 @@
-{#- Pied de page commun, en français ou en anglais. Mentions légales et CGV : lot 4 ; d'ici là, les conditions
-    et la politique de confidentialité restent celles du Learning Center (hlc.helioso.com). -#}
+{#- Pied de page commun, en français ou en anglais. Mentions légales et CGV : lot 4. -#}
 {%- set t = i18n[lang or site.lang] -%}
 <footer class="pied">
   <div class="cadre">
@@ -12,8 +11,8 @@
       <li><a href="{{ t.prefix }}/contact">{{ t.nav.contact }}</a></li>
       <li><a href="{{ site.linkedin.helioso }}">LinkedIn</a></li>
       <li><a href="https://fontainebleaulive.fr">Fontainebleau Live</a></li>
-      <li><a href="{{ site.termsUrl }}{{ t.legalSuffix }}">{{ t.terms }}</a></li>
-      <li><a href="{{ site.privacyUrl }}{{ t.legalSuffix }}">{{ t.privacy }}</a></li>
+      <li><a href="{{ t.termsUrl }}">{{ t.terms }}</a></li>
+      <li><a href="{{ t.privacyUrl }}">{{ t.privacy }}</a></li>
     </ul>
   </div>
 </footer>
