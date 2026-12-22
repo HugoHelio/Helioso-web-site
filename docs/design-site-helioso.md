@@ -332,7 +332,7 @@ Menu principal : **Orbit · Services · À propos · Contact** (le Learning Cent
 | Q4 | Identité : « Helioso » ou « Helioso Consulting » ? | « Helioso » | **Tranché le 22 déc. : « Helioso »** (l'activité dépasse le conseil) |
 | Q5 | Paiement en ligne dès février, ou devis seulement jusqu'à la validation des prix (S9) ? | Devis seulement en février, Stripe ensuite | Ouvert (Stripe retenu comme outil) |
 | Q6 | Publier un chiffre d'audience de Fontainebleau Live ? | Oui si l'ordre de grandeur est stable | Ouvert |
-| Q7 | Hébergement d'orbit.helioso.com : Firebase (même projet) ou GitHub Pages ? | Firebase, pour ajouter les fonctions de licence plus tard | Ouvert |
+| Q7 | Hébergement d'orbit.helioso.com : Firebase (même projet) ou GitHub Pages ? | Firebase, pour ajouter les fonctions de licence plus tard | **Tranché le 22 déc. : Firebase** (site `helioso-orbit`, projet `helioso-virtual-center`) |
 | Q8 | Adresse publique : domiciliation commerciale, siège, ou ville seulement ? (§6.4) | Domiciliation commerciale avant la première vente | **Tranché le 22 déc. : adresse personnelle**, seulement sur les pages et documents légaux |
 | Q9 | Réserver helioso.fr ? (§6.5) | Oui, en redirection vers helioso.com | **Tranché le 22 déc. : oui**, réserver puis rediriger |
 | Q10 | Page Services : la garder ? Elle porte les thèmes du conseil (design thinking, mécaniques de rétention, engagement, excellence opérationnelle, transformation digitale) que l'accueil résume | La garder, en français, comme page détaillée des trois offres ; l'accueil cite les thèmes en une ligne | **Tranché le 22 déc. : recommandation retenue** |
@@ -418,7 +418,7 @@ Menu principal : **Orbit · Services · À propos · Contact** (le Learning Cent
 | 0 | Audit, CLAUDE.md, document de design | 22 déc. 2026 | Fait |
 | 1 | Réparer : routage, 404, build de production, cache | Déc. 2026 | **Fait, en ligne le 22 déc.** (reste L1-10) |
 | 2 | Socle Eleventy, sans Bootstrap ni Font Awesome, images, mesure | Déc. 2026 | **Fait, en ligne le 22 déc.** (GoatCounter compris) |
-| 3 | Contenu : FR/EN, accueil, À propos, page Orbit, Learning Center, Fontainebleau Live | Avant le 1er févr. 2027 (mise en ligne d'Orbit, S3) | À faire |
+| 3 | Contenu : FR/EN, accueil, À propos, page Orbit, Learning Center, Fontainebleau Live | Avant le 1er févr. 2027 (mise en ligne d'Orbit, S3) | **Fait, en ligne le 22 déc.** (page `/orbit` gardée en idée, L3-7) |
 | 4 | Légal et vente : adresse, mentions, CGV, devis ; Stripe ensuite | Devis en févr. ; Stripe après S9 | **En cours** : pages légales en ligne, CGV et page devis en ligne (22 déc.) ; restent juriste, modèle de devis, Chorus Pro, Stripe (Q5) |
 | 5 | Témoignages, page animateurs, espace client | 2e semestre 2027 | Idée |
 
@@ -438,7 +438,7 @@ Menu principal : **Orbit · Services · À propos · Contact** (le Learning Cent
 | L1-8 | `npm run test-hosting` : 16 vérifications de `firebase.json` en local | ✅ | Contourne le bug Windows de l'émulateur |
 | L1-9 | Mise en ligne du lot 1 (`firebase login --reauth`, puis `npm run deploy`) | ✅ | 22 déc. ; vérifié en ligne : 4 pages en 200, 8 redirections 301, 404, cache et en-têtes conformes |
 | L1-10 | Google Search Console : propriété **Domaine** `helioso.com` | ✅ | Validée le 22 déc. par enregistrement TXT chez GoDaddy (couvre www, hlc, orbit) |
-| L1-11 | Dans Search Console : envoyer `sitemap.xml`, demander l'indexation de `/services`, `/learning-center`, `/contact` | 👤 | Puis suivre le rapport « Pages » sous 1 à 3 jours |
+| L1-11 | Dans Search Console : envoyer `sitemap.xml`, demander l'indexation de `/services`, `/learning-center`, `/contact` | ✅ | Sitemap relu par Google : 16 pages (22 déc., constaté par l'utilisateur) |
 | L2-1 | Migration vers Eleventy : gabarits d'en-tête et de pied de page, une page = un fichier, sitemap généré | ✅ | Remplace webpack |
 | L2-2 | Retirer Bootstrap CSS et Font Awesome : feuille de style courte, icônes SVG locales | ✅ | T7 ; accueil : 1,2 Mo → 46 Ko hors images |
 | L2-3 | Ménage des images : doublons, fichiers `~`, inutilisées, AVIF, `width`/`height` | ✅ | T8 ; 14 Mo → 1,2 Mo. Pas de `<picture>` de repli : AVIF est lu par tous les navigateurs récents |
@@ -447,10 +447,10 @@ Menu principal : **Orbit · Services · À propos · Contact** (le Learning Cent
 | L2-6 | `README.md` et `LICENSE.txt` à jour | ✅ | T9 |
 | L2-7 | Mise en ligne du lot 2 (`npm run deploy`, build + 17 vérifications + envoi) | ✅ | 22 déc. ; vérifié en ligne : pages, 301, 404, CSS/JS versionnés en cache un an, images, rendu |
 | L3-1 | Structure FR (`/`) et EN (`/en`), `hreflang`, sélecteur de langue | ✅ en ligne | Q2 |
-| L3-2 | Nouvel accueil en 5 blocs, plus Services, Learning Center et Contact au même visuel, en français | ✅ codé, pas encore en ligne | C4, C5, C6 ; maquettes validées le 22 déc. |
+| L3-2 | Nouvel accueil en 5 blocs, plus Services, Learning Center et Contact au même visuel, en français | ✅ en ligne | C4, C5, C6 ; maquettes validées le 22 déc. |
 | L3-3 | `<h1>` visibles, titres et descriptions, Open Graph, données structurées | ✅ `<h1>`, titres, descriptions, Open Graph, images de partage, données structurées | S2, S3, S4 |
-| L3-4 | Retirer SpacePlan ; page Learning Center qui présente Orbit en détail (catalogue au 2ᵉ jeu) | ✅ codé ; reste à rediriger hlc.helioso.com plus tard | C1, Q3, Q11 |
-| L3-5 | Identité « Helioso » partout, plus « Singapore – Paris » | ✅ codé | C3, Q4 |
+| L3-4 | Retirer SpacePlan ; page Learning Center qui présente Orbit en détail (catalogue au 2ᵉ jeu) | ✅ en ligne ; hlc.helioso.com redirigé (O-4), SpacePlan en archive (O-8) | C1, Q3, Q11 |
+| L3-5 | Identité « Helioso » partout, plus « Singapore – Paris » | ✅ en ligne | C3, Q4 |
 | L3-6 | Page À propos et bloc « Nos projets » (Fontainebleau Live) | ✅ « Nos projets » (accueil, pied de page) ; page À propos `/a-propos` et `/en/about` | §7, Q6 |
 | L3-7 | Page `/orbit` : promesse, démo, chapitre gratuit, devis | 💡 | La page Nos jeux (`/learning-center`) joue ce rôle tant qu'il n'y a qu'un jeu (Q11) |
 | O-1 | Orbit en ligne : site Firebase `helioso-orbit` (projet `helioso-virtual-center`), dossier préparé par `hebergement/preparer.js` du dépôt Orbit | ✅ | 22 déc. : https://helioso-orbit.web.app |
@@ -462,7 +462,7 @@ Menu principal : **Orbit · Services · À propos · Contact** (le Learning Cent
 | O-5 | Avis de la bêta (bouton dans le jeu → contact@helioso.com) : vérifier la réception du premier avis | ⏳ | Formspree, même formulaire que le site |
 | O-6 | Fin de la bêta : code de licence, cadenas après le cycle 2, texte du site (« Bêta ouverte » → licence) | 💡 | Avec L4-4 à L4-6 |
 | O-7 | La fiche de l'animateur sur le site (page Nos jeux) | 💡 | Demandé côté Orbit (P3) |
-| L3-8 | Grille à la place du carrousel, `<a>` boutons, séparateurs retirés | ✅ codé | A1, A2, C6 |
+| L3-8 | Grille à la place du carrousel, `<a>` boutons, séparateurs retirés | ✅ en ligne | A1, A2, C6 |
 | L3-9 | Vérifier le débordement horizontal sur mobile (texte coupé à droite sur les captures à 390 px, avant comme après le lot 2 ; peut venir de la largeur minimale de Chrome en mode capture) | ✅ nouveau visuel vérifié à 500 px, sans débordement | Constat du lot 2 |
 | L4-1 | Choisir l'adresse publique | ✅ | Q8 : adresse personnelle, seulement sur les pages et documents légaux |
 | L4-2 | Mentions légales, confidentialité, CGV (FR/EN) ; relecture juriste avec la licence d'Orbit | 🔄 conditions d'utilisation, confidentialité et mentions légales en ligne (22 déc.) ; CGV en ligne (22 déc., `/cgv`, `/en/terms-of-sale`) ; reste la relecture juriste (CGV, licence d'Orbit ; droit applicable pour Helioso Singapour). Engagement à tenir : supprimer les messages de contact (Formspree et boîte mail) 3 ans après le dernier échange | C2 ; après L4-1 |
