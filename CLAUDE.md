@@ -36,7 +36,7 @@ L'utilisateur prépare aussi le projet en discussion avec Claude (chat), que Cla
 | `src/404.njk`, `src/sitemap.njk`, `src/robots.txt` | 404 (`noindex`), sitemap généré depuis les pages, robots |
 | `src/assets/css/style.css` | La seule feuille de style (sans Bootstrap) : variables, base, en-tête, cartes, puis les blocs (accroche, Orbit, Services, Contact), pied de page |
 | `src/assets/js/main.js` | Le seul script : formulaire de contact (Formspree), événement GoatCounter |
-| `src/assets/img/` | Images utilisées seulement, en AVIF, noms sans espaces ; `brand/LogoNew_Helioso_v1.png` est le logo source |
+| `src/assets/img/` | Images utilisées seulement (images de partage en JPEG dans `partage/`, produites depuis `design/partage/partage.html` ; une page en choisit une par `ogImage` / `ogImageAlt`), en AVIF, noms sans espaces ; `brand/LogoNew_Helioso_v1.png` est le logo source |
 | `firebase.json` | Hébergement : `cleanUrls`, redirections 301 des anciennes adresses, cache (CSS/JS un an car versionnés, images 7 jours, pages 5 min), en-têtes de sécurité, **aucune réécriture** |
 | `scripts/test-hosting.js` | Vérifie `firebase.json` sur `dist/` en local |
 | `dist/` | Généré, ignoré par git, **ne jamais l'éditer à la main** |

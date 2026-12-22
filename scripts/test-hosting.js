@@ -57,6 +57,7 @@ const checks = [
   ['/assets/css/style.css', 200],
   ['/assets/js/main.js', 200],
   ['/assets/img/presentation/equipe.avif', 200],
+  ['/assets/img/partage/helioso-fr.jpg', 200],
 ];
 
 const PORT = 5180;

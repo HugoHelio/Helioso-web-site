@@ -22,6 +22,12 @@
   <meta property="og:title" content="{{ ogTitle or title }}">
   <meta property="og:description" content="{{ description }}">
   <meta property="og:url" content="{{ site.url }}{{ here }}">
+  {#- Image de partage : celle de la page (ogImage dans le front matter), sinon celle d'Helioso dans la langue de la page. -#}
+  <meta property="og:image" content="{{ site.url }}{{ ogImage or ('/assets/img/partage/helioso-' + (lang or site.lang) + '.jpg') }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{ ogImageAlt or t.ogImageAlt }}">
+  <meta name="twitter:card" content="summary_large_image">
 {%- endif %}
   <link rel="icon" href="/assets/img/brand/fav.png">
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | versioned }}">

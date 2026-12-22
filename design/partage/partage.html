@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<!-- Modèle des images de partage (Open Graph : LinkedIn, Facebook, messageries), 1200 × 630.
+     Pas une page du site : on l'ouvre avec Chrome sans interface pour produire les JPEG de src/assets/img/partage/.
+     Variantes : ?v=helioso-fr, helioso-en, orbit-fr, orbit-en. Commande : voir docs/design-site-helioso.md (L3-3). -->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<style>
+  :root { --orange: #ff6a1f; --anthracite: #2b2b2b; --texte: #3d3d3d; --fond-doux: #f6f4f1;
+          --orbit-nuit: #0d2329; --orbit-sarcelle: #23c2aa; --orbit-ambre: #fbab00;
+          --police: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; font-family: var(--police); }
+  .carte { display: grid; grid-template-columns: 1fr 430px; width: 1200px; height: 630px; background: #fff; }
+  .texte { padding: 56px 40px 48px 72px; display: flex; flex-direction: column; }
+  .marque { display: flex; align-items: center; gap: 16px; font-weight: 800; letter-spacing: .14em; font-size: 26px; color: var(--anthracite); }
+  .marque img { width: 64px; height: 64px; }
+  .surtitre { display: flex; align-items: center; gap: 14px; margin: auto 0 22px; text-transform: uppercase;
+              letter-spacing: .12em; font-size: 19px; font-weight: 700; color: var(--anthracite); }
+  .surtitre::before { content: ""; width: 38px; height: 4px; border-radius: 2px; background: var(--orange); }
+  h1 { margin: 0; font-size: 62px; line-height: 1.08; letter-spacing: -.01em; color: var(--anthracite); }
+  h1 em { font-style: normal; color: var(--orange); }
+  .url { margin-top: auto; font-size: 22px; font-weight: 600; color: var(--texte); }
+  .visuel { background: var(--fond-doux) center / cover no-repeat; }
+
+  /* Orbit */
+  .orbit .carte { background: var(--orbit-nuit); grid-template-columns: 1fr 560px; }
+  .orbit .marque { color: #fff; letter-spacing: 0; font-size: 30px; font-weight: 700; }
+  .orbit .marque svg { width: 84px; height: 70px; }
+  .orbit .surtitre { color: #cfe3e6; }
+  .orbit .surtitre::before { background: var(--orbit-sarcelle); }
+  .orbit h1 { color: #fff; font-size: 54px; }
+  .orbit h1 em { color: var(--orbit-ambre); }
+  .orbit .url { color: #93aeb2; }
+  .orbit .visuel { background: none; display: flex; align-items: center; padding-right: 0; }
+  .orbit .visuel img { width: 640px; max-width: none; border-radius: 14px 0 0 14px; box-shadow: 0 20px 60px rgba(0,0,0,.5); }
+  .halo { fill: var(--orbit-ambre); opacity: .25; } .sun { fill: var(--orbit-ambre); }
+  .tr { fill: none; stroke: #cfe3e6; stroke-width: 1.6; } .pl { fill: var(--orbit-nuit); stroke: #cfe3e6; stroke-width: 1.4; }
+  .on { fill: var(--orbit-sarcelle); }
+</style>
+</head>
+<body>
+<div class="carte">
+  <div class="texte">
+    <div class="marque" id="marque"></div>
+    <p class="surtitre" id="surtitre"></p>
+    <h1 id="titre"></h1>
+    <p class="url" id="url"></p>
+  </div>
+  <div class="visuel" id="visuel"></div>
+</div>
+<script>
+  const img = '../../src/assets/img/';
+  const logoHelioso = `<img src="${img}brand/LogoNew_Helioso_v1.png" alt="">HELIOSO`;
+  const logoOrbit = `<svg viewBox="-6 0 76 64"><circle cx="32" cy="32" r="12" class="halo"/><g transform="rotate(-20 32 32)"><path d="M-1.0,32.0A33,15 0 0 1 65.0,32.0" class="tr"/><circle cx="15.5" cy="19.0" r="2.8" class="pl"/><circle cx="65.0" cy="32.0" r="2.8" class="pl"/><circle cx="48.5" cy="19.0" r="2.8" class="pl"/><circle cx="32" cy="32" r="8.5" class="sun"/><path d="M65.0,32.0A33,15 0 0 1 -1.0,32.0" class="tr"/><circle cx="48.5" cy="45.0" r="4.6" class="on"/><circle cx="15.5" cy="45.0" r="3.8" class="pl"/><circle cx="-1.0" cy="32.0" r="3.8" class="pl"/></g></svg>Helioso Orbit`;
+  const variantes = {
+    'helioso-fr': { marque: logoHelioso, surtitre: 'Business games · Formation · Conseil',
+      titre: 'Faire grandir les équipes, <em>par le jeu</em> et le numérique.', url: 'helioso.com',
+      photo: 'presentation/equipe.avif' },
+    'helioso-en': { marque: logoHelioso, surtitre: 'Business games · Training · Consulting',
+      titre: 'Helping teams grow, <em>through play</em> and digital.', url: 'helioso.com/en',
+      photo: 'presentation/equipe.avif' },
+    'orbit-fr': { orbit: true, marque: logoOrbit, surtitre: 'Le business game d\u2019Helioso',
+      titre: 'Piloter une équipe d\u2019humains et d\u2019<em>agents IA</em>, en trois heures.', url: 'helioso.com/learning-center',
+      capture: 'presentation/orbit-accueil.avif' },
+    'orbit-en': { orbit: true, marque: logoOrbit, surtitre: 'Helioso\u2019s business game',
+      titre: 'Lead a team of humans and <em>AI agents</em>, in three hours.', url: 'helioso.com/en/learning-center',
+      capture: 'presentation/orbit-accueil-en.avif' },
+  };
+  const v = variantes[new URLSearchParams(location.search).get('v')] || variantes['helioso-fr'];
+  if (v.orbit) document.body.classList.add('orbit');
+  for (const k of ['marque', 'surtitre', 'titre', 'url']) document.getElementById(k).innerHTML = v[k];
+  const visuel = document.getElementById('visuel');
+  if (v.photo) visuel.style.backgroundImage = `url(${img}${v.photo})`;
+  if (v.capture) visuel.innerHTML = `<img src="${img}${v.capture}" alt="">`;
+</script>
+</body>
+</html>
