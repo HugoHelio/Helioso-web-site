@@ -1,3 +1,5 @@
+{%- set t = i18n[lang or site.lang] -%}
+{%- set here = page.url | cleanUrl -%}
 <!DOCTYPE html>
 <html lang="{{ lang or site.lang }}">
 <head>
@@ -9,13 +11,17 @@
 {%- if noindex %}
   <meta name="robots" content="noindex">
 {%- else %}
-  <link rel="canonical" href="{{ site.url }}{{ page.url | cleanUrl }}">
+  <link rel="canonical" href="{{ site.url }}{{ here }}">
+  <link rel="alternate" hreflang="fr" href="{{ site.url }}{{ here | toFr }}">
+  <link rel="alternate" hreflang="en" href="{{ site.url }}{{ here | toEn }}">
+  <link rel="alternate" hreflang="x-default" href="{{ site.url }}{{ here | toFr }}">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="{{ site.name }}">
-  <meta property="og:locale" content="{{ site.locale }}">
+  <meta property="og:locale" content="{{ t.locale }}">
+  <meta property="og:locale:alternate" content="{{ i18n[t.switchTo].locale }}">
   <meta property="og:title" content="{{ ogTitle or title }}">
   <meta property="og:description" content="{{ description }}">
-  <meta property="og:url" content="{{ site.url }}{{ page.url | cleanUrl }}">
+  <meta property="og:url" content="{{ site.url }}{{ here }}">
 {%- endif %}
   <link rel="icon" href="/assets/img/brand/fav.png">
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | versioned }}">

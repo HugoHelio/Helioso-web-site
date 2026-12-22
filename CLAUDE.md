@@ -23,14 +23,16 @@ L'utilisateur prépare aussi le projet en discussion avec Claude (chat), que Cla
 
 | Élément | Rôle |
 |---|---|
-| `eleventy.config.js` | Configuration : dossiers, copies, filtres `versioned` (empreinte `?v=` des CSS/JS) et `cleanUrl`, serveur de développement avec les adresses propres |
+| `eleventy.config.js` | Configuration : dossiers, copies, filtres `versioned` (empreinte `?v=` des CSS/JS), `cleanUrl`, `toEn` / `toFr` (adresse de la page dans l'autre langue), serveur de développement avec les adresses propres |
 | `src/_includes/layouts/base.njk` | Gabarit commun : `<head>` (titre, description, canonical, CSS, GoatCounter), en-tête, `<main>`, pied de page, script |
 | `src/_includes/header.njk`, `footer.njk` | En-tête (menu Nos jeux · Services · À propos · Contact, lien actif via la variable `nav` de la page) et pied de page : **un seul endroit à modifier** |
 | `src/_includes/logo-orbit.njk` | Le logo d'Helioso Orbit en SVG (couleurs par les classes `.logo-orbit …` de la feuille de style) |
 | `src/_includes/icons.njk` | Sprite SVG : Bootstrap Icons et Font Awesome Free (`<svg class="fa"><use href="#fa-rocket"/></svg>`). Pour une nouvelle icône, ajouter son `<symbol>` ici |
 | `src/_data/site.js` | Données communes : nom, URL, langue (`fr`), liens légaux provisoires, GoatCounter (`helioso`, tableau de bord https://helioso.goatcounter.com ; vide = désactivé), liens LinkedIn |
 | `src/src.11tydata.json` | Toutes les pages utilisent `layouts/base.njk` |
-| `src/index.njk`, `services.njk`, `learning-center.njk`, `contact.njk` | Les pages : front matter (`title`, `description`, `permalink`, `nav`) puis le HTML propre à la page |
+| `src/index.njk`, `services.njk`, `learning-center.njk`, `contact.njk` | Les pages en français : front matter (`title`, `description`, `permalink`, `nav`) puis le HTML propre à la page |
+| `src/en/` | Les mêmes pages en anglais (`lang: en` par `en.11tydata.json`) : accueil `permalink: en.html` (servi à `/en`), autres `en/<nom>.html` |
+| `src/_data/i18n.js` | Textes de l'en-tête et du pied de page en français et en anglais |
 | `src/404.njk`, `src/sitemap.njk`, `src/robots.txt` | 404 (`noindex`), sitemap généré depuis les pages, robots |
 | `src/assets/css/style.css` | La seule feuille de style (sans Bootstrap) : variables, base, en-tête, cartes, puis les blocs (accroche, Orbit, Services, Contact), pied de page |
 | `src/assets/js/main.js` | Le seul script : formulaire de contact (Formspree), événement GoatCounter |
@@ -39,7 +41,7 @@ L'utilisateur prépare aussi le projet en discussion avec Claude (chat), que Cla
 | `scripts/test-hosting.js` | Vérifie `firebase.json` sur `dist/` en local |
 | `dist/` | Généré, ignoré par git, **ne jamais l'éditer à la main** |
 
-Une nouvelle page = un fichier `src/<nom>.njk` avec `permalink: <nom>.html` : elle est servie à `/<nom>`, entre seule dans le sitemap et reçoit sa `canonical`. Une page renommée = une redirection 301 dans `firebase.json`.
+Une nouvelle page = un fichier `src/<nom>.njk` avec `permalink: <nom>.html` **et sa traduction `src/en/<nom>.njk`** avec `permalink: en/<nom>.html` : elles sont servies à `/<nom>` et `/en/<nom>`, entrent seules dans le sitemap et reçoivent leur `canonical`, leurs `hreflang` et le sélecteur de langue. Les deux arborescences doivent rester symétriques. Une page renommée = une redirection 301 dans `firebase.json`.
 
 ## Commandes
 

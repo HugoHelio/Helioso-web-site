@@ -30,7 +30,8 @@ function initContactForm() {
       }
       if (thankYou) thankYou.hidden = false;
     } catch (error) {
-      alert("Le message n'a pas pu être envoyé. Merci de réessayer dans un instant.");
+      // Le texte vient de la page (data-error), donc dans sa langue
+      alert(form.dataset.error || "Le message n'a pas pu être envoyé. Merci de réessayer dans un instant.");
     } finally {
       if (button) button.disabled = false;
     }

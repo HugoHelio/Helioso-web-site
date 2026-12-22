@@ -31,6 +31,14 @@ module.exports = function (eleventyConfig) {
   // Adresse publique d'une page : /services.html -> /services, /index.html -> /
   eleventyConfig.addFilter('cleanUrl', (url) => url.replace(/index\.html$/, '').replace(/\.html$/, ''));
 
+  // Langues (lot 3) : le français à la racine, l'anglais sous /en (accueil anglais : en.html, servi à /en).
+  // Les deux arborescences sont symétriques : /services <-> /en/services, / <-> /en.
+  // Ces filtres prennent une adresse publique (après cleanUrl) et donnent celle de l'autre langue.
+  const toEn = (url) => (url === '/' ? '/en' : url.startsWith('/en/') || url === '/en' ? url : `/en${url}`);
+  const toFr = (url) => (url === '/en' ? '/' : url.startsWith('/en/') ? url.slice(3) : url);
+  eleventyConfig.addFilter('toEn', toEn);
+  eleventyConfig.addFilter('toFr', toFr);
+
   // Date du jour (AAAA-MM-JJ) et année, pour le sitemap et le pied de page
   eleventyConfig.addFilter('isoDate', (date) => new Date(date).toISOString().slice(0, 10));
   eleventyConfig.addShortcode('year', () => String(new Date().getFullYear()));

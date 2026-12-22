@@ -5,7 +5,6 @@ module.exports = {
   author: 'Hugues Ricour',
   // Langue des pages : français d'abord (lot 3) ; l'anglais viendra sous /en/.
   lang: 'fr',
-  locale: 'fr_FR',
   // Mesure d'audience GoatCounter (sans cookie, donc sans bandeau de consentement).
   // Mettre ici le sous-domaine créé sur goatcounter.com (« helioso » pour helioso.goatcounter.com).
   // Vide = aucun script chargé.

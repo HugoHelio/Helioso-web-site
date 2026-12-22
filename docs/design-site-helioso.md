@@ -374,6 +374,10 @@ Menu principal : **Orbit · Services · À propos · Contact** (le Learning Cent
 | 2026-12-22 | Police système (`system-ui`) plutôt qu'Inter (§8) | Aucune police à charger ; l'aspect validé sur les maquettes |
 | 2026-12-22 | Nos jeux : seul le scénario **« Média local »** est annoncé ; « Industrie » retiré | Décision de l'utilisateur : Média local se fera, Industrie est incertain |
 | 2026-12-22 | `npm run build` vide `dist/` avant de le régénérer ; originaux des images dans `design/sources/`, hors de Git | Des fichiers retirés (images, maquettes) restaient dans `dist/` et seraient partis en ligne |
+| 2026-12-22 | **Lot 3 en ligne** (version française), vérifié sur www.helioso.com | — |
+| 2026-12-22 | **Version anglaise** : `/en`, `/en/services`, `/en/learning-center`, `/en/contact` ; `hreflang` fr / en / x-default (le français) ; sélecteur FR / EN vers la même page ; textes communs dans `src/_data/i18n.js` | Arborescences symétriques : une page = deux fichiers ; l'accueil anglais est `en.html` pour être servi à `/en` sans barre finale |
+| 2026-12-22 | Anglais : captures d'Orbit prises dans la version anglaise du jeu (`orbit-plateau-en.avif`, `orbit-accueil-en.avif`, via `?langue=en`), Chorus Pro présenté comme réservé aux établissements publics français ; même formulaire Formspree avec un champ caché `language=en` | Demande de l'utilisateur : pas de captures en français sur le site anglais ; Chorus Pro ne parle pas à un lecteur étranger |
+| 2026-12-22 | **Version anglaise en ligne** (`/en`, `/en/services`, `/en/learning-center`, `/en/contact`) | — |
 
 ---
 
@@ -414,7 +418,7 @@ Menu principal : **Orbit · Services · À propos · Contact** (le Learning Cent
 | L2-5 | Contraste des boutons : `--primary-strong` `#c84a00` (4,7:1) pour le texte blanc sur orange | ✅ | — |
 | L2-6 | `README.md` et `LICENSE.txt` à jour | ✅ | T9 |
 | L2-7 | Mise en ligne du lot 2 (`npm run deploy`, build + 17 vérifications + envoi) | ✅ | 22 déc. ; vérifié en ligne : pages, 301, 404, CSS/JS versionnés en cache un an, images, rendu |
-| L3-1 | Structure FR (`/`) et EN (`/en/`), `hreflang`, sélecteur de langue | ⏳ | Q2 |
+| L3-1 | Structure FR (`/`) et EN (`/en`), `hreflang`, sélecteur de langue | ✅ en ligne | Q2 |
 | L3-2 | Nouvel accueil en 5 blocs, plus Services, Learning Center et Contact au même visuel, en français | ✅ codé, pas encore en ligne | C4, C5, C6 ; maquettes validées le 22 déc. |
 | L3-3 | `<h1>` visibles, titres et descriptions, Open Graph, données structurées | 🔄 `<h1>`, titres, descriptions et Open Graph (sans image) faits ; restent l'image de partage et les données structurées | S2, S3, S4 |
 | L3-4 | Retirer SpacePlan ; page Learning Center qui présente Orbit en détail (catalogue au 2ᵉ jeu) | ✅ codé ; reste à rediriger hlc.helioso.com plus tard | C1, Q3, Q11 |

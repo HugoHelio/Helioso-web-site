@@ -1,23 +1,29 @@
-{#- En-tête commun. Le lien actif vient de la variable « nav » de la page.
-    « À propos » mène pour l'instant au bloc fondateur de l'accueil (une page /a-propos viendra, §8). -#}
+{#- En-tête commun, en français ou en anglais selon « lang ». Le lien actif vient de la variable « nav » de la page.
+    « À propos » mène pour l'instant au bloc fondateur de l'accueil (une page À propos viendra, §8).
+    Le sélecteur de langue mène à la même page dans l'autre langue (filtres toEn / toFr). -#}
+{%- set t = i18n[lang or site.lang] -%}
+{%- set here = page.url | cleanUrl -%}
 {%- set navItems = [
-  { key: 'jeux', url: '/learning-center', label: 'Nos jeux' },
-  { key: 'services', url: '/services', label: 'Services' },
-  { key: 'a-propos', url: '/#a-propos', label: 'À propos' },
-  { key: 'contact', url: '/contact', label: 'Contact' }
+  { key: 'jeux', url: t.prefix + '/learning-center', label: t.nav.jeux },
+  { key: 'services', url: t.prefix + '/services', label: t.nav.services },
+  { key: 'a-propos', url: t.aboutAnchor, label: t.nav.apropos },
+  { key: 'contact', url: t.prefix + '/contact', label: t.nav.contact }
 ] -%}
-<a class="lien-evitement" href="#contenu">Aller au contenu</a>
+<a class="lien-evitement" href="#contenu">{{ t.skip }}</a>
 <header class="entete">
   <div class="cadre">
-    <a href="/" class="marque">
+    <a href="{{ t.prefix or '/' }}" class="marque">
       <img src="/assets/img/brand/LogoNew_Helioso_v1.avif" alt="" width="44" height="44">
       HELIOSO
     </a>
-    <nav aria-label="Menu principal">
+    <nav aria-label="{{ t.menuLabel }}">
       <ul class="menu">
       {%- for item in navItems %}
         <li><a href="{{ item.url }}"{% if nav == item.key %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
       {%- endfor %}
+      {%- if not noindex %}
+        <li><a href="{{ (here | toEn) if t.switchTo == 'en' else (here | toFr) }}" class="langue" lang="{{ t.switchTo }}" hreflang="{{ t.switchTo }}" aria-label="{{ t.switchLabel }}">{{ t.switchShort }}</a></li>
+      {%- endif %}
       </ul>
     </nav>
   </div>

@@ -1,0 +1,84 @@
+---
+title: "Contact – Helioso"
+description: "A quote, a Helioso Orbit session, training or consulting: write to Helioso. Hugues Ricour answers personally."
+permalink: en/contact.html
+nav: "contact"
+---
+
+  <!-- Page header -->
+  <section class="entete-page">
+    <div class="cadre">
+      <p class="surtitre">Contact</p>
+      <h1>Let's talk about your project.</h1>
+      <p class="chapeau">A quote, an Orbit session, training, a consulting need: write to us.
+         Hugues Ricour answers personally, in English or in French.</p>
+    </div>
+  </section>
+
+  <section class="bloc bloc-doux" style="padding-top:3rem">
+    <div class="cadre contact">
+
+      <!-- The form: sent to Formspree by main.js, without leaving the page -->
+      <form class="formulaire" id="contact-form" action="https://formspree.io/f/mpwyqblq" method="POST"
+            data-error="Your message could not be sent. Please try again in a moment.">
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+        <input type="hidden" name="language" value="en">
+        <div>
+          <label for="nom">Name</label>
+          <input type="text" id="nom" name="name" autocomplete="name" required>
+        </div>
+        <div>
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" autocomplete="email" required>
+        </div>
+        <div>
+          <label for="structure">School or company <span class="facultatif">(optional)</span></label>
+          <input type="text" id="structure" name="organization" autocomplete="organization">
+        </div>
+        <div>
+          <label for="objet">Subject</label>
+          <select id="objet" name="subject" required>
+            <option value="">Choose…</option>
+            <option>Quote request</option>
+            <option>Helioso Orbit: licence or seminar</option>
+            <option>Training: Teaching with AI</option>
+            <option>Consulting and mentoring</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="large">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" required></textarea>
+        </div>
+        <div class="large">
+          <button type="submit" class="bouton bouton-plein">Send message</button>
+        </div>
+        <p class="confirmation" id="thank-you" role="status" hidden>Thank you! Your message has been sent.</p>
+        <p class="mention large">Your details are only used to reply to you.
+           <a href="{{ site.privacyUrl }}#en">Privacy policy</a></p>
+      </form>
+
+      <!-- Alongside -->
+      <aside class="aparte">
+        <div class="carte">
+          <div class="personne">
+            <img src="/assets/img/hugues/PhotowebHugo7.avif" width="72" height="73" alt="Hugues Ricour" loading="lazy">
+            <div>
+              <h3>Hugues Ricour</h3>
+              <p>Founder of Helioso</p>
+            </div>
+          </div>
+          <a href="{{ site.linkedin.hugues }}" class="lien-fleche">His LinkedIn profile</a>
+        </div>
+        <div class="carte">
+          <h3>Schools and public institutions</h3>
+          <p style="margin:.5rem 0 0">Quotes and purchase orders; Chorus Pro for French public institutions.</p>
+        </div>
+        <div class="carte">
+          <h3>Helioso</h3>
+          <p style="margin:.5rem 0 0">Fontainebleau, France<br>On site or remotely</p>
+        </div>
+      </aside>
+
+    </div>
+  </section>
