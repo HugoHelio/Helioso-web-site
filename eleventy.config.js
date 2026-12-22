@@ -34,8 +34,11 @@ module.exports = function (eleventyConfig) {
   // Langues (lot 3) : le français à la racine, l'anglais sous /en (accueil anglais : en.html, servi à /en).
   // Les deux arborescences sont symétriques : /services <-> /en/services, / <-> /en.
   // Ces filtres prennent une adresse publique (après cleanUrl) et donnent celle de l'autre langue.
-  const toEn = (url) => (url === '/' ? '/en' : url.startsWith('/en/') || url === '/en' ? url : `/en${url}`);
-  const toFr = (url) => (url === '/en' ? '/' : url.startsWith('/en/') ? url.slice(3) : url);
+  // Pages dont l'adresse change d'une langue à l'autre (les autres gardent le même nom, préfixé par /en).
+  const enNames = { '/a-propos': '/en/about' };
+  const frNames = Object.fromEntries(Object.entries(enNames).map(([fr, en]) => [en, fr]));
+  const toEn = (url) => (url === '/' ? '/en' : url.startsWith('/en/') || url === '/en' ? url : enNames[url] || `/en${url}`);
+  const toFr = (url) => (url === '/en' ? '/' : frNames[url] || (url.startsWith('/en/') ? url.slice(3) : url));
   eleventyConfig.addFilter('toEn', toEn);
   eleventyConfig.addFilter('toFr', toFr);
 

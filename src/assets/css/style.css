@@ -97,6 +97,7 @@ h2 { font-size: 1.8rem; }
 .orbit .suite { font-size: .9rem; color: #93aeb2; margin: 1.2rem 0 0; }
 .orbit .capture { margin: 0; }
 .orbit .capture img { border-radius: 10px; box-shadow: 0 18px 50px rgba(0, 0, 0, .45); }
+.orbit .capture .agrandir { display: block; cursor: zoom-in; }
 .orbit .capture figcaption { font-size: .8rem; color: #93aeb2; margin-top: .6rem; text-align: center; }
 .logo-orbit .halo { fill: var(--orbit-ambre); opacity: .25; }
 .logo-orbit .sun { fill: var(--orbit-ambre); }
@@ -147,6 +148,13 @@ h2 { font-size: 1.8rem; }
 .projet h3 { font-size: 1.2rem; margin-bottom: .2rem; }
 .projet p { margin: 0; }
 .projet .lien-fleche { margin-left: auto; white-space: nowrap; }
+/* Page À propos */
+.portrait { display: grid; grid-template-columns: 200px 1fr; gap: 3rem; align-items: start; max-width: 900px; }
+.portrait img { border-radius: 50%; }
+.intro { max-width: 46em; }
+.pastille-orbit { display: grid; place-items: center; border-radius: 14px; background: var(--orbit-nuit); }
+.pastille-orbit svg { width: 48px; height: 40px; }
+.suite-lien { margin: 1.6rem 0 0; }
 
 /* Contact */
 .contact { display: grid; grid-template-columns: 1.3fr .7fr; gap: 3.5rem; align-items: start; }
@@ -185,6 +193,8 @@ h2 { font-size: 1.8rem; }
   .entete-page { padding-block: 2.5rem 2rem; }
   .menu { gap: 1rem; }
   .projet { flex-wrap: wrap; }
+  .portrait { grid-template-columns: 1fr; gap: 1.4rem; }
+  .portrait img { width: 140px; height: auto; }
   .projet .lien-fleche { margin-left: 0; }
 }
 @media (max-width: 560px) {

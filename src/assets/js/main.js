@@ -31,7 +31,7 @@ function initContactForm() {
       if (thankYou) thankYou.hidden = false;
     } catch (error) {
       // Le texte vient de la page (data-error), donc dans sa langue
-      alert(form.dataset.error || "Le message n'a pas pu être envoyé. Merci de réessayer dans un instant.");
+      alert(form.dataset.error || "Le message n'a pas pu être envoyé. Merci de réessayer dans un instant, ou d'écrire à contact@helioso.com.");
     } finally {
       if (button) button.disabled = false;
     }

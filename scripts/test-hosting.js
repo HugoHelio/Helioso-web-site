@@ -34,6 +34,8 @@ const checks = [
   ['/en/services', 200],
   ['/en/learning-center', 200],
   ['/en/contact', 200],
+  ['/a-propos', 200],
+  ['/en/about', 200],
   ['/en.html', 301, '/en'],
   ['/en/services.html', 301, '/en/services'],
   ['/index.html', 301, '/'],

@@ -12,6 +12,8 @@ module.exports = {
   // Pages légales provisoires (celles du Learning Center), jusqu'aux pages du lot 4.
   termsUrl: 'https://hlc.helioso.com/TermsofUse/index.html',
   privacyUrl: 'https://hlc.helioso.com/PrivacyPolicy/index.html',
+  // Adresse de contact publique (renvoie vers la boîte professionnelle de l'utilisateur).
+  email: 'contact@helioso.com',
   linkedin: {
     hugues: 'https://www.linkedin.com/in/publicprofilehricour/',
     helioso: 'https://www.linkedin.com/company/helioso/',

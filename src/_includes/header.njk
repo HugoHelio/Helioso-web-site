@@ -1,12 +1,11 @@
 {#- En-tête commun, en français ou en anglais selon « lang ». Le lien actif vient de la variable « nav » de la page.
-    « À propos » mène pour l'instant au bloc fondateur de l'accueil (une page À propos viendra, §8).
     Le sélecteur de langue mène à la même page dans l'autre langue (filtres toEn / toFr). -#}
 {%- set t = i18n[lang or site.lang] -%}
 {%- set here = page.url | cleanUrl -%}
 {%- set navItems = [
   { key: 'jeux', url: t.prefix + '/learning-center', label: t.nav.jeux },
   { key: 'services', url: t.prefix + '/services', label: t.nav.services },
-  { key: 'a-propos', url: t.aboutAnchor, label: t.nav.apropos },
+  { key: 'a-propos', url: t.aboutUrl, label: t.nav.apropos },
   { key: 'contact', url: t.prefix + '/contact', label: t.nav.contact }
 ] -%}
 <a class="lien-evitement" href="#contenu">{{ t.skip }}</a>

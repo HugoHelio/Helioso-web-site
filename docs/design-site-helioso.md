@@ -378,6 +378,12 @@ Menu principal : **Orbit · Services · À propos · Contact** (le Learning Cent
 | 2026-12-22 | **Version anglaise** : `/en`, `/en/services`, `/en/learning-center`, `/en/contact` ; `hreflang` fr / en / x-default (le français) ; sélecteur FR / EN vers la même page ; textes communs dans `src/_data/i18n.js` | Arborescences symétriques : une page = deux fichiers ; l'accueil anglais est `en.html` pour être servi à `/en` sans barre finale |
 | 2026-12-22 | Anglais : captures d'Orbit prises dans la version anglaise du jeu (`orbit-plateau-en.avif`, `orbit-accueil-en.avif`, via `?langue=en`), Chorus Pro présenté comme réservé aux établissements publics français ; même formulaire Formspree avec un champ caché `language=en` | Demande de l'utilisateur : pas de captures en français sur le site anglais ; Chorus Pro ne parle pas à un lecteur étranger |
 | 2026-12-22 | **Version anglaise en ligne** (`/en`, `/en/services`, `/en/learning-center`, `/en/contact`) | — |
+| 2026-12-22 | Captures d'Orbit refaites plus nettes : fenêtre 1200 × 750 (écran titre) ou 1280 × 800 (plateau), densité ×2, enregistrées en 1600 × 1000 ; un clic ouvre l'image en grand | L'utilisateur les trouvait petites et floues : prises à 1440 px puis affichées à ~590 px, sans version haute densité |
+| 2026-12-22 | **Adresse e-mail publique `contact@helioso.com`** (renvoie vers la boîte professionnelle de l'utilisateur) : pied de page, carte Helioso de la page Contact, page À propos, message d'erreur du formulaire ; dans `site.email` | Demande de l'utilisateur ; un recours si le formulaire échoue |
+| 2026-12-22 | **Page À propos** (`/a-propos`, `/en/about`) : en-tête, le fondateur (photo, parcours Ubisoft / EA, jeux), Helioso (entreprise individuelle à Fontainebleau, Orbit et Fontainebleau Live), appel à prendre contact ; le menu « À propos » y mène, le bloc fondateur de l'accueil y renvoie (« Son parcours ») | §5 point 14 ; textes repris de l'ancien site (aucun fait nouveau) |
+| 2026-12-22 | Adresses différentes selon la langue : table `enNames` dans `eleventy.config.js` (`/a-propos` ↔ `/en/about`) ; les autres pages gardent le même nom | Une adresse anglaise « /en/a-propos » serait peu lisible |
+| 2026-12-22 | **helioso.fr réservé** par l'utilisateur chez GoDaddy (5 ans) | D-1 |
+| 2026-12-22 | helioso.fr et www.helioso.fr ajoutés dans Firebase Hosting en redirection vers www.helioso.com ; message « ACME challenge 404 » sur www : on attend l'émission du certificat sans modifier le DNS | Le DNS est correct ; Firebase réessaie seul (D-2) |
 
 ---
 
@@ -423,7 +429,7 @@ Menu principal : **Orbit · Services · À propos · Contact** (le Learning Cent
 | L3-3 | `<h1>` visibles, titres et descriptions, Open Graph, données structurées | 🔄 `<h1>`, titres, descriptions et Open Graph (sans image) faits ; restent l'image de partage et les données structurées | S2, S3, S4 |
 | L3-4 | Retirer SpacePlan ; page Learning Center qui présente Orbit en détail (catalogue au 2ᵉ jeu) | ✅ codé ; reste à rediriger hlc.helioso.com plus tard | C1, Q3, Q11 |
 | L3-5 | Identité « Helioso » partout, plus « Singapore – Paris » | ✅ codé | C3, Q4 |
-| L3-6 | Page À propos et bloc « Nos projets » (Fontainebleau Live) | 🔄 « Nos projets » fait (accueil, pied de page) ; « À propos » mène au bloc fondateur de l'accueil, la page reste à faire | §7, Q6 |
+| L3-6 | Page À propos et bloc « Nos projets » (Fontainebleau Live) | ✅ « Nos projets » (accueil, pied de page) ; page À propos `/a-propos` et `/en/about` | §7, Q6 |
 | L3-7 | Page `/orbit` : promesse, démo, chapitre gratuit, devis | ⏳ | Dépend de la mise en ligne d'Orbit (S3) |
 | L3-8 | Grille à la place du carrousel, `<a>` boutons, séparateurs retirés | ✅ codé | A1, A2, C6 |
 | L3-9 | Vérifier le débordement horizontal sur mobile (texte coupé à droite sur les captures à 390 px, avant comme après le lot 2 ; peut venir de la largeur minimale de Chrome en mode capture) | ✅ nouveau visuel vérifié à 500 px, sans débordement | Constat du lot 2 |
@@ -433,6 +439,6 @@ Menu principal : **Orbit · Services · À propos · Contact** (le Learning Cent
 | L4-4 | Parcours « Demander un devis » | ⏳ | Pour S3 |
 | L4-5 | Stripe : Payment Links et Invoicing, mention art. 293 B | ⏳ | Après S9 (Q5) |
 | L4-6 | Code de licence automatique (Firebase Functions + webhook Stripe) | 💡 | Après les premières ventes |
-| D-1 | **Réserver helioso.fr** (GoDaddy, même compte que helioso.com, ou OVHcloud / Gandi) | 👤 | Décidé (Q9, §6.5) ; à faire par l'utilisateur |
-| D-2 | **Rediriger helioso.fr et www.helioso.fr** vers `https://www.helioso.com` (domaine ajouté dans Firebase Hosting en redirection 301, HTTPS automatique ; enregistrements DNS chez le bureau d'enregistrement) | ⏳ | Après D-1 ; Claude Code guide la configuration |
+| D-1 | **Réserver helioso.fr** (GoDaddy, même compte que helioso.com, ou OVHcloud / Gandi) | ✅ | Réservé le 22 déc. 2026 chez GoDaddy, jusqu'au 22 déc. 2031 |
+| D-2 | **Rediriger helioso.fr et www.helioso.fr** vers `https://www.helioso.com` (domaine ajouté dans Firebase Hosting en redirection 301, HTTPS automatique ; enregistrements DNS chez le bureau d'enregistrement) | 🔄 | Guide donné le 22 déc. : Firebase Hosting « Ajouter un domaine personnalisé » en redirection vers www.helioso.com, puis enregistrements A et TXT dans le DNS GoDaddy de helioso.fr. DNS vérifié le 22 déc. (A `@` → 199.36.158.100, TXT `hosting-site=helioso-website`, CNAME `www` → helioso.fr). Firebase affiche pour www.helioso.fr « ACME challenge failed: 404 » : attente normale de l'émission du certificat (jusqu'à 24 h), ne plus toucher au DNS. Si l'erreur persiste après 24 h : remplacer le CNAME `www` par un A `www` → 199.36.158.100, ou supprimer puis rajouter www.helioso.fr dans Firebase. À vérifier quand les deux domaines sont « Connectés » : redirection 301 en HTTPS vers www.helioso.com |
 | X-1 | Aligner les mentions légales de Fontainebleau Live (aujourd'hui « 77300 Fontainebleau » seulement) sur celles de helioso.com | ⏳ | Autre dépôt |
