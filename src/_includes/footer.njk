@@ -1,4 +1,4 @@
-{#- Pied de page commun, en français ou en anglais. Mentions légales et CGV : lot 4. -#}
+{#- Pied de page commun, en français ou en anglais. Pages légales : mentions, CGV, conditions d'utilisation, confidentialité. -#}
 {%- set t = i18n[lang or site.lang] -%}
 <footer class="pied">
   <div class="cadre">
@@ -12,6 +12,7 @@
       <li><a href="{{ site.linkedin.helioso }}">LinkedIn</a></li>
       <li><a href="https://fontainebleaulive.fr">Fontainebleau Live</a></li>
       <li><a href="{{ t.legalUrl }}">{{ t.legal }}</a></li>
+      <li><a href="{{ t.salesUrl }}">{{ t.sales }}</a></li>
       <li><a href="{{ t.termsUrl }}">{{ t.terms }}</a></li>
       <li><a href="{{ t.privacyUrl }}">{{ t.privacy }}</a></li>
     </ul>

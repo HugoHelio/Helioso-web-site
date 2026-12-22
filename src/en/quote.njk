@@ -1,0 +1,107 @@
+---
+title: "Request a quote – Helioso"
+description: "Helioso Orbit licence, seminar, “Teaching with AI” training, talk or consulting: request a quote and receive it within 3 working days."
+permalink: en/quote.html
+nav: "contact"
+---
+
+  <section class="entete-page">
+    <div class="cadre">
+      <p class="surtitre">Quote</p>
+      <h1>Request a quote</h1>
+      <p class="chapeau">A Helioso Orbit licence, a facilitated session, a training course or consulting:
+         tell us what you need and receive a quote within 3 working days.</p>
+    </div>
+  </section>
+
+  <section class="bloc bloc-doux bloc-devis" style="padding-top:3rem">
+    <div class="cadre">
+
+      <ol class="etapes" aria-label="The steps">
+        <li><strong>Your request</strong>This form, or an email to {{ site.email }}.</li>
+        <li><strong>The quote</strong>A PDF quote within 3 working days, valid for 3 months.</li>
+        <li><strong>The order</strong>The signed quote, or your purchase order.</li>
+        <li><strong>Invoice and access</strong>Your licence code or session date, then an invoice payable within 30 days.</li>
+      </ol>
+
+      <div class="contact">
+        <!-- Sent to Formspree by main.js (same form as Contact), without leaving the page -->
+        <form class="formulaire" id="devis-form" action="https://formspree.io/f/mpwyqblq" method="POST" data-envoi="devis-en"
+              data-error="Your request could not be sent. Please try again in a moment, or email contact@helioso.com.">
+          <input type="hidden" name="_subject" value="Quote request (helioso.com, English)">
+          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+          <div>
+            <label for="nom">Name</label>
+            <input type="text" id="nom" name="name" autocomplete="name" required>
+          </div>
+          <div>
+            <label for="email">Work email</label>
+            <input type="email" id="email" name="email" autocomplete="email" required>
+          </div>
+          <div>
+            <label for="structure">School or company</label>
+            <input type="text" id="structure" name="organization" autocomplete="organization" required>
+          </div>
+          <div>
+            <label for="type">You are</label>
+            <select id="type" name="type" required>
+              <option value="">Choose…</option>
+              <option>Public institution (university, college…)</option>
+              <option>Private school</option>
+              <option>Company or non-profit</option>
+              <option>Trainer or consultant</option>
+            </select>
+          </div>
+          <div>
+            <label for="offre">What you need</label>
+            <select id="offre" name="offer" required>
+              <option value="">Choose…</option>
+              <option data-cle="licence">Helioso Orbit annual licence</option>
+              <option data-cle="seminaire">Helioso Orbit seminar facilitated by Hugues Ricour</option>
+              <option data-cle="formation">“Teaching with AI” training</option>
+              <option data-cle="conference">Talk</option>
+              <option data-cle="conseil">Consulting and mentoring</option>
+            </select>
+          </div>
+          <div>
+            <label for="nombre">Number of learners or participants <span class="facultatif">(approx.)</span></label>
+            <input type="number" id="nombre" name="participants" min="1" inputmode="numeric">
+          </div>
+          <div class="large">
+            <label for="periode">Preferred dates <span class="facultatif">(optional)</span></label>
+            <input type="text" id="periode" name="period" placeholder="For example: spring term 2027">
+          </div>
+          <div class="large">
+            <label for="message">Details <span class="facultatif">(optional)</span></label>
+            <textarea id="message" name="message" placeholder="Course or programme, on site or remote, scheduling constraints…"></textarea>
+          </div>
+          <div class="large">
+            <button type="submit" class="bouton bouton-plein">Request my quote</button>
+          </div>
+          <p class="confirmation" role="status" hidden>Thank you! Your request has been sent: you will receive your quote within 3 working days.</p>
+          <p class="mention large">Your details are only used to prepare the quote and reply to you.
+             <a href="/en/privacy">Privacy policy</a></p>
+        </form>
+
+        <aside class="aparte">
+          <div class="carte">
+            <h3>Clients outside France</h3>
+            <p style="margin:.5rem 0 0">Invoiced by Helioso, registered in Singapore
+               (UEN {{ site.singaporeUen }}). Your quote names the seller.</p>
+          </div>
+          <div class="carte">
+            <h3>Terms of sale</h3>
+            <p style="margin:.5rem 0 0">One-year licence, no automatic renewal.
+               Payment by bank transfer within 30 days.</p>
+            <p style="margin:.5rem 0 0"><a href="/en/terms-of-sale" class="lien-fleche">Read the terms of sale</a></p>
+          </div>
+          <div class="carte">
+            <h3>A question first?</h3>
+            <p style="margin:.5rem 0 0"><a href="{{ site.orbitUrl }}/play">Try Orbit for free</a>, or write to us.</p>
+            <p style="margin:.5rem 0 0"><a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+          </div>
+        </aside>
+      </div>
+
+    </div>
+  </section>

@@ -229,6 +229,13 @@ html { scroll-behavior: smooth; }
 /* Formulaire : message de confirmation */
 .confirmation { grid-column: 1 / -1; margin: 0; padding: .8rem 1rem; border-radius: 6px; background: #e8f5ec; color: #1d5b32; font-weight: 600; }
 .confirmation[hidden] { display: none; }
+.erreur { grid-column: 1 / -1; margin: 0; padding: .8rem 1rem; border-radius: 6px; background: #fdecea; color: #8a1c12; font-weight: 600; }
+.erreur[hidden] { display: none; }
+
+/* Page devis : formulaire et colonne d'à côté, comme Contact ; étapes en tête */
+.bloc-devis .etapes { margin: 0 0 2.5rem; }
+.bloc-devis .etapes li { border-color: var(--ligne); }
+.bloc-devis .etapes li::before { background: var(--orange); color: var(--encre); }
 .formulaire button[disabled] { opacity: .6; cursor: wait; }
 
 /* Page 404 */

@@ -18,6 +18,9 @@ module.exports = {
     legalUrl: '/mentions-legales',
     termsUrl: '/conditions-utilisation',
     privacyUrl: '/confidentialite',
+    sales: 'CGV',
+    salesUrl: '/cgv',
+    quoteUrl: '/devis',
   },
   en: {
     locale: 'en_US',
@@ -36,5 +39,8 @@ module.exports = {
     legalUrl: '/en/legal-notice',
     termsUrl: '/en/terms',
     privacyUrl: '/en/privacy',
+    sales: 'Terms of sale',
+    salesUrl: '/en/terms-of-sale',
+    quoteUrl: '/en/quote',
   },
 };

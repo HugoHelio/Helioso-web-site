@@ -1,0 +1,107 @@
+---
+title: "Demander un devis – Helioso"
+description: "Licence Helioso Orbit, séminaire, formation « Enseigner avec l'IA », conférence ou conseil : demandez un devis, reçu sous 3 jours ouvrés. Établissements publics : bon de commande et Chorus Pro."
+permalink: devis.html
+nav: "contact"
+---
+
+  <section class="entete-page">
+    <div class="cadre">
+      <p class="surtitre">Devis</p>
+      <h1>Demander un devis</h1>
+      <p class="chapeau">Une licence d'Helioso Orbit, une séance animée, une formation ou du conseil :
+         décrivez votre besoin, vous recevez un devis sous 3 jours ouvrés.</p>
+    </div>
+  </section>
+
+  <section class="bloc bloc-doux bloc-devis" style="padding-top:3rem">
+    <div class="cadre">
+
+      <ol class="etapes" aria-label="Les étapes">
+        <li><strong>Votre demande</strong>Ce formulaire, ou un e-mail à {{ site.email }}.</li>
+        <li><strong>Le devis</strong>Un devis PDF sous 3 jours ouvrés, valable 3 mois.</li>
+        <li><strong>La commande</strong>Le devis signé, ou votre bon de commande.</li>
+        <li><strong>La facture et l'accès</strong>Le code de licence ou la date de séance, puis une facture payable à 30 jours.</li>
+      </ol>
+
+      <div class="contact">
+        <!-- Envoyé à Formspree par main.js (même formulaire que Contact), sans quitter la page -->
+        <form class="formulaire" id="devis-form" action="https://formspree.io/f/mpwyqblq" method="POST" data-envoi="devis"
+              data-error="La demande n'a pas pu être envoyée. Merci de réessayer dans un instant, ou d'écrire à contact@helioso.com.">
+          <input type="hidden" name="_subject" value="Demande de devis (helioso.com)">
+          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+          <div>
+            <label for="nom">Nom</label>
+            <input type="text" id="nom" name="name" autocomplete="name" required>
+          </div>
+          <div>
+            <label for="email">E-mail professionnel</label>
+            <input type="email" id="email" name="email" autocomplete="email" required>
+          </div>
+          <div>
+            <label for="structure">Établissement ou entreprise</label>
+            <input type="text" id="structure" name="organization" autocomplete="organization" required>
+          </div>
+          <div>
+            <label for="type">Vous êtes</label>
+            <select id="type" name="type" required>
+              <option value="">Choisir…</option>
+              <option>Établissement public (université, IUT, lycée…)</option>
+              <option>École ou établissement privé</option>
+              <option>Entreprise ou association</option>
+              <option>Formateur ou consultant</option>
+            </select>
+          </div>
+          <div>
+            <label for="offre">Votre besoin</label>
+            <select id="offre" name="offer" required>
+              <option value="">Choisir…</option>
+              <option data-cle="licence">Licence annuelle Helioso Orbit</option>
+              <option data-cle="seminaire">Séminaire Helioso Orbit animé par Hugues Ricour</option>
+              <option data-cle="formation">Formation « Enseigner avec l'IA »</option>
+              <option data-cle="conference">Conférence</option>
+              <option data-cle="conseil">Conseil et mentoring</option>
+            </select>
+          </div>
+          <div>
+            <label for="nombre">Nombre d'apprenants ou de participants <span class="facultatif">(environ)</span></label>
+            <input type="number" id="nombre" name="participants" min="1" inputmode="numeric">
+          </div>
+          <div class="large">
+            <label for="periode">Période souhaitée <span class="facultatif">(facultatif)</span></label>
+            <input type="text" id="periode" name="period" placeholder="Par exemple : semestre de printemps 2027">
+          </div>
+          <div class="large">
+            <label for="message">Précisions <span class="facultatif">(facultatif)</span></label>
+            <textarea id="message" name="message" placeholder="Formation concernée, sur place ou à distance, contraintes de calendrier…"></textarea>
+          </div>
+          <div class="large">
+            <button type="submit" class="bouton bouton-plein">Demander mon devis</button>
+          </div>
+          <p class="confirmation" role="status" hidden>Merci ! Votre demande est bien envoyée : vous recevez votre devis sous 3 jours ouvrés.</p>
+          <p class="mention large">Vos coordonnées servent seulement à établir le devis et à vous répondre.
+             <a href="/confidentialite">Politique de confidentialité</a></p>
+        </form>
+
+        <aside class="aparte">
+          <div class="carte">
+            <h3>Établissements publics</h3>
+            <p style="margin:.5rem 0 0">Bon de commande et facture déposée sur Chorus Pro.
+               Indiquez-nous votre numéro d'engagement et votre code service, s'il y en a un.</p>
+          </div>
+          <div class="carte">
+            <h3>Conditions de vente</h3>
+            <p style="margin:.5rem 0 0">Licence d'un an, sans reconduction tacite.
+               Paiement par virement à 30 jours.</p>
+            <p style="margin:.5rem 0 0"><a href="/cgv" class="lien-fleche">Lire les CGV</a></p>
+          </div>
+          <div class="carte">
+            <h3>Une question avant ?</h3>
+            <p style="margin:.5rem 0 0"><a href="{{ site.orbitUrl }}">Essayez Orbit gratuitement</a>, ou écrivez-nous.</p>
+            <p style="margin:.5rem 0 0"><a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+          </div>
+        </aside>
+      </div>
+
+    </div>
+  </section>
