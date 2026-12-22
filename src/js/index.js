@@ -1,76 +1,45 @@
+// Script commun à toutes les pages du site.
+// Les styles sont chargés par <link> dans chaque page (et non plus par ce bundle),
+// pour que la page soit stylée même sans JavaScript.
+// Le SDK Firebase a été retiré (22 déc. 2026) : il était initialisé mais jamais utilisé.
 
-   
-
-// import { getAnalytics } from "firebase/analytics";
- 
- // import { getAnalytics, logEvent } from "firebase/analytics";
-
- // Import the functions you need from the SDKs you need
-import { initializeApp } from "firebase/app";
-// TODO: Add SDKs for Firebase products that you want to use
-// https://firebase.google.com/docs/web/setup#available-libraries
-
-
-// Your web app's Firebase configuration
-const firebaseConfig = {
-  apiKey: "AIzaSyCfF1xrjP7MFT-W7dGqSc3odQ8b1oZzFoQ",
-  authDomain: "helioso-website.firebaseapp.com",
-  projectId: "helioso-website",
-  storageBucket: "helioso-website.firebasestorage.app",
-  messagingSenderId: "724200512077",
-  appId: "1:724200512077:web:036a903f06c9ce01809a04"
-};
-
-// Initialize Firebase
-const app = initializeApp(firebaseConfig);
-
-
-// const analytics = getAnalytics(app);
-
-
-import '../assets/css/style.css';
-
-
-document.addEventListener('DOMContentLoaded', () => {
+// Carrousel (accueil et Learning Center uniquement)
+function initCarousel() {
   const track = document.querySelector('.carousel-track');
+  const carouselContainer = document.querySelector('.carousel-container');
+  if (!track || !carouselContainer) return; // page sans carrousel
+
   const slides = Array.from(track.children);
+  if (slides.length === 0) return;
   const nextBtn = document.querySelector('.carousel-btn.next');
   const prevBtn = document.querySelector('.carousel-btn.prev');
-  const carouselContainer = document.querySelector('.carousel-container');
 
   let currentSlide = 0;
-  let slideWidth = slides[0].offsetWidth; // initial width
+  let slideWidth = slides[0].offsetWidth;
   let autoSlide;
 
-  // Function to update transform (GPU-accelerated, no reflow)
   function updateCarousel() {
     track.style.transform = `translateX(-${currentSlide * slideWidth}px)`;
   }
 
-  // Recalculate slide width only on resize
-  function handleResize() {
-    slideWidth = slides[0].offsetWidth;
-    updateCarousel();
-  }
-  window.addEventListener('resize', handleResize);
-
-  // Go to next slide
   function nextSlide() {
     currentSlide = (currentSlide + 1) % slides.length;
     updateCarousel();
   }
 
-  // Go to previous slide
   function prevSlide() {
     currentSlide = (currentSlide - 1 + slides.length) % slides.length;
     updateCarousel();
   }
 
-  // Attach arrow button events
-  nextBtn.addEventListener('click', nextSlide);
-  prevBtn.addEventListener('click', prevSlide);
+  window.addEventListener('resize', () => {
+    slideWidth = slides[0].offsetWidth;
+    updateCarousel();
+  });
 
-  // Auto-slide every 5s
+  if (nextBtn) nextBtn.addEventListener('click', nextSlide);
+  if (prevBtn) prevBtn.addEventListener('click', prevSlide);
+
   function startAutoSlide() {
     autoSlide = setInterval(nextSlide, 5000);
   }
@@ -82,21 +51,17 @@ document.addEventListener('DOMContentLoaded', () => {
   carouselContainer.addEventListener('mouseenter', stopAutoSlide);
   carouselContainer.addEventListener('mouseleave', startAutoSlide);
 
-  // Initialize carousel
   updateCarousel();
   startAutoSlide();
-});
+}
 
+// Formulaire de contact : envoi à Formspree sans quitter la page
+function initContactForm() {
+  const contactForm = document.getElementById('contact-form');
+  if (!contactForm) return;
 
-
-// contact form thank you and reset
-// Check if the contact form exists first
-
-const contactForm = document.getElementById("contact-form");
-
-if (contactForm) {
-  contactForm.addEventListener("submit", async function(e) {
-    e.preventDefault(); // stop normal form submission
+  contactForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
 
     const formData = new FormData(contactForm);
 
@@ -104,25 +69,29 @@ if (contactForm) {
       const response = await fetch(contactForm.action, {
         method: contactForm.method,
         body: formData,
-        headers: { 'Accept': 'application/json' }
+        headers: { Accept: 'application/json' },
       });
 
-      const thankYou = document.getElementById("thank-you");
+      const thankYou = document.getElementById('thank-you');
 
       if (response.ok) {
-        contactForm.reset(); // clear the fields
+        contactForm.reset();
 
         if (thankYou) {
-          thankYou.style.display = "block";
-          setTimeout(() => { thankYou.style.opacity = "1"; }, 50); // fade in
-          setTimeout(() => { thankYou.style.opacity = "0"; }, 4000); // fade out
-          setTimeout(() => { thankYou.style.display = "none"; }, 5000); // hide completely
+          thankYou.style.display = 'block';
+          setTimeout(() => { thankYou.style.opacity = '1'; }, 50);
+          setTimeout(() => { thankYou.style.opacity = '0'; }, 4000);
+          setTimeout(() => { thankYou.style.display = 'none'; }, 5000);
         }
       } else {
-        alert("❌ Oops! Something went wrong. Please try again.");
+        alert('❌ Oops! Something went wrong. Please try again.');
       }
     } catch (error) {
-      alert("❌ Network error. Please try again.");
+      alert('❌ Network error. Please try again.');
     }
   });
 }
+
+// Le bundle est chargé avec defer : le DOM est déjà prêt quand il s'exécute.
+initCarousel();
+initContactForm();

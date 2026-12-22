@@ -1,0 +1,401 @@
+# Site Helioso — document de design et de suivi
+
+*Version 0.3, 22 décembre 2026 (lot 1 en ligne). Ce document fait autorité pour le site helioso.com : on le met à jour dans le même commit que le code (journal des décisions §10, backlog §11).*
+
+---
+
+## 1. Objet et principes
+
+**helioso.com** est le site de **Helioso**, nom de l'activité de l'entreprise individuelle de Hugues Ricour (voir §6.4). On écrit **« Helioso »**, jamais « Helioso Consulting » : l'activité dépasse le conseil (jeux, formations, produits comme Fontainebleau Live). Le site doit :
+
+1. présenter Helioso et ce qu'elle vend ;
+2. présenter Hugues Ricour ;
+3. être la porte d'entrée du **Helioso Learning Center (HLC)**, la plateforme des jeux, à commencer par **Helioso Orbit** ;
+4. permettre d'**acheter une licence** (ou de demander un devis) ;
+5. mentionner **Fontainebleau Live**, produit édité par Helioso.
+
+**Principes**
+
+- **Simple et sobre.** Peu de pages, un message par page, une action principale par page.
+- **Le visiteur type change.** En 2024, le site parlait à des entreprises tech (conseil). En 2027, la cible prioritaire devient les **écoles d'ingénieurs et les IUT** (voir `../Orbit/docs/offre/proposition-offre-ecoles-ia.md`) : des enseignants et des responsables pédagogiques, en France, qui achètent par devis et bon de commande.
+- **Un site statique, sans framework lourd**, que Claude Code maintient et que l'utilisateur pilote.
+- **Le jeu vit à part, le site le présente** (§6).
+
+---
+
+## 2. État actuel (audit du 22 décembre 2026)
+
+*État avant le lot 1. Ce que le lot 1 a changé est noté au §3 (colonne « Sév. » : ✅ = corrigé) et au §11.*
+
+### 2.1 Pages en ligne
+
+| URL réelle | Contenu | Titre |
+|---|---|---|
+| `/` | Accueil : accroche « Expand your strategic & digital horizons », 3 bénéfices, carrousel « How? », 3 publics, à propos de Hugues | Helioso consulting – Helping businesses grow… |
+| `/pages/services` | Mentoring, ateliers de gamification, « Operational Excellence », 4 références (Zensimu, TRIB3, Lingokids, REX) | Helioso consulting Services… |
+| `/pages/HLCpage` | Learning Center : SpacePlan, 4 publics, syllabus, bouton vers `hlc.helioso.com` | Helioso – SpacePlan e-learning Game… |
+| `/pages/contact` | Formulaire Formspree, portrait | Helioso Consulting – About and Contact… |
+
+Tout le site est **en anglais**. Le pied de page dit « © 2026 Helioso Consulting · SINGAPORE – PARIS » et renvoie aux conditions d'utilisation et à la politique de confidentialité **de hlc.helioso.com**.
+
+### 2.2 Écosystème
+
+| Adresse | Quoi | Dépôt |
+|---|---|---|
+| `www.helioso.com` | Ce site (Firebase Hosting, site `helioso-website`) ; `helioso.com` redirige en 301 vers `www` | `Helioso` (ici) |
+| `hlc.helioso.com` | HLC v2.0 : la plateforme SpacePlan (Firebase, Firestore, Functions) | `../HLC`, `../HLCv2.0` |
+| `orbit.helioso.com` | Le jeu Orbit, **pas encore configuré** (ne répond pas) | `../Orbit` (public) |
+| `fontainebleaulive.fr` | Agenda local automatisé, pied de page « Un projet Helioso » → helioso.com | `../App-events-Fontainebleau` |
+
+### 2.3 Technique
+
+- Webpack 5 + HtmlWebpackPlugin (4 pages), Bootstrap 5 complet, Font Awesome par CDN, SDK Firebase dans le bundle.
+- En-tête, pied de page et sprite SVG **copiés à l'identique dans les 4 pages**, styles en ligne partout.
+- `style.css` : 1 174 lignes, plusieurs couches successives (« from initial file »), deux jeux de variables de couleur.
+- Images : 14 Mo dans `src/assets/img`, dont des doublons (PNG + JPG + AVIF d'une même image), des fichiers de sauvegarde `~`, des noms avec espaces et des fichiers inutilisés (« ChatGPT Image Sep 27… », « Gemini_Generated_Image… »). Tout est copié en production.
+
+---
+
+## 3. Constats de l'audit
+
+Sévérité : **🔴 bloquant** (casse quelque chose en production ou bloque la vente), **🟠 important**, **🟡 confort**.
+
+### 3.1 Technique et hébergement
+
+| # | Sév. | Constat | Preuve |
+|---|---|---|---|
+| T1 | ✅ 🔴 | **Les URL du sitemap et les `canonical` servent toutes la page d'accueil.** `sitemap.xml` et les `<link rel="canonical">` annoncent `/services`, `/HLC`, `/contact`, alors que les pages sont à `/pages/services`, `/pages/HLCpage`, `/pages/contact`. La règle `"**" → /index.html` de `firebase.json` répond 200 avec l'accueil. Google reçoit 4 URL au contenu identique et des canonicals qui pointent vers des doublons : les sous-pages ne peuvent pas être bien indexées. | `curl https://www.helioso.com/services` → titre de l'accueil |
+| T2 | ✅ 🔴 | **Aucune vraie page 404** : toute adresse inconnue répond 200 avec l'accueil (« soft 404 »). | `/n-importe-quoi` → 200 |
+| T3 | ✅ 🔴 | **Le build « production » est un build de développement.** `isProd` lit `NODE_ENV`, que `webpack --mode production` ne définit pas : `bundle.js` fait 622 Ko, contient `eval()` et ses source maps, et n'a pas d'empreinte dans son nom. | `dist/bundle.js` |
+| T4 | ✅ 🔴 | **Cache « immuable » d'un an sur des fichiers sans empreinte** (`bundle.js`, `style.css`, images) : après une mise à jour, les visiteurs déjà venus gardent l'ancienne version jusqu'à un an. | `firebase.json`, en-têtes |
+| T5 | ✅ 🟠 | Sur les sous-pages, `./assets/js/bootstrap.bundle.min.js` est un chemin relatif : il pointe vers `/pages/assets/…`, qui renvoie… la page d'accueil en HTML. Bootstrap JS ne se charge pas (sans effet visible aujourd'hui, mais piège). | `curl /pages/assets/js/bootstrap.bundle.min.js` |
+| T6 | ✅ 🟠 | Le bundle s'exécute sur toutes les pages et le carrousel plante là où il n'existe pas (services, contact) : erreur JavaScript dans la console. Les styles des sous-pages n'arrivent que par ce bundle (le `<link>` vers `style.css` est commenté) : sans JS, page non stylée, et un flash au chargement. | `src/js/index.js`, `<head>` des pages |
+| T7 | 🟠 | Poids inutile : SDK Firebase initialisé sans usage, Bootstrap complet (~230 Ko) pour une dizaine de classes, Font Awesome complet (CDN) pour 15 icônes. *Lot 1 : SDK Firebase et Bootstrap JS retirés ; Bootstrap CSS et Font Awesome restent pour le lot 2.* | `index.js`, comptage des classes |
+| T8 | 🟡 | Doublons d'images, fichiers `~`, images sans `width`/`height` (décalages à l'affichage), aucune balise `<picture>` de repli. | `src/assets/img` |
+| T9 | 🟡 | `README.md` périmé (GitHub Pages, « Helioso Consulting », conseil seulement), `LICENSE.txt` MIT tronqué : à remplacer par une mention « tous droits réservés » cohérente avec Orbit. | — |
+
+### 3.2 SEO et partage
+
+| # | Sév. | Constat |
+|---|---|---|
+| S1 | ✅ 🔴 | T1 et T2 ci-dessus. |
+| S2 | 🟠 | Le `<h1>` de chaque page est **caché** (`display: none`) ; le seul `<h1>` visible de l'accueil est « HELIOSO », sous un « with ». Google considère le texte caché comme suspect. |
+| S3 | 🟠 | Aucune balise Open Graph ni Twitter : un lien partagé sur LinkedIn (le canal principal de prospection) s'affiche sans image ni description choisies. |
+| S4 | 🟠 | Aucune donnée structurée (`Organization`, `Person`, `Product`/`Course`). |
+| S5 | 🟠 | Site en anglais alors que la cible 2027 est française : pas de page en français, pas de `hreflang`. |
+| S6 | ✅ 🟡 | URL peu parlantes (`/pages/HLCpage`). *Lot 1 : `/services`, `/learning-center`, `/contact`, avec redirections 301.* |
+
+### 3.3 Contenu et positionnement
+
+| # | Sév. | Constat |
+|---|---|---|
+| C1 | 🔴 | **Le site promeut SpacePlan**, marque **abandonnée** (le nom est celui d'un jeu publié par Devolver Digital, décision dans `proposition-offre-ecoles-ia.md` §13). Orbit, le produit 2027, n'apparaît nulle part. |
+| C2 | 🔴 | **Pas de mentions légales sur helioso.com** (obligatoires pour un professionnel, loi LCEN) ni de conditions générales de vente (indispensables avant la première vente). Les liens légaux renvoient vers hlc.helioso.com. |
+| C3 | 🟠 | **Identité incohérente** : « Helioso Consulting », « Singapore – Paris », alors que Fontainebleau Live déclare « Hugues Ricour, entrepreneur individuel, Helioso ». À aligner partout (nom, adresse, SIRET dans les mentions légales). |
+| C4 | 🟠 | Message de 2024 : conseil aux entreprises tech, « digital horizons ». Les trois offres 2027 (D : former les profs à l'IA ; B : business game Orbit en licence + séminaires ; C : animateurs certifiés) ne sont pas présentées. |
+| C5 | 🟠 | Accroche abstraite (« Expand your strategic & digital horizons ») : en 5 secondes, on ne sait pas ce que vend Helioso ni à qui. |
+| C6 | 🟠 | Trop de blocs « cartes » pour peu de contenu (3 bénéfices + carrousel + 3 publics à l'accueil, 4 publics + 4 thèmes sur la page HLC) : effet « template », loin du « simple et sobre ». Les séparateurs `___________________` font daté. |
+| C7 | 🟡 | Coquilles : « Initiiate the project », « Implement you plan », balises `</i>` et `</span>` orphelines (*corrigées au lot 1*). Des cartes « Students » et « Business Case » renvoient vers le formulaire de contact sans raison. |
+| C8 | 🟡 | Les références (Zensimu, TRIB3, Lingokids, REX) sont la meilleure preuve du site, mais elles sont enfouies en bas de la page Services. |
+
+### 3.4 Accessibilité et ergonomie
+
+| # | Sév. | Constat |
+|---|---|---|
+| A1 | 🟠 | Carrousel automatique (5 s) sans pause au clavier, boutons « ‹ › » sans libellé, aucun rôle ARIA. Sur 3 cartes, une simple grille fait mieux. |
+| A2 | 🟠 | Liens qui contiennent un `<button>` (`<a><button>`) : HTML invalide, double tabulation au clavier. |
+| A3 | 🟡 | Lien « Home » du pied de page vers `#` (*corrigé au lot 1*), icônes LinkedIn sans texte accessible, logo de 54 px avec `height="auto"`. |
+| A4 | 🟡 | Formulaire de contact : message d'erreur par `alert()`, pas de mention RGPD (à quoi servent les données, combien de temps), pas d'anti-spam (champ piège). |
+| A5 | 🟡 | Aucune mesure d'audience : on ne sait pas combien de visiteurs viennent, ni d'où. |
+
+---
+
+## 4. Benchmark
+
+Sites comparables : éditeurs de business games vendus aux établissements, et modèle « fresque » à animateurs certifiés (le modèle de la brique C).
+
+| Acteur | Ce qu'on retient | Ce qu'on évite |
+|---|---|---|
+| **Zensimu** (client d'Helioso) | Une page par public (« Educational institutions »), **tarifs publics** par formule (nombre de participants par session, sessions illimitées) : l'enseignant se fait une idée avant d'appeler. | — |
+| **Cesim, StratX** | Entrée par public (« Professors », « Corporate »), études de cas d'écoles nommées (ex. un défi à 1 400 étudiants de SKEMA), **démo gratuite** mise en avant. | Pas de prix : tout passe par un devis, ce qui ralentit un enseignant isolé. |
+| **ERPsim (HEC Montréal)** | Une page « Acheter » claire, une licence par étudiant et par cours, conditions écrites. | — |
+| **La Fresque du Climat** (modèle C) | Trois portes simples : *participer*, *animer* (se former), *organiser* (pour une organisation). | — |
+
+**Ce qu'il en ressort pour Helioso**
+
+1. **Une page par produit, avec un bouton « Essayer gratuitement »** : le chapitre gratuit d'Orbit est l'arme principale, comme la démo des concurrents.
+2. **Deux portes à l'achat** : « Acheter en ligne » (petit format, carte bancaire) et « Demander un devis » (établissement, bon de commande).
+3. **Des preuves en haut de page** : logos clients, parcours de Hugues (EA, Ubisoft), une phrase de témoignage dès le premier pilote.
+4. **Un prix « à partir de »** une fois validé (sprint S9 du plan Orbit), jamais avant : les prix sont en test.
+
+Sources : [Zensimu – Educational institutions](https://zensimu.com/solutions/educational-institutions), [Zensimu – Pricing](https://zensimu.com/pricing), [StratX – Professors](https://www.stratx-exl.com/professors), [Cesim](https://www.aacsb.edu/members/business/c/cesim-business-simulations), [ERPsim – Buy](https://erpsim.hec.ca/buy).
+
+---
+
+## 5. Recommandations
+
+Regroupées en lots, dans l'ordre conseillé. Chaque lot peut être mis en ligne seul.
+
+### Lot 1 — Réparer ✅ en ligne le 22 déc. 2026
+
+Ce qui a été fait (détail au §11, items L1-…) :
+
+1. **Routage Firebase** : la réécriture `"**" → /index.html` est retirée ; vraie page `404.html` (FR/EN, `noindex`) ; les pages sont servies à `/services`, `/learning-center`, `/contact` ; redirections 301 depuis toutes les anciennes adresses (`/pages/…`, `/HLC`, `/HLCpage`, `*.html`) ; sitemap et `canonical` alignés (T1, T2, S6).
+2. **Build de production réel** : le mode vient de `--mode production` (`argv.mode`) ; bundle avec empreinte (`bundle.[contenthash:8].js`), **de 622 Ko à 1,3 Ko** (T3).
+3. **Cache** : un an `immutable` seulement pour le bundle à empreinte ; CSS 1 jour, images 7 jours, pages 5 minutes avec revalidation. `style.css?v=2` et `bootstrap.min.css?v=2` contournent l'ancien cache « immuable » d'un an déjà présent chez les visiteurs (T4). **Règle : monter le `?v=` à chaque modification du CSS** jusqu'au lot 2.
+4. Chemins absolus partout ; `style.css` chargé par `<link>` sur toutes les pages (plus par le bundle) ; carrousel et formulaire protégés quand ils n'existent pas (T5, T6).
+5. Retirés : SDK Firebase (dépendance `firebase`), Bootstrap JS (aucun composant ne l'utilisait), `css-loader`, `style-loader`, `fs-extra` (T7, en partie).
+6. En-têtes de sécurité de base : `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`.
+7. Coquilles et balises orphelines corrigées, lien « Home » du pied de page vers `/`.
+8. **Outil de vérification** : `npm run test-hosting` rejoue 16 vérifications (pages, 301, 404, cache) sur `dist/` avec la configuration de `firebase.json`. *L'émulateur Firebase ignore redirections et en-têtes sous Windows (bug de son module `glob-slasher`) : le script le contourne.*
+
+### Lot 2 — Socle : une base saine et légère (~2 sessions)
+
+5. **Composants partagés avec Eleventy (11ty)** *(décidé le 22 déc.)* : un seul en-tête, un seul pied de page. Eleventy est un générateur de site statique gratuit et open source (licence MIT), sans service payant ni compte : il transforme des gabarits HTML en pages, n'envoie aucun JavaScript au visiteur, gère les langues et le sitemap. Webpack disparaît. Claude Code le maintient seul ; l'utilisateur n'a qu'à lancer `npm start` et `npm run deploy`.
+6. **Supprimer Bootstrap et Font Awesome** : une feuille de style unique et courte (variables de couleur, grille CSS), une quinzaine d'icônes en SVG dans le dépôt. Gain : plusieurs centaines de Ko et aucune dépendance externe.
+7. **Ménage des images** : supprimer doublons, fichiers `~` et images inutilisées ; AVIF/WebP en `<picture>` avec repli ; noms propres ; `width`/`height` partout.
+8. **Mesure d'audience sans cookie** : GoatCounter, comme Fontainebleau Live (pas de bandeau de cookies). Suivre en particulier les clics « Essayer Orbit » et « Demander un devis ».
+
+### Lot 3 — Contenu : repositionner le site (~2 à 3 sessions, avec l'utilisateur)
+
+9. **Langue : français d'abord, anglais ensuite** *(décidé le 22 déc.)* : `/` en français, `/en/` en anglais, `hreflang`. La cible 2027 est française ; l'anglais garde la crédibilité internationale (EA, Ubisoft, Singapour). Sur le domaine, voir §6.5.
+10. **Nouvelle accueil, en 5 blocs seulement** :
+    1. une phrase qui dit quoi et pour qui (piste : « Des business games et des formations pour apprendre à travailler avec l'IA », sous-titre pour les écoles) et deux boutons : *Essayer Orbit gratuitement* / *Parler à Hugues* ;
+    2. les trois offres (former les enseignants à l'IA ; Orbit en licence avec séminaires ; conseil et mentoring), une ligne chacune ;
+    3. Orbit en vedette (visuel, 3 lignes, bouton) ;
+    4. les preuves : logos clients et parcours de Hugues (EA, Ubisoft, titres) ;
+    5. « Nos projets » : Fontainebleau Live (§7), puis le pied de page.
+11. **Un `<h1>` visible par page**, des titres et descriptions réécrits, balises Open Graph avec une image de partage par page (LinkedIn), données structurées `Organization` et `Person`.
+12. **Retirer SpacePlan** de l'accueil et du menu (marque abandonnée). La page HLC devient le catalogue des jeux (§6).
+13. **Identité alignée** *(décidé le 22 déc.)* : « Helioso » partout (plus « Helioso Consulting », l'activité dépasse le conseil) ; plus « Singapore – Paris » ; localisation « Fontainebleau » (voir §6.4 pour l'adresse).
+14. **Page « À propos »** courte : Hugues, son parcours, pourquoi Helioso, la photo ; la section de l'accueil devient un résumé avec lien.
+15. Remplacer le carrousel par une grille, supprimer les séparateurs `___`, corriger les coquilles, `<a>` stylé en bouton à la place de `<a><button>`.
+
+### Lot 4 — Légal et vente (avant la première vente)
+
+16. **Mentions légales, politique de confidentialité et CGV sur helioso.com**, en français et en anglais. Les CGV couvrent la licence (durée, nombre d'utilisateurs, renouvellement, droit applicable), à faire relire par un juriste en même temps que `LICENSE.md` d'Orbit (déjà prévu au plan de sprints).
+17. **Formulaire de contact** : mention RGPD, champ piège anti-spam, message d'erreur dans la page, et un menu « Objet » (*Devis licence Orbit*, *Formation IA*, *Conseil*, *Autre*). Option : un lien de prise de rendez-vous (« Réserver 20 min de démo ») pour les rendez-vous découverte du sprint S3.
+18. **Achat de licence** : voir §6.3.
+
+### Lot 5 — Plus tard
+
+19. Témoignages et étude de cas du premier pilote (S6–S8 du plan Orbit).
+20. Page « Devenir animateur » pour la brique C, quand elle existera.
+21. Espace client (licences actives, factures), seulement si le volume le justifie.
+
+---
+
+## 6. Orbit et le Helioso Learning Center
+
+### 6.1 Où vit le jeu
+
+**Recommandation : le jeu reste sur `orbit.helioso.com`, le site le présente sur `helioso.com/orbit`.**
+
+- Le jeu est une application installable qui fonctionne hors ligne (service worker, état en local) : il lui faut son propre domaine, son propre cache et son propre rythme de mise en ligne. Le mélanger au site vitrine compliquerait les deux.
+- Le dépôt Orbit est public et déjà prévu pour `orbit.helioso.com` (plan de sprints, décision du 26 nov.). Hébergement possible : un deuxième site Firebase Hosting dans le même projet, ou GitHub Pages depuis le dépôt Orbit.
+- Le site garde ce qui sert à vendre : la présentation, la vidéo ou la démo courte, les publics, le déroulé d'une séance, les tarifs (quand ils seront validés), l'achat et le devis.
+
+### 6.2 Le Learning Center
+
+- **`/learning-center`** (ou `/jeux`) : le catalogue, une carte par jeu. Au début une seule carte, Orbit : Studio, puis *Média local* et *Industrie* « bientôt ».
+- **`/orbit`** : la page produit. Blocs : promesse (« Pilotez une équipe humains + agents IA, en 3 heures ») ; démo courte intégrée ou en vidéo ; *Essayer le chapitre gratuit* → `orbit.helioso.com` ; pour qui (écoles d'ingénieurs, IUT, puis business schools) ; ce que les étudiants apprennent (les 3 leçons, sans tout dévoiler) ; comment se passe une séance (3 heures, équipes de 3, animateur) ; licence et séminaires → *Acheter* / *Demander un devis*.
+- **SpacePlan et hlc.helioso.com** : SpacePlan est l'ancêtre d'Orbit. Recommandation : ne plus le promouvoir, laisser `hlc.helioso.com` en ligne le temps de prévenir les éventuels utilisateurs, puis le rediriger vers `/learning-center`. *À décider (§9, Q3).*
+- Le jeu renvoie vers le site : son écran de fin a un lien « Helioso » (GDD 1.10) ; le faire pointer vers `helioso.com/orbit`.
+
+### 6.3 Paiement et licences
+
+**Constat clé : la plupart des clients cibles ne paieront pas par carte.** Les IUT et les universités sont des établissements publics : ils commandent par **bon de commande** et reçoivent les factures sur **Chorus Pro**, obligatoire et gratuit pour les fournisseurs ([economie.gouv.fr](https://www.economie.gouv.fr/entreprises/gerer-sa-comptabilite-et-ses-demarches/marches-publics-la-facturation-electronique), [Université Paris-Saclay, FAQ fournisseurs](https://www.universite-paris-saclay.fr/faq-fournisseurs)). Les écoles privées paient le plus souvent par virement sur facture.
+
+D'où deux parcours :
+
+| Parcours | Pour qui | Comment |
+|---|---|---|
+| **Demander un devis** (principal) | Établissement, département | Formulaire → devis PDF → bon de commande → facture (Chorus Pro pour le public) → code de licence envoyé par e-mail |
+| **Acheter en ligne** (secondaire) | Enseignant, consultant, petite structure, licence courte | Paiement par carte → code de licence envoyé automatiquement |
+
+**Outil de paiement : Stripe** *(décidé le 22 déc. : l'utilisateur a déjà un compte Stripe, utilisé par Fontainebleau Live)*. Checkout ou Payment Links pour la carte, Stripe Invoicing pour les factures payables par virement.
+
+- La facture est au nom d'Helioso, ce qu'un client B2B français attend.
+- Les plateformes « merchant of record » (Paddle, Lemon Squeezy) gèrent la TVA du monde entier, mais facturent **à leur nom** et prennent environ 5 % + 0,50 € par vente ([comparatif](https://dev.to/jettfu/stripe-vs-paddle-vs-lemon-squeezy-fee-comparison-2026-2c77)) : utile pour vendre à des particuliers partout dans le monde, peu adapté à des écoles françaises.
+- **TVA** : l'établissement Helioso est en **franchise en base de TVA** (§6.4). Devis et factures portent la mention « TVA non applicable, art. 293 B du CGI » ; Stripe ne collecte pas de TVA (Stripe Tax désactivé). Surveiller le seuil de la franchise avec le comptable : le franchir change les prix affichés et les factures.
+
+**Délivrance du code de licence**, en deux temps (cohérent avec le « cadenas simple » d'Orbit, N1) :
+
+1. **Au début (premières ventes)** : code créé à la main par l'utilisateur et envoyé par e-mail. Zéro code serveur, adapté à 5 ou 6 établissements.
+2. **Ensuite** : une fonction serveur (Firebase Functions, déjà utilisée par HLC) reçoit la confirmation de paiement de Stripe, crée le code dans Firestore et l'envoie ; le jeu vérifie le code. La clé secrète Stripe ne va **jamais** dans un dépôt.
+
+Calendrier : le plan Orbit prévoit le vrai code de licence en S2 (18–31 janv. 2027), la mise en ligne en S3 (1er–14 févr.) et l'offre chiffrée en S9 (fin avril). Le site n'a donc besoin, en février, que du **parcours devis** et du **chapitre gratuit** ; le paiement en ligne peut attendre que les prix soient validés.
+
+### 6.4 Identité légale et adresse publique
+
+**Les faits** (au 5 oct. 2026, communiqués par l'utilisateur) :
+
+- Helioso n'est **pas une société** : c'est le nom d'une activité de l'**entreprise individuelle (EI) de Hugues Ricour**, SIREN 933 662 553. Le nom est déposé à l'INPI (marque ou nom commercial : à vérifier).
+- L'activité Helioso est l'établissement **SIRET 933 662 553 00033** (programmation informatique, APE 62.01Z), créé le 12 janv. 2026, au **domicile** de l'utilisateur ; régime **micro-BIC** (option pour le réel possible jusqu'au printemps 2027), **TVA en franchise en base**.
+- L'autre établissement de l'EI (00025, siège) est une location meublée, sans lien avec le site.
+- *Ce document ne contient aucune adresse postale : le dépôt peut être public.*
+
+**La contrainte.** L'utilisateur ne veut pas afficher son adresse personnelle. Mais :
+
+- les **mentions légales** d'un professionnel, personne physique, doivent donner nom, adresse, téléphone et numéro d'immatriculation (loi LCEN, art. 6) ;
+- les **devis, factures et CGV** doivent porter l'adresse du vendeur, et **Chorus Pro** comme **Stripe** (reçus, fiche entreprise) la demandent aussi.
+
+On ne peut donc pas vendre sans adresse publique. La question est : **laquelle ?**
+
+| Option | Pour | Contre |
+|---|---|---|
+| **A. Domiciliation commerciale** (recommandée) : une société de domiciliation agréée fournit une adresse professionnelle, on y transfère l'établissement 00033 | L'adresse personnelle disparaît du site, des factures, de Stripe et des annuaires à venir ; courrier reçu et scanné ; adresse stable même en cas de déménagement | Abonnement mensuel (quelques dizaines d'euros, à comparer) ; une formalité de transfert au guichet unique de l'INPI ; les annuaires (Pappers…) gardent l'historique |
+| B. Adresse du siège (la location meublée) | Gratuit, adresse légale de l'EI | Le courrier arrive chez les locataires ; expose le logement loué ; mélange deux activités |
+| C. Ville seulement, comme Fontainebleau Live aujourd'hui (« 77300 Fontainebleau ») | Gratuit, immédiat | Mentions légales incomplètes ; impossible sur les devis, factures et CGV |
+
+**Décision du 22 déc. 2026 : l'utilisateur accepte d'utiliser son adresse personnelle** (celle de l'établissement Helioso) pour les mentions légales, les devis, les factures et les CGV. La domiciliation (option A) reste possible plus tard. Pour limiter l'exposition, l'adresse complète n'apparaît **que là où la loi l'exige** (mentions légales, CGV, devis, factures, Stripe, Chorus Pro) ; ailleurs (pied de page, À propos), on écrit « Fontainebleau ».
+
+*Recommandation initiale, gardée pour mémoire :* l'option A, avant la première vente (rendez-vous découverte en S3, offre chiffrée en S9). En complément :
+
+- demander à l'INSEE la **diffusion partielle** des données SIRENE (l'adresse personnelle n'est plus publiée en données ouvertes), à vérifier ;
+- un **numéro de téléphone professionnel** (seconde ligne ou numéro virtuel) plutôt que le portable personnel ;
+- une fois l'adresse choisie, **aligner les mentions légales de Fontainebleau Live** (autre dépôt) sur celles de helioso.com.
+
+*Les compléments ci-dessus (diffusion partielle INSEE, téléphone professionnel, alignement de Fontainebleau Live) restent utiles.*
+
+### 6.5 Le domaine helioso.fr
+
+**Constat (22 déc. 2026)** : `helioso.fr` est **libre** (inconnu de l'AFNIC). `helioso.com` est enregistré depuis 2014 chez GoDaddy, jusqu'au 3 mai 2029.
+
+**Recommandation : réserver helioso.fr, sans en faire l'adresse principale.**
+
+- **Pas nécessaire** au fonctionnement : le site français reste sur `helioso.com` (`/` en français, `/en/` en anglais). Changer de domaine casserait les e-mails (`contact@helioso.com`), les sous-domaines (`hlc`, `orbit`), le référencement acquis et les liens de Fontainebleau Live.
+- **Utile comme protection** pour quelques euros par an : un visiteur français qui tape `helioso.fr` arrive au bon endroit, et personne ne peut l'utiliser pour se faire passer pour Helioso auprès des écoles (hameçonnage, faux devis).
+- **Comment** : l'acheter chez GoDaddy (même compte que `.com`, le plus simple) ou chez un bureau d'enregistrement français (OVHcloud, Gandi) ; l'EI, immatriculée en France, est éligible. Puis l'ajouter à Firebase Hosting en domaine **redirigé vers `https://www.helioso.com`** (HTTPS gratuit, redirection 301). C'est l'utilisateur qui achète le domaine ; Claude Code peut ensuite préparer la redirection.
+
+---
+
+## 7. Fontainebleau Live
+
+**Recommandation : le mentionner, sobrement, comme une réalisation d'Helioso, pas comme une offre.**
+
+Pourquoi c'est utile :
+
+- **C'est une preuve concrète.** Un produit en ligne, construit et exploité par Helioso avec l'IA, avec un vrai trafic : exactement ce que l'offre « Enseigner avec l'IA » prétend enseigner.
+- **C'est l'origine d'un scénario.** *Orbit : Média local* hérite de Fontainebleau Live : le lien raconte une histoire cohérente.
+- **Le lien existe déjà dans l'autre sens** (« Un projet Helioso » dans le pied de page de Fontainebleau Live) ; le rendre réciproque est naturel.
+
+Comment :
+
+- **Un bloc « Nos projets »** en bas de l'accueil (ou une section de la page « À propos ») : logo ou capture, une phrase (« L'agenda des sorties autour de Fontainebleau, collecté et mis à jour automatiquement par des agents IA »), un chiffre d'audience si l'utilisateur le souhaite, un lien « Voir le site → ».
+- **Un lien dans le pied de page** : « Fontainebleau Live, un projet Helioso ».
+- **Pas dans le menu principal** : ce n'est pas ce qu'on vend, et le menu doit rester à 4 entrées.
+- Lien normal (suivi par Google) : deux sites du même éditeur qui se citent, c'est légitime.
+- Ne pas confondre les deux marques : Fontainebleau Live garde son ton grand public ; helioso.com en parle comme d'un cas d'étude.
+
+---
+
+## 8. Arborescence cible
+
+```
+/                     Accueil (FR)
+/orbit                Helioso Orbit : présentation, essai gratuit, devis, achat
+/learning-center      Catalogue des jeux (HLC)
+/services             Formation IA, séminaires, conseil et mentoring
+/a-propos             Hugues Ricour, Helioso, nos projets (Fontainebleau Live)
+/contact              Formulaire (objet : devis, formation, conseil, autre)
+/mentions-legales
+/confidentialite
+/cgv
+/en/...               Les mêmes pages en anglais
+404.html
+```
+
+Menu principal : **Orbit · Services · À propos · Contact** (le Learning Center est atteint depuis Orbit et le pied de page tant qu'il n'y a qu'un jeu). Redirections 301 depuis les anciennes adresses (`/pages/services`, `/pages/HLCpage`, `/pages/contact`, `/HLC` : faites au lot 1 ; à compléter à chaque page renommée).
+
+**Identité visuelle** : garder l'orange Helioso et la sobriété actuelle (fond blanc, texte anthracite), une seule police pour le texte (Inter, déjà utilisée par Orbit et chargée en local), des photos réelles plutôt que des images génériques. Orbit garde sa propre palette (sarcelle, cyan, ambre) sur sa page et dans le jeu.
+
+---
+
+## 9. Questions ouvertes (à trancher par l'utilisateur)
+
+| # | Question | Recommandation | État |
+|---|---|---|---|
+| Q1 | Outil de build : Eleventy, ou webpack conservé ? | Eleventy | **Tranché le 22 déc. : Eleventy** (gratuit, maintenu par Claude Code) |
+| Q2 | Langues : français d'abord, ou anglais seul ? | Français d'abord + anglais | **Tranché le 22 déc. : français d'abord** |
+| Q3 | SpacePlan et hlc.helioso.com : garder, rediriger, fermer ? | Ne plus le promouvoir, puis rediriger vers le Learning Center | Ouvert |
+| Q4 | Identité : « Helioso » ou « Helioso Consulting » ? | « Helioso » | **Tranché le 22 déc. : « Helioso »** (l'activité dépasse le conseil) |
+| Q5 | Paiement en ligne dès février, ou devis seulement jusqu'à la validation des prix (S9) ? | Devis seulement en février, Stripe ensuite | Ouvert (Stripe retenu comme outil) |
+| Q6 | Publier un chiffre d'audience de Fontainebleau Live ? | Oui si l'ordre de grandeur est stable | Ouvert |
+| Q7 | Hébergement d'orbit.helioso.com : Firebase (même projet) ou GitHub Pages ? | Firebase, pour ajouter les fonctions de licence plus tard | Ouvert |
+| Q8 | Adresse publique : domiciliation commerciale, siège, ou ville seulement ? (§6.4) | Domiciliation commerciale avant la première vente | **Tranché le 22 déc. : adresse personnelle**, seulement sur les pages et documents légaux |
+| Q9 | Réserver helioso.fr ? (§6.5) | Oui, en redirection vers helioso.com | **Tranché le 22 déc. : oui**, réserver puis rediriger |
+
+---
+
+## 10. Journal des décisions
+
+| Date | Décision | Pourquoi |
+|---|---|---|
+| 2026-12-22 | Création du `CLAUDE.md` et de ce document ; audit complet sans code | Reprendre le site avant d'y présenter Orbit |
+| 2026-12-22 | Principe : le site reste simple et sobre ; il présente le jeu, le jeu vit sur `orbit.helioso.com` (proposé, à valider) | Rythmes de mise en ligne et contraintes hors ligne différents |
+| 2026-12-22 | **Eleventy** remplacera webpack au lot 2 (Q1) | Gratuit (MIT), sans compte ni service ; gabarits partagés, langues et sitemap intégrés ; Claude Code le maintient en autonomie |
+| 2026-12-22 | **Français d'abord**, anglais ensuite, sur helioso.com (Q2) | Cible 2027 : écoles françaises ; l'anglais garde la crédibilité internationale |
+| 2026-12-22 | Le nom est **« Helioso »**, plus « Helioso Consulting » ; plus « Singapore – Paris » (Q4) | L'activité dépasse le conseil (jeux, formations, produits) ; identité alignée sur l'EI |
+| 2026-12-22 | **Stripe** pour le paiement en ligne | Compte existant (Fontainebleau Live) ; facture au nom d'Helioso ; franchise en base de TVA |
+| 2026-12-22 | ~~L'adresse personnelle n'est jamais publiée~~ (remplacé le même jour, voir ligne suivante) | — |
+| 2026-12-22 | **Adresse personnelle utilisée** pour mentions légales, CGV, devis, factures, Stripe et Chorus Pro ; ailleurs, « Fontainebleau » seulement (Q8) | Choix de l'utilisateur : pas d'abonnement de domiciliation ; exposition limitée aux pages exigées par la loi |
+| 2026-12-22 | **Réserver helioso.fr** et le rediriger en 301 vers `https://www.helioso.com` (Q9) | Protection de la marque et des écoles contre l'usurpation ; helioso.com reste l'adresse principale |
+| 2026-12-22 | **Lot 1 codé** : routage sans réécriture, 404, adresses `/services`, `/learning-center`, `/contact` avec 301, build de production réel, cache par type de fichier, SDK Firebase et Bootstrap JS retirés, `npm run test-hosting` | Corrige T1 à T6 et S6 ; vérifié en local (16 vérifications), pas encore en ligne |
+| 2026-12-22 | **Lot 1 en ligne**, vérifié sur www.helioso.com | Les sous-pages sont enfin indexables ; les anciennes adresses redirigent |
+| 2026-12-22 | Les pages restent en anglais jusqu'au lot 3 | Le lot 1 ne touche pas au contenu ; la version française arrive avec la refonte Eleventy |
+
+---
+
+## 11. Roadmap et backlog
+
+### 11.1 Les lots
+
+| Lot | Contenu | Échéance visée | État |
+|---|---|---|---|
+| 0 | Audit, CLAUDE.md, document de design | 22 déc. 2026 | Fait |
+| 1 | Réparer : routage, 404, build de production, cache | Déc. 2026 | **Fait, en ligne le 22 déc.** (reste L1-10) |
+| 2 | Socle Eleventy, sans Bootstrap ni Font Awesome, images, mesure | Janv. 2027 | À faire |
+| 3 | Contenu : FR/EN, accueil, À propos, page Orbit, Learning Center, Fontainebleau Live | Avant le 1er févr. 2027 (mise en ligne d'Orbit, S3) | À faire |
+| 4 | Légal et vente : adresse, mentions, CGV, devis ; Stripe ensuite | Devis en févr. ; Stripe après S9 | À faire (Q5, Q8) |
+| 5 | Témoignages, page animateurs, espace client | 2e semestre 2027 | Idée |
+
+### 11.2 Le backlog
+
+État : ✅ fait · 🔧 codé, pas en ligne · ⏳ à faire · 👤 action de l'utilisateur · 💡 idée.
+
+| # | Item | État | Notes |
+|---|---|---|---|
+| L1-1 | Routage Firebase : plus de réécriture vers l'accueil, `404.html` | ✅ | T1, T2 |
+| L1-2 | Adresses `/services`, `/learning-center`, `/contact`, redirections 301 depuis les anciennes, `canonical` et sitemap alignés | ✅ | S6 |
+| L1-3 | Build de production réel (`argv.mode`), bundle à empreinte | ✅ | T3 ; 622 Ko → 1,3 Ko |
+| L1-4 | Cache par type de fichier, `?v=2` sur les CSS | ✅ | T4 ; monter `?v=` à chaque changement de CSS |
+| L1-5 | `style.css` en `<link>` partout, chemins absolus, carrousel protégé | ✅ | T5, T6 |
+| L1-6 | Retrait du SDK Firebase, de Bootstrap JS et des chargeurs CSS | ✅ | T7 (en partie) |
+| L1-7 | En-têtes de sécurité de base | ✅ | — |
+| L1-8 | `npm run test-hosting` : 16 vérifications de `firebase.json` en local | ✅ | Contourne le bug Windows de l'émulateur |
+| L1-9 | Mise en ligne du lot 1 (`firebase login --reauth`, puis `npm run deploy`) | ✅ | 22 déc. ; vérifié en ligne : 4 pages en 200, 8 redirections 301, 404, cache et en-têtes conformes |
+| L1-10 | Soumettre le nouveau sitemap dans Google Search Console et demander l'indexation de `/services`, `/learning-center`, `/contact` | 👤 | Accès à Search Console à confirmer |
+| L2-1 | Migration vers Eleventy : gabarits d'en-tête et de pied de page, une page = un fichier, sitemap généré | ⏳ | Remplace webpack |
+| L2-2 | Retirer Bootstrap CSS et Font Awesome : feuille de style courte, icônes SVG locales | ⏳ | T7 |
+| L2-3 | Ménage des images : doublons, fichiers `~`, inutilisées, `<picture>`, `width`/`height` | ⏳ | T8 ; 14 Mo aujourd'hui |
+| L2-4 | GoatCounter (sans cookie), clics « Essayer Orbit » et « Devis » | ⏳ | A5 |
+| L2-5 | Contraste des boutons : blanc sur `#ff6200` ≈ 3:1, sous le minimum AA (4,5:1) ; orange plus foncé pour le texte et les boutons | ⏳ | Constat du lot 1 |
+| L2-6 | `README.md` et `LICENSE.txt` à jour | ⏳ | T9 |
+| L3-1 | Structure FR (`/`) et EN (`/en/`), `hreflang`, sélecteur de langue | ⏳ | Q2 |
+| L3-2 | Nouvel accueil en 5 blocs | ⏳ | C4, C5, C6 |
+| L3-3 | `<h1>` visibles, titres et descriptions, Open Graph, données structurées | ⏳ | S2, S3, S4 |
+| L3-4 | Retirer SpacePlan, page Learning Center en catalogue | ⏳ | C1, Q3 |
+| L3-5 | Identité « Helioso » partout, plus « Singapore – Paris » | ⏳ | C3, Q4 |
+| L3-6 | Page À propos et bloc « Nos projets » (Fontainebleau Live) | ⏳ | §7, Q6 |
+| L3-7 | Page `/orbit` : promesse, démo, chapitre gratuit, devis | ⏳ | Dépend de la mise en ligne d'Orbit (S3) |
+| L3-8 | Grille à la place du carrousel, `<a>` boutons, séparateurs retirés | ⏳ | A1, A2, C6 |
+| L4-1 | Choisir l'adresse publique | ✅ | Q8 : adresse personnelle, seulement sur les pages et documents légaux |
+| L4-2 | Mentions légales, confidentialité, CGV (FR/EN) ; relecture juriste avec la licence d'Orbit | ⏳ | C2 ; après L4-1 |
+| L4-3 | Formulaire : objet, mention RGPD, anti-spam, erreurs dans la page | ⏳ | A4 |
+| L4-4 | Parcours « Demander un devis » | ⏳ | Pour S3 |
+| L4-5 | Stripe : Payment Links et Invoicing, mention art. 293 B | ⏳ | Après S9 (Q5) |
+| L4-6 | Code de licence automatique (Firebase Functions + webhook Stripe) | 💡 | Après les premières ventes |
+| D-1 | **Réserver helioso.fr** (GoDaddy, même compte que helioso.com, ou OVHcloud / Gandi) | 👤 | Décidé (Q9, §6.5) ; à faire par l'utilisateur |
+| D-2 | **Rediriger helioso.fr et www.helioso.fr** vers `https://www.helioso.com` (domaine ajouté dans Firebase Hosting en redirection 301, HTTPS automatique ; enregistrements DNS chez le bureau d'enregistrement) | ⏳ | Après D-1 ; Claude Code guide la configuration |
+| X-1 | Aligner les mentions légales de Fontainebleau Live (aujourd'hui « 77300 Fontainebleau » seulement) sur celles de helioso.com | ⏳ | Autre dépôt |

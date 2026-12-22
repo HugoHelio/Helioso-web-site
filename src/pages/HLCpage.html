@@ -8,11 +8,11 @@
     <meta name="author" content="Hugues Ricour">
     <title>Helioso - SpacePlan e-learning Game - Tech Project Management </title>
     
-    <link rel="canonical" href="https://www.helioso.com/HLCpage">
+    <link rel="canonical" href="https://www.helioso.com/learning-center">
 
   <!-- ✅ Preload & async load Bootstrap -->
-  <link rel="preload" href="/assets/css/bootstrap.min.css" as="style" onload="this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/assets/css/bootstrap.min.css"></noscript>
+  <link rel="preload" href="/assets/css/bootstrap.min.css?v=2" as="style" onload="this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/assets/css/bootstrap.min.css?v=2"></noscript>
 
   <!-- ✅ Preload & async load Font Awesome -->
   <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" as="style" onload="this.rel='stylesheet'">
@@ -23,7 +23,7 @@
 
 
   <!-- ✅ Your main stylesheet (load last so it can override others) -->
-  <!-- <link rel="stylesheet" href="/assets/css/style.css"> -->
+  <link rel="stylesheet" href="/assets/css/style.css?v=2">
 
   <!-- Optional: preconnect for CDN performance -->
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
@@ -110,7 +110,7 @@
   <div class="d-flex flex-wrap align-items-center justify-content-between" style="padding: 10px 5%;">
 
     <!-- Logo -->
-    <a href="/index.html" class="d-flex align-items-center text-decoration-none">
+    <a href="/" class="d-flex align-items-center text-decoration-none">
       <img src="/assets/img/brand/LogoNew_Helioso_v1.avif" alt="Helioso logo" width="54" height="auto">
       <span style="margin-left: 14px; letter-spacing: 2px; font-size: 28px; font-weight: 550; color: rgb(255, 77, 0);">
         HELIOSO
@@ -120,19 +120,19 @@
     <!-- Nav -->
     <ul class="nav d-flex flex-wrap justify-content-end" style="font-size: 15px; gap: 20px; margin: 0; padding: 0; margin-top: 6px;">
       <li>
-        <a href="/pages/services.html" class="nav-link px-2" >
+        <a href="/services" class="nav-link px-2" >
           <svg class="bi d-block mx-auto mb-1" width="22" height="22"><use xlink:href="#boxes"/></svg>
           <span id="btnservices">Services</span>
         </a>
       </li>
       <li>
-        <a href="/pages/HLCpage.html" class="nav-link px-2" style="color: #ff3700;">
+        <a href="/learning-center" class="nav-link px-2" style="color: #ff3700;">
           <svg class="bi d-block mx-auto mb-1" width="22" height="22"><use xlink:href="#joystick"/></svg>
           <span id="btnhlc">Learning Center</span>
         </a>
       </li>
       <li>
-        <a href="/pages/contact.html" class="nav-link px-2" >
+        <a href="/contact" class="nav-link px-2" >
           <svg class="bi d-block mx-auto mb-1" width="22" height="22"><use xlink:href="#chevron-right"/></svg>
           <span id="btncontact">Contact</span>
         </a>
@@ -190,7 +190,7 @@
     
     <div class="text-center">
       <a href="https://hlc.helioso.com/#en">
-      <img src="../assets/img/brand/SpacePlan-bug.avif" alt="SpacePlan Logo" width="230" height="auto" style="padding: 2px;"/>
+      <img src="/assets/img/brand/SpacePlan-bug.avif" alt="SpacePlan Logo" width="230" height="auto" style="padding: 2px;"/>
     <br/>
       </a>
     </div>
@@ -207,7 +207,7 @@
 
     <div class="carousel-track">
       <div class="carousel-slide">
-        <a href="/pages/contact.html" class="carousel-card" style="text-decoration: none;">
+        <a href="/contact" class="carousel-card" style="text-decoration: none;">
           <h3>Build a Business Case</h3>
           <p>Market insights, opportunity & solutions.<br/>
              Project Mandate, Objectives, Timeline<br/>
@@ -216,18 +216,18 @@
         </a>
       </div>
       <div class="carousel-slide">
-        <a href="/pages/contact.html" class="carousel-card">
-          <h3>Initiiate the project</h3>
+        <a href="/contact" class="carousel-card">
+          <h3>Initiate the project</h3>
           <p>Scope definition, Process flow.<br/>
              Deliverables prioritization, Planning.<br/>
              Staffing, Budget, Risk management</p>
-          <p class="icon" style="font-size: 30px; color:#ff6c11"><i class="fa-solid fa-file-lines"></i></i></p>
+          <p class="icon" style="font-size: 30px; color:#ff6c11"><i class="fa-solid fa-file-lines"></i></p>
     
         </a>
       </div>
       <div class="carousel-slide">
-        <a href="/pages/HLCpage.html" class="carousel-card">
-          <h3>Implement you plan</h3>
+        <a href="/learning-center" class="carousel-card">
+          <h3>Implement your plan</h3>
           <p style="text-decoration: none;">Estimates, dependencies, Gantt chart definition.<br/>
              Features & backlog development.<br/>
              User Testing, polish and retrospective.<br/>
@@ -352,7 +352,6 @@
           <button type="button" class="btn btn-warning" style="z-index: 8; font-size: 19px; box-shadow: 1px 2px 4px 1px rgba(0, 0, 0, 0.16), 2px 2px 6px 2px rgba(0, 0, 0, 0.11); margin-bottom: 6px;">
           <strong><span id="tryn">Play SpacePlan now for free</span> &raquo;</strong></button>
       </a>
-    </span>
     
   </div>
 
@@ -506,13 +505,13 @@ and demonstrate practical project experience in interviews and professional sett
 
     <ul class="nav justify-content-center flex-wrap" style="padding: 0; margin: 10px 0; list-style: none;">
         <li style="margin: 5px 15px;">
-            <a href="#" class="nav-link text-white d-flex align-items-center" style="gap: 5px;">
+            <a href="/" class="nav-link text-white d-flex align-items-center" style="gap: 5px;">
                 <svg class="bi" width="18" height="18" style="color: #f4f4f4;"><use xlink:href="#home"/></svg>
                 Home
             </a>
         </li>
         <li style="margin: 5px 15px;">
-            <a href="/pages/contact.html" class="nav-link text-white d-flex align-items-center" style="gap: 5px;">
+            <a href="/contact" class="nav-link text-white d-flex align-items-center" style="gap: 5px;">
                 <svg class="bi" width="18" height="18" fill="currentColor"><use xlink:href="#chat-quote-fill"/></svg>
                 Contact
             </a>
@@ -536,7 +535,6 @@ and demonstrate practical project experience in interviews and professional sett
 </main>
 
    
-    <script src="./assets/js/bootstrap.bundle.min.js" defer></script>
 
  <!--   <script  src="./js/index.js"></script>  --> 
    
