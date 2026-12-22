@@ -17,7 +17,7 @@ Il mentionne aussi **Fontainebleau Live** (`../App-events-Fontainebleau`, fontai
 
 ## À lire en premier
 
-**[docs/design-site-helioso.md](docs/design-site-helioso.md) fait autorité** : l'état du site, l'audit, les choix, l'arborescence cible, le journal des décisions et la roadmap. Consulte-le avant toute modification, et **mets-le à jour dans le même commit que le code** (journal des décisions et roadmap).
+**[docs/design-site-helioso.md](docs/design-site-helioso.md) fait autorité** (les devis et factures, faits dans Tiime : [docs/vente/devis-et-factures.md](docs/vente/devis-et-factures.md)) : l'état du site, l'audit, les choix, l'arborescence cible, le journal des décisions et la roadmap. Consulte-le avant toute modification, et **mets-le à jour dans le même commit que le code** (journal des décisions et roadmap).
 
 L'utilisateur prépare aussi le projet en discussion avec Claude (chat), que Claude Code ne voit pas : les décisions sont toujours reportées dans le document de design. Si une demande contredit le document, le signaler et demander lequel des deux fait foi.
 
