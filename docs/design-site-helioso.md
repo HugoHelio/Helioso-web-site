@@ -325,13 +325,15 @@ Menu principal : **Orbit · Services · À propos · Contact** (le Learning Cent
 |---|---|---|---|
 | Q1 | Outil de build : Eleventy, ou webpack conservé ? | Eleventy | **Tranché le 22 déc. : Eleventy** (gratuit, maintenu par Claude Code) |
 | Q2 | Langues : français d'abord, ou anglais seul ? | Français d'abord + anglais | **Tranché le 22 déc. : français d'abord** |
-| Q3 | SpacePlan et hlc.helioso.com : garder, rediriger, fermer ? | Ne plus le promouvoir, puis rediriger vers le Learning Center | Ouvert |
+| Q3 | SpacePlan et hlc.helioso.com : garder, rediriger, fermer ? | Ne plus le promouvoir, puis rediriger vers le Learning Center | **Tranché le 22 déc. : recommandation retenue** (plus de SpacePlan sur le site ; hlc.helioso.com redirigé plus tard) |
 | Q4 | Identité : « Helioso » ou « Helioso Consulting » ? | « Helioso » | **Tranché le 22 déc. : « Helioso »** (l'activité dépasse le conseil) |
 | Q5 | Paiement en ligne dès février, ou devis seulement jusqu'à la validation des prix (S9) ? | Devis seulement en février, Stripe ensuite | Ouvert (Stripe retenu comme outil) |
 | Q6 | Publier un chiffre d'audience de Fontainebleau Live ? | Oui si l'ordre de grandeur est stable | Ouvert |
 | Q7 | Hébergement d'orbit.helioso.com : Firebase (même projet) ou GitHub Pages ? | Firebase, pour ajouter les fonctions de licence plus tard | Ouvert |
 | Q8 | Adresse publique : domiciliation commerciale, siège, ou ville seulement ? (§6.4) | Domiciliation commerciale avant la première vente | **Tranché le 22 déc. : adresse personnelle**, seulement sur les pages et documents légaux |
 | Q9 | Réserver helioso.fr ? (§6.5) | Oui, en redirection vers helioso.com | **Tranché le 22 déc. : oui**, réserver puis rediriger |
+| Q10 | Page Services : la garder ? Elle porte les thèmes du conseil (design thinking, mécaniques de rétention, engagement, excellence opérationnelle, transformation digitale) que l'accueil résume | La garder, en français, comme page détaillée des trois offres ; l'accueil cite les thèmes en une ligne | **Tranché le 22 déc. : recommandation retenue** |
+| Q11 | « Nos jeux » : une page `/learning-center` qui présente Orbit en détail, ou un catalogue plus une page `/orbit` ? | Une seule page tant qu'il n'y a qu'un jeu ; `/orbit` plus tard, quand un 2ᵉ jeu arrive | **Tranché le 22 déc. : recommandation retenue** |
 
 ---
 
@@ -358,6 +360,20 @@ Menu principal : **Orbit · Services · À propos · Contact** (le Learning Cent
 | 2026-12-22 | Pas de balise `<picture>` de repli pour les images | AVIF est lu par tous les navigateurs récents ; une seule version par image reste plus simple |
 | 2026-12-22 | `LICENSE.txt` : tous droits réservés (au lieu d'un texte MIT tronqué) | Cohérent avec la licence d'Orbit ; licences des icônes mentionnées |
 | 2026-12-22 | Les pages restent en anglais jusqu'au lot 3 | Le lot 1 ne touche pas au contenu ; la version française arrive avec la refonte Eleventy |
+| 2026-12-22 | **Nouvelle photo d'équipe** (retouchée par Gemini) : `presentation/equipe.avif`, recadrée pour ôter le filigrane ; l'original est gardé dans `design/sources/` | Remplace `TeamWork6.avif` à l'accueil ; `dist/` est régénéré, les images vont donc dans `src/assets/img/` |
+| 2026-12-22 | **Maquette de l'accueil (lot 3)** : accroche avec `<h1>` visible, 3 offres, bandeau Orbit aux couleurs du jeu (nuit, sarcelle, ambre) avec une capture du plateau, fondateur et clients, « Nos projets » (Fontainebleau Live), pied de page en français | Un message par bloc ; Orbit garde son identité dans un bandeau, le reste du site garde l'orange Helioso. Page de travail jamais générée par le build |
+| 2026-12-22 | **Maquette v2**, après le retour de l'utilisateur : accroche générale (« Faire grandir les équipes, par le jeu et le numérique. », surtitre « Business games · Formation · Solutions digitales · Conseil »), boutons « Découvrir nos solutions » et « Prendre contact » ; menu **Nos jeux** · Services · À propos · Contact (au lieu de « Orbit », §8) ; le bandeau Orbit devient « Nos jeux » | Helioso propose plusieurs jeux, des services, des solutions digitales et du conseil : l'accueil ne doit pas se limiter à l'IA ni à Orbit |
+| 2026-12-22 | Proposé (maquette v2) : **boutons en orange du logo `#ff6a1f` à texte foncé `#1f1f1f`** (5,7:1) ; l'orange foncé `#c84a00` ne sert plus qu'aux petits textes | L'orange foncé était jugé « tristounet » et loin du logo ; le texte blanc sur l'orange vif reste interdit (3:1) |
+| 2026-12-22 | Maquette : vrai logo de Fontainebleau Live (feuille de chêne, icône d'application du site FBL) dans « Nos projets » : `presentation/fontainebleau-live.avif` | Demande de l'utilisateur ; l'icône seule reste lisible en petit, le nom est écrit à côté |
+| 2026-12-22 | Accroche de la maquette v2 **validée** ; avant d'appliquer l'accueil, trancher Services (Q10) et le Learning Center (Q11, Q3) ; Contact adoptera le même visuel | Retour de l'utilisateur : les pages doivent évoluer ensemble |
+| 2026-12-22 | **Services gardé** (Q10), **Learning Center en une seule page** qui présente Orbit en détail (Q11), **SpacePlan retiré du site** (Q3) | Les thèmes du conseil (design thinking, rétention, engagement, excellence opérationnelle, transformation digitale) gardent leur page ; une page `/orbit` attendra un 2ᵉ jeu |
+| 2026-12-22 | **Maquettes Services, Learning Center et Contact** au visuel de l'accueil, avec un gabarit commun (`layouts/maquette.njk`) ; le logo d'Orbit devient un fichier commun (`logo-orbit.njk`) ; capture de l'écran d'accueil du jeu (`presentation/orbit-accueil.avif`) | Les quatre pages évoluent ensemble ; Contact propose un objet (devis, Orbit, formation, conseil, autre) |
+| 2026-12-22 | **Lot 3 appliqué au site** (accueil, Services, Learning Center, Contact, 404) : nouvelle feuille de style issue des maquettes, en-tête et pied de page en français, `lang="fr"`, Open Graph, lien d'évitement ; carrousel et 8 images retirés ; maquettes supprimées | Maquettes validées par l'utilisateur |
+| 2026-12-22 | Bouton d'Orbit « Demander une démo » (vers Contact) au lieu de « Essayer le premier chapitre » | Le jeu n'est pas encore en ligne (orbit.helioso.com, Q7) ; à remplacer à sa sortie |
+| 2026-12-22 | Pied de page : « Conditions d'utilisation » et « Confidentialité » pointent encore vers hlc.helioso.com | En attendant les pages légales du lot 4 (L4-2) |
+| 2026-12-22 | Police système (`system-ui`) plutôt qu'Inter (§8) | Aucune police à charger ; l'aspect validé sur les maquettes |
+| 2026-12-22 | Nos jeux : seul le scénario **« Média local »** est annoncé ; « Industrie » retiré | Décision de l'utilisateur : Média local se fera, Industrie est incertain |
+| 2026-12-22 | `npm run build` vide `dist/` avant de le régénérer ; originaux des images dans `design/sources/`, hors de Git | Des fichiers retirés (images, maquettes) restaient dans `dist/` et seraient partis en ligne |
 
 ---
 
@@ -399,17 +415,17 @@ Menu principal : **Orbit · Services · À propos · Contact** (le Learning Cent
 | L2-6 | `README.md` et `LICENSE.txt` à jour | ✅ | T9 |
 | L2-7 | Mise en ligne du lot 2 (`npm run deploy`, build + 17 vérifications + envoi) | ✅ | 22 déc. ; vérifié en ligne : pages, 301, 404, CSS/JS versionnés en cache un an, images, rendu |
 | L3-1 | Structure FR (`/`) et EN (`/en/`), `hreflang`, sélecteur de langue | ⏳ | Q2 |
-| L3-2 | Nouvel accueil en 5 blocs | ⏳ | C4, C5, C6 |
-| L3-3 | `<h1>` visibles, titres et descriptions, Open Graph, données structurées | ⏳ | S2, S3, S4 |
-| L3-4 | Retirer SpacePlan, page Learning Center en catalogue | ⏳ | C1, Q3 |
-| L3-5 | Identité « Helioso » partout, plus « Singapore – Paris » | ⏳ | C3, Q4 |
-| L3-6 | Page À propos et bloc « Nos projets » (Fontainebleau Live) | ⏳ | §7, Q6 |
+| L3-2 | Nouvel accueil en 5 blocs, plus Services, Learning Center et Contact au même visuel, en français | ✅ codé, pas encore en ligne | C4, C5, C6 ; maquettes validées le 22 déc. |
+| L3-3 | `<h1>` visibles, titres et descriptions, Open Graph, données structurées | 🔄 `<h1>`, titres, descriptions et Open Graph (sans image) faits ; restent l'image de partage et les données structurées | S2, S3, S4 |
+| L3-4 | Retirer SpacePlan ; page Learning Center qui présente Orbit en détail (catalogue au 2ᵉ jeu) | ✅ codé ; reste à rediriger hlc.helioso.com plus tard | C1, Q3, Q11 |
+| L3-5 | Identité « Helioso » partout, plus « Singapore – Paris » | ✅ codé | C3, Q4 |
+| L3-6 | Page À propos et bloc « Nos projets » (Fontainebleau Live) | 🔄 « Nos projets » fait (accueil, pied de page) ; « À propos » mène au bloc fondateur de l'accueil, la page reste à faire | §7, Q6 |
 | L3-7 | Page `/orbit` : promesse, démo, chapitre gratuit, devis | ⏳ | Dépend de la mise en ligne d'Orbit (S3) |
-| L3-8 | Grille à la place du carrousel, `<a>` boutons, séparateurs retirés | ⏳ | A1, A2, C6 |
-| L3-9 | Vérifier le débordement horizontal sur mobile (texte coupé à droite sur les captures à 390 px, avant comme après le lot 2 ; peut venir de la largeur minimale de Chrome en mode capture) | ⏳ | Constat du lot 2 |
+| L3-8 | Grille à la place du carrousel, `<a>` boutons, séparateurs retirés | ✅ codé | A1, A2, C6 |
+| L3-9 | Vérifier le débordement horizontal sur mobile (texte coupé à droite sur les captures à 390 px, avant comme après le lot 2 ; peut venir de la largeur minimale de Chrome en mode capture) | ✅ nouveau visuel vérifié à 500 px, sans débordement | Constat du lot 2 |
 | L4-1 | Choisir l'adresse publique | ✅ | Q8 : adresse personnelle, seulement sur les pages et documents légaux |
 | L4-2 | Mentions légales, confidentialité, CGV (FR/EN) ; relecture juriste avec la licence d'Orbit | ⏳ | C2 ; après L4-1 |
-| L4-3 | Formulaire : objet, mention RGPD, anti-spam, erreurs dans la page | ⏳ | A4 |
+| L4-3 | Formulaire : objet, mention RGPD, anti-spam, erreurs dans la page | 🔄 objet, mention, champ anti-spam de Formspree faits (lot 3) ; reste l'erreur affichée dans la page et la vraie page de confidentialité | A4 |
 | L4-4 | Parcours « Demander un devis » | ⏳ | Pour S3 |
 | L4-5 | Stripe : Payment Links et Invoicing, mention art. 293 B | ⏳ | Après S9 (Q5) |
 | L4-6 | Code de licence automatique (Firebase Functions + webhook Stripe) | 💡 | Après les premières ventes |

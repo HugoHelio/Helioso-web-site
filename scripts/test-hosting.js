@@ -42,7 +42,7 @@ const checks = [
   ['/robots.txt', 200],
   ['/assets/css/style.css', 200],
   ['/assets/js/main.js', 200],
-  ['/assets/img/presentation/hlc-hero.avif', 200],
+  ['/assets/img/presentation/equipe.avif', 200],
 ];
 
 const PORT = 5180;

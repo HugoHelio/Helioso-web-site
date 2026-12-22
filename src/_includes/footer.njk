@@ -1,27 +1,17 @@
-<footer class="site-footer">
-  <p>&copy; {% year %} Helioso</p>
-  <p>FONTAINEBLEAU – FRANCE</p>
-
-  <p class="footer-social">
-    <a href="{{ site.linkedin.helioso }}" aria-label="Helioso sur LinkedIn">
-      <svg class="fa linkedin-icon" aria-hidden="true"><use href="#fa-linkedin"/></svg>
-    </a>
-  </p>
-
-  <ul class="footer-nav">
-    <li>
-      <a href="/">
-        <svg class="bi" width="18" height="18" aria-hidden="true"><use href="#home"/></svg>
-        Home
-      </a>
-    </li>
-    <li>
-      <a href="/contact">
-        <svg class="bi" width="18" height="18" aria-hidden="true"><use href="#chat-quote-fill"/></svg>
-        Contact
-      </a>
-    </li>
-    <li><a href="https://hlc.helioso.com/TermsofUse/index.html#en">Terms of Use</a></li>
-    <li><a href="https://hlc.helioso.com/PrivacyPolicy/index.html#en">Privacy Policy</a></li>
-  </ul>
+{#- Pied de page commun. Mentions légales et CGV : lot 4 ; d'ici là, les conditions et la politique
+    de confidentialité restent celles du Learning Center (hlc.helioso.com). -#}
+<footer class="pied">
+  <div class="cadre">
+    <div>
+      <p><strong style="color:#fff">Helioso</strong> · Fontainebleau, France</p>
+      <p>&copy; {% year %} Helioso</p>
+    </div>
+    <ul>
+      <li><a href="/contact">Contact</a></li>
+      <li><a href="{{ site.linkedin.helioso }}">LinkedIn</a></li>
+      <li><a href="https://fontainebleaulive.fr">Fontainebleau Live</a></li>
+      <li><a href="{{ site.termsUrl }}">Conditions d'utilisation</a></li>
+      <li><a href="{{ site.privacyUrl }}">Confidentialité</a></li>
+    </ul>
+  </div>
 </footer>

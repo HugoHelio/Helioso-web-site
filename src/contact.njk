@@ -1,93 +1,82 @@
 ---
-title: "Helioso Consulting - About and Contact - Tech Project Management"
-description: "Helioso, contact Hugues Ricour, consultant, Project Management, Tech"
+title: "Contact – Helioso"
+description: "Devis, séance d'Helioso Orbit, formation ou conseil : écrivez à Helioso. Écoles et établissements publics : bon de commande et Chorus Pro."
 permalink: contact.html
 nav: "contact"
 ---
-<section class="what-section" style="background: linear-gradient(135deg,#ededed, #b0b0b0);">
 
-  
-
-    <!-- Right content -->
-  
-
-  <H1 style="display: none">Helioso Consulting contact form, to boost your product strategy</H1>
-
-
-      <h2>Ready to chat?</h2>
-      <p>
-        We empower tech teams through effective project management, mentoring, and interactive learning.<br/><br/>
-      </p>
-
-      <div class="what-grid">
-        <div class="what-card">
-          <div class="icon"><svg class="fa" aria-hidden="true"><use href="#fa-bullseye"/></svg></div>
-          <h3>Clarity</h3>
-          <p>Nailing the Why<br/> SMART roadmap</p>
-        </div>
-        <div class="what-card">
-          <div class="icon"><svg class="fa" aria-hidden="true"><use href="#fa-shuffle"/></svg></div>
-          <h3>Agility</h3>
-          <p>Candid feedback<br/> Continuous iteration</p>
-        </div>
-        <div class="what-card">
-          <div class="icon"><svg class="fa" aria-hidden="true"><use href="#fa-users"/></svg></div>
-          <h3>Engagement</h3>
-          <p>for your Team<br/> for your Users</p>
-        </div>
-      </div>
- <br/>
- 
-</section>
-
-
-
-<section class="section container">
-
-  
-    <!-- Left portrait -->
-    <div class="ready-portrait" style="margin-left: -10px;">
-     <a href="https://www.linkedin.com/in/publicprofilehricour/" aria-label="Hugues Ricour sur LinkedIn">
-      <img src="/assets/img/hugues/PhotowebHugo7.avif" alt="Hugues Ricour" width="400" height="406">
-     </a>
+  <!-- En-tête de page -->
+  <section class="entete-page">
+    <div class="cadre">
+      <p class="surtitre">Contact</p>
+      <h1>Parlons de votre projet.</h1>
+      <p class="chapeau">Un devis, une séance d'Orbit, une formation, un besoin de conseil : écrivez-nous.
+         Hugues Ricour vous répond personnellement.</p>
     </div>
+  </section>
 
-    <br/>
-   
-    <h2>Contact Me</h2>
+  <section class="bloc bloc-doux" style="padding-top:3rem">
+    <div class="cadre contact">
 
-    <form id="contact-form" action="https://formspree.io/f/mpwyqblq" method="POST" style="max-width: 600px; margin:auto;">
+      <!-- Le formulaire : envoyé à Formspree par main.js, sans quitter la page -->
+      <form class="formulaire" id="contact-form" action="https://formspree.io/f/mpwyqblq" method="POST">
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+        <div>
+          <label for="nom">Nom</label>
+          <input type="text" id="nom" name="name" autocomplete="name" required>
+        </div>
+        <div>
+          <label for="email">E-mail</label>
+          <input type="email" id="email" name="email" autocomplete="email" required>
+        </div>
+        <div>
+          <label for="structure">Établissement ou entreprise <span class="facultatif">(facultatif)</span></label>
+          <input type="text" id="structure" name="organization" autocomplete="organization">
+        </div>
+        <div>
+          <label for="objet">Objet</label>
+          <select id="objet" name="subject" required>
+            <option value="">Choisir…</option>
+            <option>Demande de devis</option>
+            <option>Helioso Orbit : licence ou séminaire</option>
+            <option>Formation « Enseigner avec l'IA »</option>
+            <option>Conseil et mentoring</option>
+            <option>Autre</option>
+          </select>
+        </div>
+        <div class="large">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" required></textarea>
+        </div>
+        <div class="large">
+          <button type="submit" class="bouton bouton-plein">Envoyer le message</button>
+        </div>
+        <p class="confirmation" id="thank-you" role="status" hidden>Merci ! Votre message est bien envoyé.</p>
+        <p class="mention large">Vos coordonnées servent seulement à vous répondre.
+           <a href="{{ site.privacyUrl }}">Politique de confidentialité</a></p>
+      </form>
 
-        <label for="name">Name</label><br>
-        <input type="text" id="name" name="name" required style="width:100%; padding:0.5rem; margin-bottom:1rem;"><br>
+      <!-- À côté -->
+      <aside class="aparte">
+        <div class="carte">
+          <div class="personne">
+            <img src="/assets/img/hugues/PhotowebHugo7.avif" width="72" height="73" alt="Hugues Ricour" loading="lazy">
+            <div>
+              <h3>Hugues Ricour</h3>
+              <p>Fondateur d'Helioso</p>
+            </div>
+          </div>
+          <a href="{{ site.linkedin.hugues }}" class="lien-fleche">Son profil LinkedIn</a>
+        </div>
+        <div class="carte">
+          <h3>Écoles et établissements publics</h3>
+          <p style="margin:.5rem 0 0">Devis, bon de commande et Chorus Pro.</p>
+        </div>
+        <div class="carte">
+          <h3>Helioso</h3>
+          <p style="margin:.5rem 0 0">Fontainebleau, France<br>Sur place ou à distance</p>
+        </div>
+      </aside>
 
-        <label for="email">Email</label><br>
-        <input type="email" id="email" name="email" required style="width:100%; padding:0.5rem; margin-bottom:1rem;"><br>
-
-        <label for="message">Message</label><br>
-        <textarea id="message" name="message" required style="width:100%; padding:0.5rem; margin-bottom:1rem;"></textarea><br>
-
-        <button type="submit">Send</button>
-
-    </form>
-
-    
-
-<!-- Thank you message (hidden by default) -->
-<p id="thank-you" style="display:none; text-align:center; color:green; margin-top:1rem; opacity:0; transition: opacity 1.5s ease;">
-  ✅ Thank you! Your message has been sent.
-</p>
-
-</section>
-
-
-  
-<br/><br/>
-  
-
-  
-  <p class="text-center" style="color: rgb(255, 106, 0);">
-    ___________________<br/>
-  </p>
-
-  <br/><br/><br/><br/>
+    </div>
+  </section>

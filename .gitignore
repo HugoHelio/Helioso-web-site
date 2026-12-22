@@ -13,8 +13,11 @@ firebase*.log
 Thumbs.db
 
 
-# dist - generé par webpack
+# dist : généré par Eleventy (vidé à chaque « npm run build »)
 dist/
+
+# Originaux des images (non publiés, gardés sur le poste)
+design/sources/
 
 
 # Logs

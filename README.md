@@ -16,7 +16,7 @@ Le site de **Helioso** : présentation de l'activité et de Hugues Ricour, entr�
 ```bash
 npm install            # une fois
 npm start              # site en local sur http://localhost:5500
-npm run build          # génère dist/
+npm run build          # vide puis régénère dist/
 npm run test-hosting   # vérifie redirections, 404 et cache sur dist/
 npm run deploy         # build + vérifications + mise en ligne (accord requis)
 ```

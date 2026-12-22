@@ -1,101 +1,41 @@
 // Script commun à toutes les pages du site (chargé tel quel, sans bundler, depuis le lot 2).
-// Les styles sont chargés par <link> dans chaque page,
-// pour que la page soit stylée même sans JavaScript.
-// Le SDK Firebase a été retiré (22 déc. 2026) : il était initialisé mais jamais utilisé.
+// Les styles sont chargés par <link> dans chaque page : la page est stylée même sans JavaScript.
+// Lot 3 (22 déc. 2026) : le carrousel est retiré (les offres sont en cartes) ; il ne reste que le formulaire.
 
-// Carrousel (accueil et Learning Center uniquement)
-function initCarousel() {
-  const track = document.querySelector('.carousel-track');
-  const carouselContainer = document.querySelector('.carousel-container');
-  if (!track || !carouselContainer) return; // page sans carrousel
-
-  const slides = Array.from(track.children);
-  if (slides.length === 0) return;
-  const nextBtn = document.querySelector('.carousel-btn.next');
-  const prevBtn = document.querySelector('.carousel-btn.prev');
-
-  let currentSlide = 0;
-  let slideWidth = slides[0].offsetWidth;
-  let autoSlide;
-
-  function updateCarousel() {
-    track.style.transform = `translateX(-${currentSlide * slideWidth}px)`;
-  }
-
-  function nextSlide() {
-    currentSlide = (currentSlide + 1) % slides.length;
-    updateCarousel();
-  }
-
-  function prevSlide() {
-    currentSlide = (currentSlide - 1 + slides.length) % slides.length;
-    updateCarousel();
-  }
-
-  window.addEventListener('resize', () => {
-    slideWidth = slides[0].offsetWidth;
-    updateCarousel();
-  });
-
-  if (nextBtn) nextBtn.addEventListener('click', nextSlide);
-  if (prevBtn) prevBtn.addEventListener('click', prevSlide);
-
-  function startAutoSlide() {
-    autoSlide = setInterval(nextSlide, 5000);
-  }
-
-  function stopAutoSlide() {
-    clearInterval(autoSlide);
-  }
-
-  carouselContainer.addEventListener('mouseenter', stopAutoSlide);
-  carouselContainer.addEventListener('mouseleave', startAutoSlide);
-
-  updateCarousel();
-  startAutoSlide();
-}
-
-// Formulaire de contact : envoi à Formspree sans quitter la page
+// Formulaire de contact : envoi à Formspree sans quitter la page.
+// Sans JavaScript, le formulaire s'envoie quand même (page de confirmation de Formspree).
 function initContactForm() {
-  const contactForm = document.getElementById('contact-form');
-  if (!contactForm) return;
+  const form = document.getElementById('contact-form');
+  if (!form) return;
+  const button = form.querySelector('button[type="submit"]');
+  const thankYou = document.getElementById('thank-you');
 
-  contactForm.addEventListener('submit', async (e) => {
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
-
-    const formData = new FormData(contactForm);
+    if (button) button.disabled = true;
 
     try {
-      const response = await fetch(contactForm.action, {
-        method: contactForm.method,
-        body: formData,
+      const response = await fetch(form.action, {
+        method: form.method,
+        body: new FormData(form),
         headers: { Accept: 'application/json' },
       });
 
-      const thankYou = document.getElementById('thank-you');
+      if (!response.ok) throw new Error('HTTP ' + response.status);
 
-      if (response.ok) {
-        contactForm.reset();
-        // Mesure d'audience (si GoatCounter est actif) : un événement par message envoyé
-        if (window.goatcounter && window.goatcounter.count) {
-          window.goatcounter.count({ path: 'contact-envoye', title: 'Formulaire de contact envoyé', event: true });
-        }
-
-        if (thankYou) {
-          thankYou.style.display = 'block';
-          setTimeout(() => { thankYou.style.opacity = '1'; }, 50);
-          setTimeout(() => { thankYou.style.opacity = '0'; }, 4000);
-          setTimeout(() => { thankYou.style.display = 'none'; }, 5000);
-        }
-      } else {
-        alert('❌ Oops! Something went wrong. Please try again.');
+      form.reset();
+      // Mesure d'audience (si GoatCounter est actif) : un événement par message envoyé
+      if (window.goatcounter && window.goatcounter.count) {
+        window.goatcounter.count({ path: 'contact-envoye', title: 'Formulaire de contact envoyé', event: true });
       }
+      if (thankYou) thankYou.hidden = false;
     } catch (error) {
-      alert('❌ Network error. Please try again.');
+      alert("Le message n'a pas pu être envoyé. Merci de réessayer dans un instant.");
+    } finally {
+      if (button) button.disabled = false;
     }
   });
 }
 
 // Le script est chargé avec defer : le DOM est déjà prêt quand il s'exécute.
-initCarousel();
 initContactForm();

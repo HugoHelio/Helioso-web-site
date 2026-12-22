@@ -1,23 +1,24 @@
+{#- En-tête commun. Le lien actif vient de la variable « nav » de la page.
+    « À propos » mène pour l'instant au bloc fondateur de l'accueil (une page /a-propos viendra, §8). -#}
 {%- set navItems = [
-  { key: 'services', url: '/services', label: 'Services', icon: 'boxes' },
-  { key: 'learning-center', url: '/learning-center', label: 'Learning Center', icon: 'joystick' },
-  { key: 'contact', url: '/contact', label: 'Contact', icon: 'chevron-right' }
+  { key: 'jeux', url: '/learning-center', label: 'Nos jeux' },
+  { key: 'services', url: '/services', label: 'Services' },
+  { key: 'a-propos', url: '/#a-propos', label: 'À propos' },
+  { key: 'contact', url: '/contact', label: 'Contact' }
 ] -%}
-<header class="site-header">
-  <a href="/" class="brand">
-    <img src="/assets/img/brand/LogoNew_Helioso_v1.avif" alt="" width="54" height="54">
-    <span class="brand-name">HELIOSO</span>
-  </a>
-  <nav aria-label="Menu principal">
-    <ul class="site-nav">
-    {%- for item in navItems %}
-      <li>
-        <a href="{{ item.url }}" class="nav-link"{% if nav == item.key %} aria-current="page"{% endif %}>
-          <svg class="bi" width="22" height="22" aria-hidden="true"><use href="#{{ item.icon }}"/></svg>
-          <span>{{ item.label }}</span>
-        </a>
-      </li>
-    {%- endfor %}
-    </ul>
-  </nav>
+<a class="lien-evitement" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <div class="cadre">
+    <a href="/" class="marque">
+      <img src="/assets/img/brand/LogoNew_Helioso_v1.avif" alt="" width="44" height="44">
+      HELIOSO
+    </a>
+    <nav aria-label="Menu principal">
+      <ul class="menu">
+      {%- for item in navItems %}
+        <li><a href="{{ item.url }}"{% if nav == item.key %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
+      {%- endfor %}
+      </ul>
+    </nav>
+  </div>
 </header>

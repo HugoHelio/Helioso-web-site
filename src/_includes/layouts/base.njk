@@ -10,6 +10,12 @@
   <meta name="robots" content="noindex">
 {%- else %}
   <link rel="canonical" href="{{ site.url }}{{ page.url | cleanUrl }}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ site.name }}">
+  <meta property="og:locale" content="{{ site.locale }}">
+  <meta property="og:title" content="{{ ogTitle or title }}">
+  <meta property="og:description" content="{{ description }}">
+  <meta property="og:url" content="{{ site.url }}{{ page.url | cleanUrl }}">
 {%- endif %}
   <link rel="icon" href="/assets/img/brand/fav.png">
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | versioned }}">
@@ -20,7 +26,7 @@
 <body>
 {% include "icons.njk" %}
 {% include "header.njk" %}
-<main>
+<main id="contenu">
 {{ content | safe }}
 </main>
 {% include "footer.njk" %}
