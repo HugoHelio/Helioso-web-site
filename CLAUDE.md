@@ -6,7 +6,7 @@ Le site vitrine de **Helioso**, l'entreprise de Hugues Ricour (entrepreneur indi
 
 1. **Présenter Helioso** et son offre : business games, formation « Enseigner avec l'IA », conseil et mentoring.
 2. **Présenter Hugues Ricour**, son parcours (Ubisoft, Electronic Arts) et sa crédibilité.
-3. **Servir d'entrée au Helioso Learning Center (HLC)**, la plateforme des jeux d'Helioso, dont **Helioso Orbit** (dépôt `../Orbit`, jeu en ligne prévu sur `orbit.helioso.com`).
+3. **Servir d'entrée au Helioso Learning Center (HLC)**, la plateforme des jeux d'Helioso, dont **Helioso Orbit** (dépôt `../Orbit`, jeu en ligne sur `orbit.helioso.com`).
 4. **Vendre les licences** des jeux (paiement, devis, code de licence).
 
 Le jeu est en **bêta publique** depuis le 22 déc. 2026 (site Firebase `helioso-orbit` du projet `helioso-virtual-center`, configuration dans le dépôt Orbit, `hebergement/README.md`) ; `site.orbitUrl` donne son adresse, `/play` la version anglaise. La racine de `hlc.helioso.com` redirige vers `/learning-center` ; SpacePlan (2024) y reste en archive jouable sur `/spaceplan`.

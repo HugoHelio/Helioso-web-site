@@ -402,6 +402,7 @@ Menu principal : **Orbit · Services · À propos · Contact** (le Learning Cent
 | 2026-12-22 | **Le HLC est maintenu** (projet Firebase `helioso-virtual-center`, base des licences et du multijoueur) ; **hlc.helioso.com redirige** vers `/learning-center` (ses anciennes pages légales vers `/en/terms` et `/en/privacy`) | Aucun compte actif ni crédit payé sur SpacePlan ; l'ancien site citait Singapour, SpacePlan et une ancienne adresse e-mail |
 | 2026-12-22 | **Bouton « Jouer à Orbit gratuitement »** (page Nos jeux, ambre, grand) et « Jouer gratuitement » (accueil), FR et EN (`/play` pour l'anglais) ; badge « Bêta ouverte · jouable gratuitement » ; « Demander une démo » et « Licence et devis » en boutons secondaires ; clics comptés dans GoatCounter (`orbit-jouer…`) ; `site.orbitUrl` | Idée de l'utilisateur : aller droit au jeu depuis le site. Maquette validée le 22 déc. |
 | 2026-12-22 | **SpacePlan gardé en archive jouable** sur `hlc.helioso.com/spaceplan` (révise la redirection complète de hlc décidée le même jour) : gratuit, ses propres conditions ; encart « Archives » sur Nos jeux, ligne dans À propos | Décision de l'utilisateur : son premier jeu, qui marche et apprend beaucoup en solo ; présenté comme archive pour qu'Orbit reste le produit |
+| 2026-12-22 | **orbit.helioso.com en ligne** (CNAME `orbit` → `helioso-orbit.web.app` chez GoDaddy, certificat Firebase) ; site déployé avec les boutons « Jouer à Orbit » et l'encart « Archives » | Accord de l'utilisateur ; mise en ligne seulement une fois le https actif, pour que les boutons ne mènent pas à une erreur |
 
 ---
 
@@ -450,10 +451,10 @@ Menu principal : **Orbit · Services · À propos · Contact** (le Learning Cent
 | L3-6 | Page À propos et bloc « Nos projets » (Fontainebleau Live) | ✅ « Nos projets » (accueil, pied de page) ; page À propos `/a-propos` et `/en/about` | §7, Q6 |
 | L3-7 | Page `/orbit` : promesse, démo, chapitre gratuit, devis | 💡 | La page Nos jeux (`/learning-center`) joue ce rôle tant qu'il n'y a qu'un jeu (Q11) |
 | O-1 | Orbit en ligne : site Firebase `helioso-orbit` (projet `helioso-virtual-center`), dossier préparé par `hebergement/preparer.js` du dépôt Orbit | ✅ | 22 déc. : https://helioso-orbit.web.app |
-| O-2 | Domaine **orbit.helioso.com** (domaine personnalisé du site `helioso-orbit`, enregistrement DNS chez GoDaddy) | 👤 | L'utilisateur, guidé par Claude Code ; puis vérification |
-| O-3 | Bouton « Jouer à Orbit gratuitement » (Nos jeux, accueil ; FR et EN) | 🔄 | Codé ; en ligne dès que orbit.helioso.com répond |
+| O-2 | Domaine **orbit.helioso.com** (domaine personnalisé du site `helioso-orbit`, enregistrement DNS chez GoDaddy) | ✅ | CNAME `orbit` → `helioso-orbit.web.app`, https actif, vérifié le 22 déc. |
+| O-3 | Bouton « Jouer à Orbit gratuitement » (Nos jeux, accueil ; FR et EN) | ✅ | En ligne le 22 déc. (FR vers orbit.helioso.com, EN vers /play) |
 | O-4 | Racine de hlc.helioso.com redirigée vers `/learning-center` | ✅ | 22 déc. ; projet HLC gardé |
-| O-8 | **SpacePlan en archive** sur `hlc.helioso.com/spaceplan` (dépôt Orbit : `hebergement/preparer-hlc.js`, cible `hlc` ; version du 16 févr. 2026) ; encart « Archives » sur Nos jeux et ligne dans À propos (FR, EN) | 🔄 | Archive prête, mise en ligne avec l'accord de l'utilisateur ; encart et ligne codés, en ligne avec les boutons Jouer |
+| O-8 | **SpacePlan en archive** sur `hlc.helioso.com/spaceplan` (dépôt Orbit : `hebergement/preparer-hlc.js`, cible `hlc` ; version du 16 févr. 2026) ; encart « Archives » sur Nos jeux et ligne dans À propos (FR, EN) | ✅ | Archive et encart en ligne le 22 déc. |
 | O-9 | Préparer l'avenir des données : une politique de confidentialité pour les jeux du HLC (comptes, progression, scores : SpacePlan, puis Orbit), et le nettoyage des anciennes pages de SpacePlan (tarifs, Singapour, gmail) ; retirer l'offre cosmétique pour les universités | 💡 | Avec L4-2 |
 | O-5 | Avis de la bêta (bouton dans le jeu → contact@helioso.com) : vérifier la réception du premier avis | ⏳ | Formspree, même formulaire que le site |
 | O-6 | Fin de la bêta : code de licence, cadenas après le cycle 2, texte du site (« Bêta ouverte » → licence) | 💡 | Avec L4-4 à L4-6 |
