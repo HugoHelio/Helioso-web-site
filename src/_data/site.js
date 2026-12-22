@@ -8,7 +8,7 @@ module.exports = {
   // Mesure d'audience GoatCounter (sans cookie, donc sans bandeau de consentement).
   // Mettre ici le sous-domaine créé sur goatcounter.com (« helioso » pour helioso.goatcounter.com).
   // Vide = aucun script chargé.
-  goatcounter: '',
+  goatcounter: 'helioso',
   linkedin: {
     hugues: 'https://www.linkedin.com/in/publicprofilehricour/',
     helioso: 'https://www.linkedin.com/company/helioso/',

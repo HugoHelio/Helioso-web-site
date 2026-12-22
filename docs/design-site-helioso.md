@@ -160,7 +160,7 @@ Même aspect visuel, base saine. Comparaison par captures d'écran avant/après 
 5. **Images** : 14 Mo → 1,2 Mo ; seules les 16 images utilisées restent (plus le logo source), toutes en AVIF, noms sans espaces, `width` et `height` partout (plus de décalage au chargement). Les autres restent dans l'historique git.
 6. **Contraste (L2-5)** : boutons à texte blanc sur `--primary-strong` `#c84a00` (4,7:1, niveau AA) au lieu de `#ff6200` (3:1) ; lien actif du menu idem ; contour de focus visible au clavier.
 7. **Pied de page** : « © 2026 Helioso », « Fontainebleau – France » (décision Q4) ; espacement identique sur toutes les pages ; liens LinkedIn avec un nom accessible.
-8. **GoatCounter prêt** : le script ne se charge que si `site.goatcounter` est rempli (`src/_data/site.js`) ; clics « Play » vers SpacePlan et envois du formulaire comptés comme événements. **Reste à créer le compte** (L2-4).
+8. **GoatCounter** (compte `helioso`, activé le 22 déc.) : le script ne se charge que si `site.goatcounter` est rempli (`src/_data/site.js`) ; clics « Play » vers SpacePlan et envois du formulaire comptés comme événements. Tableau de bord : https://helioso.goatcounter.com.
 9. `README.md` et `LICENSE.txt` réécrits (tous droits réservés, mentions des licences des icônes).
 
 ### Lot 3 — Contenu : repositionner le site (~2 à 3 sessions, avec l'utilisateur)
@@ -354,6 +354,7 @@ Menu principal : **Orbit · Services · À propos · Contact** (le Learning Cent
 | 2026-12-22 | **Lot 2 codé** : Eleventy, sans Bootstrap ni Font Awesome, sprite SVG local, images en AVIF, CSS/JS versionnés par empreinte, GoatCounter prêt | Même aspect (captures avant/après), accueil de 1,2 Mo à 46 Ko hors images, aucune requête tierce |
 | 2026-12-22 | Couleur `--primary-strong` `#c84a00` pour tout texte blanc sur orange | Contraste AA ; l'orange vif `#ff6200` reste pour les aplats, icônes et grands titres |
 | 2026-12-22 | **Lot 2 en ligne**, vérifié sur www.helioso.com | — |
+| 2026-12-22 | **GoatCounter activé** (compte `helioso`), y compris sur la page 404 | Mesure sans cookie, donc sans bandeau ; la 404 montre les liens cassés qui arrivent sur le site |
 | 2026-12-22 | Pas de balise `<picture>` de repli pour les images | AVIF est lu par tous les navigateurs récents ; une seule version par image reste plus simple |
 | 2026-12-22 | `LICENSE.txt` : tous droits réservés (au lieu d'un texte MIT tronqué) | Cohérent avec la licence d'Orbit ; licences des icônes mentionnées |
 | 2026-12-22 | Les pages restent en anglais jusqu'au lot 3 | Le lot 1 ne touche pas au contenu ; la version française arrive avec la refonte Eleventy |
@@ -368,7 +369,7 @@ Menu principal : **Orbit · Services · À propos · Contact** (le Learning Cent
 |---|---|---|---|
 | 0 | Audit, CLAUDE.md, document de design | 22 déc. 2026 | Fait |
 | 1 | Réparer : routage, 404, build de production, cache | Déc. 2026 | **Fait, en ligne le 22 déc.** (reste L1-10) |
-| 2 | Socle Eleventy, sans Bootstrap ni Font Awesome, images, mesure | Déc. 2026 | **Fait, en ligne le 22 déc.** ; GoatCounter attend le compte (L2-4) |
+| 2 | Socle Eleventy, sans Bootstrap ni Font Awesome, images, mesure | Déc. 2026 | **Fait, en ligne le 22 déc.** (GoatCounter compris) |
 | 3 | Contenu : FR/EN, accueil, À propos, page Orbit, Learning Center, Fontainebleau Live | Avant le 1er févr. 2027 (mise en ligne d'Orbit, S3) | À faire |
 | 4 | Légal et vente : adresse, mentions, CGV, devis ; Stripe ensuite | Devis en févr. ; Stripe après S9 | À faire (Q5, Q8) |
 | 5 | Témoignages, page animateurs, espace client | 2e semestre 2027 | Idée |
@@ -393,7 +394,7 @@ Menu principal : **Orbit · Services · À propos · Contact** (le Learning Cent
 | L2-1 | Migration vers Eleventy : gabarits d'en-tête et de pied de page, une page = un fichier, sitemap généré | ✅ | Remplace webpack |
 | L2-2 | Retirer Bootstrap CSS et Font Awesome : feuille de style courte, icônes SVG locales | ✅ | T7 ; accueil : 1,2 Mo → 46 Ko hors images |
 | L2-3 | Ménage des images : doublons, fichiers `~`, inutilisées, AVIF, `width`/`height` | ✅ | T8 ; 14 Mo → 1,2 Mo. Pas de `<picture>` de repli : AVIF est lu par tous les navigateurs récents |
-| L2-4 | GoatCounter (sans cookie) : **créer le compte** sur goatcounter.com (par ex. `helioso`), puis renseigner `goatcounter` dans `src/_data/site.js` | 👤 | A5 ; code prêt, clics SpacePlan et formulaire déjà marqués ; clics « Essayer Orbit » et « Devis » à marquer au lot 3 |
+| L2-4 | GoatCounter (sans cookie) : compte `helioso`, tableau de bord https://helioso.goatcounter.com | ✅ | A5 ; activé le 22 déc. ; clics SpacePlan et formulaire comptés ; clics « Essayer Orbit » et « Devis » à marquer au lot 3 ; à mentionner dans la politique de confidentialité (L4-2) |
 | L2-5 | Contraste des boutons : `--primary-strong` `#c84a00` (4,7:1) pour le texte blanc sur orange | ✅ | — |
 | L2-6 | `README.md` et `LICENSE.txt` à jour | ✅ | T9 |
 | L2-7 | Mise en ligne du lot 2 (`npm run deploy`, build + 17 vérifications + envoi) | ✅ | 22 déc. ; vérifié en ligne : pages, 301, 404, CSS/JS versionnés en cache un an, images, rendu |

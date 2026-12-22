@@ -27,7 +27,7 @@ L'utilisateur prépare aussi le projet en discussion avec Claude (chat), que Cla
 | `src/_includes/layouts/base.njk` | Gabarit commun : `<head>` (titre, description, canonical, CSS, GoatCounter), en-tête, `<main>`, pied de page, script |
 | `src/_includes/header.njk`, `footer.njk` | En-tête (menu, lien actif via la variable `nav` de la page) et pied de page : **un seul endroit à modifier** |
 | `src/_includes/icons.njk` | Sprite SVG : Bootstrap Icons et Font Awesome Free (`<svg class="fa"><use href="#fa-rocket"/></svg>`). Pour une nouvelle icône, ajouter son `<symbol>` ici |
-| `src/_data/site.js` | Données communes : nom, URL, langue, sous-domaine GoatCounter, liens LinkedIn |
+| `src/_data/site.js` | Données communes : nom, URL, langue, GoatCounter (`helioso`, tableau de bord https://helioso.goatcounter.com ; vide = désactivé), liens LinkedIn |
 | `src/src.11tydata.json` | Toutes les pages utilisent `layouts/base.njk` |
 | `src/index.njk`, `services.njk`, `learning-center.njk`, `contact.njk` | Les pages : front matter (`title`, `description`, `permalink`, `nav`) puis le HTML propre à la page |
 | `src/404.njk`, `src/sitemap.njk`, `src/robots.txt` | 404 (`noindex`), sitemap généré depuis les pages, robots |
