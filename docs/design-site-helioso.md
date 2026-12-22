@@ -1,6 +1,6 @@
 # Site Helioso — document de design et de suivi
 
-*Version 0.4, 22 décembre 2026 (lot 1 en ligne ; lot 2 codé, en attente de mise en ligne). Ce document fait autorité pour le site helioso.com : on le met à jour dans le même commit que le code (journal des décisions §10, backlog §11).*
+*Version 0.5, 22 décembre 2026 (lots 1 et 2 en ligne). Ce document fait autorité pour le site helioso.com : on le met à jour dans le même commit que le code (journal des décisions §10, backlog §11).*
 
 ---
 
@@ -149,7 +149,7 @@ Ce qui a été fait (détail au §11, items L1-…) :
 7. Coquilles et balises orphelines corrigées, lien « Home » du pied de page vers `/`.
 8. **Outil de vérification** : `npm run test-hosting` rejoue 16 vérifications (pages, 301, 404, cache) sur `dist/` avec la configuration de `firebase.json`. *L'émulateur Firebase ignore redirections et en-têtes sous Windows (bug de son module `glob-slasher`) : le script le contourne.*
 
-### Lot 2 — Socle ✅ codé le 22 déc. 2026, en attente de mise en ligne
+### Lot 2 — Socle ✅ en ligne le 22 déc. 2026
 
 Même aspect visuel, base saine. Comparaison par captures d'écran avant/après (4 pages, ordinateur et mobile) : moins de 1,3 % de pixels différents, tous dus aux changements voulus ci-dessous.
 
@@ -353,6 +353,7 @@ Menu principal : **Orbit · Services · À propos · Contact** (le Learning Cent
 | 2026-12-22 | **Google Search Console** : propriété de type Domaine pour helioso.com | Une seule propriété pour le site et les futurs sous-domaines (orbit, hlc) |
 | 2026-12-22 | **Lot 2 codé** : Eleventy, sans Bootstrap ni Font Awesome, sprite SVG local, images en AVIF, CSS/JS versionnés par empreinte, GoatCounter prêt | Même aspect (captures avant/après), accueil de 1,2 Mo à 46 Ko hors images, aucune requête tierce |
 | 2026-12-22 | Couleur `--primary-strong` `#c84a00` pour tout texte blanc sur orange | Contraste AA ; l'orange vif `#ff6200` reste pour les aplats, icônes et grands titres |
+| 2026-12-22 | **Lot 2 en ligne**, vérifié sur www.helioso.com | — |
 | 2026-12-22 | Pas de balise `<picture>` de repli pour les images | AVIF est lu par tous les navigateurs récents ; une seule version par image reste plus simple |
 | 2026-12-22 | `LICENSE.txt` : tous droits réservés (au lieu d'un texte MIT tronqué) | Cohérent avec la licence d'Orbit ; licences des icônes mentionnées |
 | 2026-12-22 | Les pages restent en anglais jusqu'au lot 3 | Le lot 1 ne touche pas au contenu ; la version française arrive avec la refonte Eleventy |
@@ -367,7 +368,7 @@ Menu principal : **Orbit · Services · À propos · Contact** (le Learning Cent
 |---|---|---|---|
 | 0 | Audit, CLAUDE.md, document de design | 22 déc. 2026 | Fait |
 | 1 | Réparer : routage, 404, build de production, cache | Déc. 2026 | **Fait, en ligne le 22 déc.** (reste L1-10) |
-| 2 | Socle Eleventy, sans Bootstrap ni Font Awesome, images, mesure | Déc. 2026 | **Codé, en attente de mise en ligne** (L2-7) ; GoatCounter attend le compte (L2-4) |
+| 2 | Socle Eleventy, sans Bootstrap ni Font Awesome, images, mesure | Déc. 2026 | **Fait, en ligne le 22 déc.** ; GoatCounter attend le compte (L2-4) |
 | 3 | Contenu : FR/EN, accueil, À propos, page Orbit, Learning Center, Fontainebleau Live | Avant le 1er févr. 2027 (mise en ligne d'Orbit, S3) | À faire |
 | 4 | Légal et vente : adresse, mentions, CGV, devis ; Stripe ensuite | Devis en févr. ; Stripe après S9 | À faire (Q5, Q8) |
 | 5 | Témoignages, page animateurs, espace client | 2e semestre 2027 | Idée |
@@ -389,13 +390,13 @@ Menu principal : **Orbit · Services · À propos · Contact** (le Learning Cent
 | L1-9 | Mise en ligne du lot 1 (`firebase login --reauth`, puis `npm run deploy`) | ✅ | 22 déc. ; vérifié en ligne : 4 pages en 200, 8 redirections 301, 404, cache et en-têtes conformes |
 | L1-10 | Google Search Console : propriété **Domaine** `helioso.com` | ✅ | Validée le 22 déc. par enregistrement TXT chez GoDaddy (couvre www, hlc, orbit) |
 | L1-11 | Dans Search Console : envoyer `sitemap.xml`, demander l'indexation de `/services`, `/learning-center`, `/contact` | 👤 | Puis suivre le rapport « Pages » sous 1 à 3 jours |
-| L2-1 | Migration vers Eleventy : gabarits d'en-tête et de pied de page, une page = un fichier, sitemap généré | 🔧 | Remplace webpack |
-| L2-2 | Retirer Bootstrap CSS et Font Awesome : feuille de style courte, icônes SVG locales | 🔧 | T7 ; accueil : 1,2 Mo → 46 Ko hors images |
-| L2-3 | Ménage des images : doublons, fichiers `~`, inutilisées, AVIF, `width`/`height` | 🔧 | T8 ; 14 Mo → 1,2 Mo. Pas de `<picture>` de repli : AVIF est lu par tous les navigateurs récents |
+| L2-1 | Migration vers Eleventy : gabarits d'en-tête et de pied de page, une page = un fichier, sitemap généré | ✅ | Remplace webpack |
+| L2-2 | Retirer Bootstrap CSS et Font Awesome : feuille de style courte, icônes SVG locales | ✅ | T7 ; accueil : 1,2 Mo → 46 Ko hors images |
+| L2-3 | Ménage des images : doublons, fichiers `~`, inutilisées, AVIF, `width`/`height` | ✅ | T8 ; 14 Mo → 1,2 Mo. Pas de `<picture>` de repli : AVIF est lu par tous les navigateurs récents |
 | L2-4 | GoatCounter (sans cookie) : **créer le compte** sur goatcounter.com (par ex. `helioso`), puis renseigner `goatcounter` dans `src/_data/site.js` | 👤 | A5 ; code prêt, clics SpacePlan et formulaire déjà marqués ; clics « Essayer Orbit » et « Devis » à marquer au lot 3 |
-| L2-5 | Contraste des boutons : `--primary-strong` `#c84a00` (4,7:1) pour le texte blanc sur orange | 🔧 | — |
-| L2-6 | `README.md` et `LICENSE.txt` à jour | 🔧 | T9 |
-| L2-7 | **Mise en ligne du lot 2** (`npm run deploy`, qui lance maintenant aussi les vérifications) | 👤 | Accord de l'utilisateur |
+| L2-5 | Contraste des boutons : `--primary-strong` `#c84a00` (4,7:1) pour le texte blanc sur orange | ✅ | — |
+| L2-6 | `README.md` et `LICENSE.txt` à jour | ✅ | T9 |
+| L2-7 | Mise en ligne du lot 2 (`npm run deploy`, build + 17 vérifications + envoi) | ✅ | 22 déc. ; vérifié en ligne : pages, 301, 404, CSS/JS versionnés en cache un an, images, rendu |
 | L3-1 | Structure FR (`/`) et EN (`/en/`), `hreflang`, sélecteur de langue | ⏳ | Q2 |
 | L3-2 | Nouvel accueil en 5 blocs | ⏳ | C4, C5, C6 |
 | L3-3 | `<h1>` visibles, titres et descriptions, Open Graph, données structurées | ⏳ | S2, S3, S4 |
