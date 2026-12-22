@@ -156,6 +156,8 @@ h2 { font-size: 1.8rem; }
 .intro { max-width: 46em; }
 .pastille-orbit { display: grid; place-items: center; border-radius: 14px; background: var(--orbit-nuit); }
 .pastille-orbit svg { width: 48px; height: 40px; }
+.pastille-archive { display: grid; place-items: center; border-radius: 14px; background: #fff3ec; color: var(--orange-fort); }
+.pastille-archive .icone { width: 30px; height: 30px; fill: currentColor; margin: 0; }
 .suite-lien { margin: 1.6rem 0 0; }
 /* Pages légales */
 .bloc-legal { padding-top: 0; }

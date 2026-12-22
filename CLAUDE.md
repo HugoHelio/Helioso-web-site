@@ -9,7 +9,7 @@ Le site vitrine de **Helioso**, l'entreprise de Hugues Ricour (entrepreneur indi
 3. **Servir d'entrée au Helioso Learning Center (HLC)**, la plateforme des jeux d'Helioso, dont **Helioso Orbit** (dépôt `../Orbit`, jeu en ligne prévu sur `orbit.helioso.com`).
 4. **Vendre les licences** des jeux (paiement, devis, code de licence).
 
-Le jeu est en **bêta publique** depuis le 22 déc. 2026 (site Firebase `helioso-orbit` du projet `helioso-virtual-center`, configuration dans le dépôt Orbit, `hebergement/README.md`) ; `site.orbitUrl` donne son adresse, `/play` la version anglaise. `hlc.helioso.com` redirige vers `/learning-center`.
+Le jeu est en **bêta publique** depuis le 22 déc. 2026 (site Firebase `helioso-orbit` du projet `helioso-virtual-center`, configuration dans le dépôt Orbit, `hebergement/README.md`) ; `site.orbitUrl` donne son adresse, `/play` la version anglaise. La racine de `hlc.helioso.com` redirige vers `/learning-center` ; SpacePlan (2024) y reste en archive jouable sur `/spaceplan`.
 
 Il mentionne aussi **Fontainebleau Live** (`../App-events-Fontainebleau`, fontainebleaulive.fr), un produit édité par Helioso.
 
