@@ -3,22 +3,16 @@
   "version": "1.0.0",
   "description": "Site web de Helioso (helioso.com)",
   "scripts": {
-    "start": "webpack serve --mode development",
-    "build": "webpack --mode production && node generate-sitemap.js",
-    "build-all": "npm run build",
-    "sitemap": "node generate-sitemap.js",
-    "deploy": "npm run build && firebase deploy --only hosting",
-    "test-hosting": "node scripts/test-hosting.js"
+    "start": "eleventy --serve",
+    "build": "eleventy",
+    "test-hosting": "node scripts/test-hosting.js",
+    "deploy": "npm run build && npm run test-hosting && firebase deploy --only hosting"
   },
   "keywords": [],
   "author": "Ricour",
   "license": "UNLICENSED",
+  "private": true,
   "devDependencies": {
-    "copy-webpack-plugin": "^13.0.1",
-    "html-webpack-plugin": "^5.6.4",
-    "webpack": "^5.101.3",
-    "webpack-cli": "^6.0.1",
-    "webpack-dev-server": "^5.2.2"
-  },
-  "private": true
+    "@11ty/eleventy": "^3.1.8"
+  }
 }

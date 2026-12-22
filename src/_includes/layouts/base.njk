@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="{{ lang or site.lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }}</title>
+  <meta name="description" content="{{ description }}">
+  <meta name="author" content="{{ site.author }}">
+{%- if noindex %}
+  <meta name="robots" content="noindex">
+{%- else %}
+  <link rel="canonical" href="{{ site.url }}{{ page.url | cleanUrl }}">
+{%- endif %}
+  <link rel="icon" href="/assets/img/brand/fav.png">
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | versioned }}">
+{%- if site.goatcounter %}
+  <script data-goatcounter="https://{{ site.goatcounter }}.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+{%- endif %}
+</head>
+<body>
+{% include "icons.njk" %}
+{% include "header.njk" %}
+<main>
+{{ content | safe }}
+</main>
+{% include "footer.njk" %}
+<script src="{{ '/assets/js/main.js' | versioned }}" defer></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+{%- set navItems = [
+  { key: 'services', url: '/services', label: 'Services', icon: 'boxes' },
+  { key: 'learning-center', url: '/learning-center', label: 'Learning Center', icon: 'joystick' },
+  { key: 'contact', url: '/contact', label: 'Contact', icon: 'chevron-right' }
+] -%}
+<header class="site-header">
+  <a href="/" class="brand">
+    <img src="/assets/img/brand/LogoNew_Helioso_v1.avif" alt="" width="54" height="54">
+    <span class="brand-name">HELIOSO</span>
+  </a>
+  <nav aria-label="Menu principal">
+    <ul class="site-nav">
+    {%- for item in navItems %}
+      <li>
+        <a href="{{ item.url }}" class="nav-link"{% if nav == item.key %} aria-current="page"{% endif %}>
+          <svg class="bi" width="22" height="22" aria-hidden="true"><use href="#{{ item.icon }}"/></svg>
+          <span>{{ item.label }}</span>
+        </a>
+      </li>
+    {%- endfor %}
+    </ul>
+  </nav>
+</header>

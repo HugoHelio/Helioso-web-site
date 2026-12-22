@@ -1,7 +1,11 @@
-MIT License
+Copyright (c) 2024-2026 Hugues Ricour (Helioso). Tous droits réservés.
 
-Copyright (c) 2025 Helioso Consulting
+Le code de ce dépôt est visible publiquement, mais n'est pas sous licence libre.
+Les textes, photographies, logos et la marque Helioso ne peuvent être réutilisés
+sans autorisation écrite.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction...
+Exceptions : les icônes de src/_includes/icons.njk proviennent de Bootstrap Icons
+(licence MIT) et de Font Awesome Free 6.5.1 (icônes sous licence CC BY 4.0,
+https://fontawesome.com/license/free).
+
+Contact : contact@helioso.com

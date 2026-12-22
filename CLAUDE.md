@@ -19,32 +19,37 @@ Il mentionne aussi **Fontainebleau Live** (`../App-events-Fontainebleau`, fontai
 
 L'utilisateur prépare aussi le projet en discussion avec Claude (chat), que Claude Code ne voit pas : les décisions sont toujours reportées dans le document de design. Si une demande contredit le document, le signaler et demander lequel des deux fait foi.
 
-## Structure actuelle (après le lot 1, 22 déc. 2026 ; Eleventy remplacera webpack au lot 2)
+## Structure (Eleventy, depuis le lot 2, 22 déc. 2026)
 
 | Élément | Rôle |
 |---|---|
-| `src/index.html` | Accueil (`/`) |
-| `src/pages/services.html`, `HLCpage.html`, `contact.html` | Écrits dans `dist/` sous `services.html`, `learning-center.html`, `contact.html`, servis à `/services`, `/learning-center`, `/contact` |
-| `src/404.html` | Page 404 autonome (FR/EN), copiée telle quelle |
-| `src/assets/css/style.css` | Styles du site, chargés par `<link href="/assets/css/style.css?v=N">` dans chaque page : **monter `?v=` à chaque modification** (l'ancien cache d'un an existe encore chez des visiteurs) |
-| `src/assets/css/bootstrap.min.css` | Bootstrap 5 (CSS seulement, une dizaine de classes ; à retirer au lot 2) |
-| `src/js/index.js` | Bundle commun : carrousel et formulaire de contact (Formspree) |
-| `webpack.config.js` | Build : une entrée par page (tableau `pages`), bundle à empreinte en production |
-| `generate-sitemap.js` | Écrit `dist/sitemap.xml` (liste `pages` à tenir à jour avec les `canonical`) |
-| `firebase.json` | Hébergement Firebase (site `helioso-website`) : `cleanUrls`, redirections 301 des anciennes adresses, en-têtes de cache et de sécurité, **aucune réécriture** (une adresse inconnue donne la 404) |
-| `scripts/test-hosting.js` | Vérifie `firebase.json` sur `dist/` en local (pages, 301, 404, cache) |
+| `eleventy.config.js` | Configuration : dossiers, copies, filtres `versioned` (empreinte `?v=` des CSS/JS) et `cleanUrl`, serveur de développement avec les adresses propres |
+| `src/_includes/layouts/base.njk` | Gabarit commun : `<head>` (titre, description, canonical, CSS, GoatCounter), en-tête, `<main>`, pied de page, script |
+| `src/_includes/header.njk`, `footer.njk` | En-tête (menu, lien actif via la variable `nav` de la page) et pied de page : **un seul endroit à modifier** |
+| `src/_includes/icons.njk` | Sprite SVG : Bootstrap Icons et Font Awesome Free (`<svg class="fa"><use href="#fa-rocket"/></svg>`). Pour une nouvelle icône, ajouter son `<symbol>` ici |
+| `src/_data/site.js` | Données communes : nom, URL, langue, sous-domaine GoatCounter, liens LinkedIn |
+| `src/src.11tydata.json` | Toutes les pages utilisent `layouts/base.njk` |
+| `src/index.njk`, `services.njk`, `learning-center.njk`, `contact.njk` | Les pages : front matter (`title`, `description`, `permalink`, `nav`) puis le HTML propre à la page |
+| `src/404.njk`, `src/sitemap.njk`, `src/robots.txt` | 404 (`noindex`), sitemap généré depuis les pages, robots |
+| `src/assets/css/style.css` | La seule feuille de style (sans Bootstrap) : variables, base, en-tête, pied de page, puis les sections |
+| `src/assets/js/main.js` | Le seul script : carrousel, formulaire de contact (Formspree), événement GoatCounter |
+| `src/assets/img/` | Images utilisées seulement, en AVIF, noms sans espaces ; `brand/LogoNew_Helioso_v1.png` est le logo source |
+| `firebase.json` | Hébergement : `cleanUrls`, redirections 301 des anciennes adresses, cache (CSS/JS un an car versionnés, images 7 jours, pages 5 min), en-têtes de sécurité, **aucune réécriture** |
+| `scripts/test-hosting.js` | Vérifie `firebase.json` sur `dist/` en local |
 | `dist/` | Généré, ignoré par git, **ne jamais l'éditer à la main** |
 
-L'en-tête, le pied de page et le sprite SVG sont encore **copiés dans chaque page** : une modification se fait dans les quatre fichiers (jusqu'à Eleventy). Une page renommée = une redirection 301 dans `firebase.json` + `canonical` + sitemap.
+Une nouvelle page = un fichier `src/<nom>.njk` avec `permalink: <nom>.html` : elle est servie à `/<nom>`, entre seule dans le sitemap et reçoit sa `canonical`. Une page renommée = une redirection 301 dans `firebase.json`.
 
 ## Commandes
 
 | Commande | Effet |
 |---|---|
-| `npm start` | Serveur de développement sur le port 5500 (mêmes adresses qu'en ligne) |
-| `npm run build` | Build de production dans `dist/`, puis sitemap |
-| `npm run test-hosting` | Après le build : rejoue les vérifications de routage et de cache. **À lancer avant chaque mise en ligne.** L'émulateur Firebase ne convient pas sous Windows (il ignore redirections et en-têtes) |
-| `npm run deploy` | Build puis `firebase deploy --only hosting` : **met le site en ligne**, à ne lancer qu'avec l'accord de l'utilisateur. Si la CLI répond 401 : `firebase login --reauth` (action de l'utilisateur) |
+| `npm start` | Site en local sur http://localhost:5500 (mêmes adresses qu'en ligne), rechargé à chaque modification |
+| `npm run build` | Génère `dist/` |
+| `npm run test-hosting` | Après le build : vérifie pages, 301, 404 et cache. L'émulateur Firebase ne convient pas sous Windows (il ignore redirections et en-têtes) |
+| `npm run deploy` | Build, vérifications, puis `firebase deploy --only hosting` : **met le site en ligne**, à ne lancer qu'avec l'accord de l'utilisateur. Si la CLI répond 401 : `firebase login --reauth` (action de l'utilisateur) |
+
+Pour comparer l'aspect avant et après un changement : captures avec Chrome sans interface (`chrome --headless=new --screenshot=… --window-size=1366,3400 <url>`), puis comparaison des images.
 
 ## Conventions
 
@@ -53,7 +58,9 @@ L'en-tête, le pied de page et le sprite SVG sont encore **copiés dans chaque p
 - **Nom :** « Helioso », jamais « Helioso Consulting ». Helioso est l'activité de l'entreprise individuelle de Hugues Ricour (détails au §6.4 du document de design).
 - **Adresse :** l'adresse personnelle de l'utilisateur sert d'adresse légale (décision du 22 déc. 2026), mais elle n'apparaît **que sur les pages et documents exigés par la loi** (mentions légales, CGV, devis, factures). Partout ailleurs (pied de page, À propos, documents de travail), on écrit « Fontainebleau ».
 - **Mise en ligne :** `helioso.com` est en production. Ne jamais déployer, modifier le DNS ou la configuration Firebase sans accord explicite de l'utilisateur.
-- **Images :** AVIF ou WebP, avec `width` et `height`, nommées en minuscules sans espaces ; pas de fichiers `~` ni d'images inutilisées dans `src/assets`.
+- **Images :** AVIF, avec `width` et `height` (dimensions réelles, ou largeur d'affichage et hauteur proportionnelle), nommées en minuscules sans espaces ; pas de fichiers `~` ni d'images inutilisées dans `src/assets` (l'historique git garde les anciennes).
+- **Pas de dépendance externe** au chargement des pages (ni CDN, ni police distante) ; seule exception prévue : le script GoatCounter.
+- **Contraste :** texte blanc sur orange = `--primary-strong` (`#c84a00`), jamais `--primary-color` (`#ff6200`, contraste 3:1 insuffisant).
 - **Accessibilité et SEO :** un `<h1>` visible par page, un `alt` utile sur chaque image porteuse de sens, des balises `title`, `description`, `canonical` et Open Graph justes sur chaque page.
 - **Cohérence avec Orbit :** la palette et la typographie d'Orbit sont dans `../Orbit/docs/jeu/direction-artistique.md`. Le site garde l'orange Helioso comme couleur de marque ; tout rapprochement visuel avec Orbit est une décision à noter dans le document de design.
 - L'utilisateur n'est pas développeur : expliquer chaque étape simplement, et proposer de vérifier dans le navigateur (`npm start`) après chaque changement.

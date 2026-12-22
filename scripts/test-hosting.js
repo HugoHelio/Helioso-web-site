@@ -1,5 +1,5 @@
 // Vérifie firebase.json en local, avant une mise en ligne : pages, redirections 301, page 404, en-têtes de cache.
-// Usage : npm run build, puis npm run test-hosting
+// Usage : npm run build, puis npm run test-hosting (lancé aussi par npm run deploy)
 //
 // On utilise superstatic, le serveur de l'émulateur Firebase, livré avec la CLI Firebase (installée en global).
 // Sous Windows, l'émulateur (`firebase emulators:start`) ignore les redirections et les en-têtes :
@@ -23,8 +23,6 @@ require.cache[require.resolve(path.join(toolsRoot, 'glob-slasher'))] = {
 const superstatic = require(path.join(toolsRoot, 'superstatic'));
 const root = path.join(__dirname, '..');
 const config = require(path.join(root, 'firebase.json')).hosting;
-const fs = require('fs');
-const bundle = fs.readdirSync(path.join(root, 'dist')).find((f) => /^bundle\..+\.js$/.test(f));
 
 // [adresse, statut attendu, destination attendue (redirections)]
 const checks = [
@@ -43,7 +41,8 @@ const checks = [
   ['/sitemap.xml', 200],
   ['/robots.txt', 200],
   ['/assets/css/style.css', 200],
-  [`/${bundle}`, 200],
+  ['/assets/js/main.js', 200],
+  ['/assets/img/presentation/hlc-hero.avif', 200],
 ];
 
 const PORT = 5180;

@@ -1,6 +1,6 @@
 # Site Helioso — document de design et de suivi
 
-*Version 0.3, 22 décembre 2026 (lot 1 en ligne). Ce document fait autorité pour le site helioso.com : on le met à jour dans le même commit que le code (journal des décisions §10, backlog §11).*
+*Version 0.4, 22 décembre 2026 (lot 1 en ligne ; lot 2 codé, en attente de mise en ligne). Ce document fait autorité pour le site helioso.com : on le met à jour dans le même commit que le code (journal des décisions §10, backlog §11).*
 
 ---
 
@@ -70,9 +70,9 @@ Sévérité : **🔴 bloquant** (casse quelque chose en production ou bloque la 
 | T4 | ✅ 🔴 | **Cache « immuable » d'un an sur des fichiers sans empreinte** (`bundle.js`, `style.css`, images) : après une mise à jour, les visiteurs déjà venus gardent l'ancienne version jusqu'à un an. | `firebase.json`, en-têtes |
 | T5 | ✅ 🟠 | Sur les sous-pages, `./assets/js/bootstrap.bundle.min.js` est un chemin relatif : il pointe vers `/pages/assets/…`, qui renvoie… la page d'accueil en HTML. Bootstrap JS ne se charge pas (sans effet visible aujourd'hui, mais piège). | `curl /pages/assets/js/bootstrap.bundle.min.js` |
 | T6 | ✅ 🟠 | Le bundle s'exécute sur toutes les pages et le carrousel plante là où il n'existe pas (services, contact) : erreur JavaScript dans la console. Les styles des sous-pages n'arrivent que par ce bundle (le `<link>` vers `style.css` est commenté) : sans JS, page non stylée, et un flash au chargement. | `src/js/index.js`, `<head>` des pages |
-| T7 | 🟠 | Poids inutile : SDK Firebase initialisé sans usage, Bootstrap complet (~230 Ko) pour une dizaine de classes, Font Awesome complet (CDN) pour 15 icônes. *Lot 1 : SDK Firebase et Bootstrap JS retirés ; Bootstrap CSS et Font Awesome restent pour le lot 2.* | `index.js`, comptage des classes |
-| T8 | 🟡 | Doublons d'images, fichiers `~`, images sans `width`/`height` (décalages à l'affichage), aucune balise `<picture>` de repli. | `src/assets/img` |
-| T9 | 🟡 | `README.md` périmé (GitHub Pages, « Helioso Consulting », conseil seulement), `LICENSE.txt` MIT tronqué : à remplacer par une mention « tous droits réservés » cohérente avec Orbit. | — |
+| T7 | ✅ 🟠 | Poids inutile : SDK Firebase initialisé sans usage, Bootstrap complet (~230 Ko) pour une dizaine de classes, Font Awesome complet (CDN) pour 15 icônes. *Lot 1 : SDK Firebase et Bootstrap JS retirés ; lot 2 : Bootstrap CSS et Font Awesome retirés.* | `index.js`, comptage des classes |
+| T8 | ✅ 🟡 | Doublons d'images, fichiers `~`, images sans `width`/`height` (décalages à l'affichage), aucune balise `<picture>` de repli. | `src/assets/img` |
+| T9 | ✅ 🟡 | `README.md` périmé (GitHub Pages, « Helioso Consulting », conseil seulement), `LICENSE.txt` MIT tronqué : à remplacer par une mention « tous droits réservés » cohérente avec Orbit. | — |
 
 ### 3.2 SEO et partage
 
@@ -149,12 +149,19 @@ Ce qui a été fait (détail au §11, items L1-…) :
 7. Coquilles et balises orphelines corrigées, lien « Home » du pied de page vers `/`.
 8. **Outil de vérification** : `npm run test-hosting` rejoue 16 vérifications (pages, 301, 404, cache) sur `dist/` avec la configuration de `firebase.json`. *L'émulateur Firebase ignore redirections et en-têtes sous Windows (bug de son module `glob-slasher`) : le script le contourne.*
 
-### Lot 2 — Socle : une base saine et légère (~2 sessions)
+### Lot 2 — Socle ✅ codé le 22 déc. 2026, en attente de mise en ligne
 
-5. **Composants partagés avec Eleventy (11ty)** *(décidé le 22 déc.)* : un seul en-tête, un seul pied de page. Eleventy est un générateur de site statique gratuit et open source (licence MIT), sans service payant ni compte : il transforme des gabarits HTML en pages, n'envoie aucun JavaScript au visiteur, gère les langues et le sitemap. Webpack disparaît. Claude Code le maintient seul ; l'utilisateur n'a qu'à lancer `npm start` et `npm run deploy`.
-6. **Supprimer Bootstrap et Font Awesome** : une feuille de style unique et courte (variables de couleur, grille CSS), une quinzaine d'icônes en SVG dans le dépôt. Gain : plusieurs centaines de Ko et aucune dépendance externe.
-7. **Ménage des images** : supprimer doublons, fichiers `~` et images inutilisées ; AVIF/WebP en `<picture>` avec repli ; noms propres ; `width`/`height` partout.
-8. **Mesure d'audience sans cookie** : GoatCounter, comme Fontainebleau Live (pas de bandeau de cookies). Suivre en particulier les clics « Essayer Orbit » et « Demander un devis ».
+Même aspect visuel, base saine. Comparaison par captures d'écran avant/après (4 pages, ordinateur et mobile) : moins de 1,3 % de pixels différents, tous dus aux changements voulus ci-dessous.
+
+1. **Eleventy remplace webpack** : un gabarit commun (`layouts/base.njk`), un seul en-tête et un seul pied de page, une page = un fichier `.njk` ; sitemap et `canonical` générés depuis les pages ; build en 0,6 s. Structure détaillée dans `CLAUDE.md`.
+2. **Bootstrap et Font Awesome retirés** : une seule feuille de style (1 174 → 827 lignes, CSS mort supprimé), une section « Base » reprend les règles de Bootstrap dont dépendait l'aspect ; 15 icônes Font Awesome et 6 icônes Bootstrap dans un sprite SVG local. **Plus aucune requête vers un site tiers.**
+3. **Poids de l'accueil (hors images)** : environ 1,2 Mo avant le lot 1 (bundle de 622 Ko, Bootstrap, Font Awesome et ses polices) → **46 Ko**.
+4. **Cache** : CSS et JS servis avec une empreinte de leur contenu (`style.css?v=0a53bf40`), donc gardés un an ; plus de `?v=` à monter à la main.
+5. **Images** : 14 Mo → 1,2 Mo ; seules les 16 images utilisées restent (plus le logo source), toutes en AVIF, noms sans espaces, `width` et `height` partout (plus de décalage au chargement). Les autres restent dans l'historique git.
+6. **Contraste (L2-5)** : boutons à texte blanc sur `--primary-strong` `#c84a00` (4,7:1, niveau AA) au lieu de `#ff6200` (3:1) ; lien actif du menu idem ; contour de focus visible au clavier.
+7. **Pied de page** : « © 2026 Helioso », « Fontainebleau – France » (décision Q4) ; espacement identique sur toutes les pages ; liens LinkedIn avec un nom accessible.
+8. **GoatCounter prêt** : le script ne se charge que si `site.goatcounter` est rempli (`src/_data/site.js`) ; clics « Play » vers SpacePlan et envois du formulaire comptés comme événements. **Reste à créer le compte** (L2-4).
+9. `README.md` et `LICENSE.txt` réécrits (tous droits réservés, mentions des licences des icônes).
 
 ### Lot 3 — Contenu : repositionner le site (~2 à 3 sessions, avec l'utilisateur)
 
@@ -344,6 +351,10 @@ Menu principal : **Orbit · Services · À propos · Contact** (le Learning Cent
 | 2026-12-22 | **Lot 1 codé** : routage sans réécriture, 404, adresses `/services`, `/learning-center`, `/contact` avec 301, build de production réel, cache par type de fichier, SDK Firebase et Bootstrap JS retirés, `npm run test-hosting` | Corrige T1 à T6 et S6 ; vérifié en local (16 vérifications), pas encore en ligne |
 | 2026-12-22 | **Lot 1 en ligne**, vérifié sur www.helioso.com | Les sous-pages sont enfin indexables ; les anciennes adresses redirigent |
 | 2026-12-22 | **Google Search Console** : propriété de type Domaine pour helioso.com | Une seule propriété pour le site et les futurs sous-domaines (orbit, hlc) |
+| 2026-12-22 | **Lot 2 codé** : Eleventy, sans Bootstrap ni Font Awesome, sprite SVG local, images en AVIF, CSS/JS versionnés par empreinte, GoatCounter prêt | Même aspect (captures avant/après), accueil de 1,2 Mo à 46 Ko hors images, aucune requête tierce |
+| 2026-12-22 | Couleur `--primary-strong` `#c84a00` pour tout texte blanc sur orange | Contraste AA ; l'orange vif `#ff6200` reste pour les aplats, icônes et grands titres |
+| 2026-12-22 | Pas de balise `<picture>` de repli pour les images | AVIF est lu par tous les navigateurs récents ; une seule version par image reste plus simple |
+| 2026-12-22 | `LICENSE.txt` : tous droits réservés (au lieu d'un texte MIT tronqué) | Cohérent avec la licence d'Orbit ; licences des icônes mentionnées |
 | 2026-12-22 | Les pages restent en anglais jusqu'au lot 3 | Le lot 1 ne touche pas au contenu ; la version française arrive avec la refonte Eleventy |
 
 ---
@@ -356,7 +367,7 @@ Menu principal : **Orbit · Services · À propos · Contact** (le Learning Cent
 |---|---|---|---|
 | 0 | Audit, CLAUDE.md, document de design | 22 déc. 2026 | Fait |
 | 1 | Réparer : routage, 404, build de production, cache | Déc. 2026 | **Fait, en ligne le 22 déc.** (reste L1-10) |
-| 2 | Socle Eleventy, sans Bootstrap ni Font Awesome, images, mesure | Janv. 2027 | À faire |
+| 2 | Socle Eleventy, sans Bootstrap ni Font Awesome, images, mesure | Déc. 2026 | **Codé, en attente de mise en ligne** (L2-7) ; GoatCounter attend le compte (L2-4) |
 | 3 | Contenu : FR/EN, accueil, À propos, page Orbit, Learning Center, Fontainebleau Live | Avant le 1er févr. 2027 (mise en ligne d'Orbit, S3) | À faire |
 | 4 | Légal et vente : adresse, mentions, CGV, devis ; Stripe ensuite | Devis en févr. ; Stripe après S9 | À faire (Q5, Q8) |
 | 5 | Témoignages, page animateurs, espace client | 2e semestre 2027 | Idée |
@@ -378,12 +389,13 @@ Menu principal : **Orbit · Services · À propos · Contact** (le Learning Cent
 | L1-9 | Mise en ligne du lot 1 (`firebase login --reauth`, puis `npm run deploy`) | ✅ | 22 déc. ; vérifié en ligne : 4 pages en 200, 8 redirections 301, 404, cache et en-têtes conformes |
 | L1-10 | Google Search Console : propriété **Domaine** `helioso.com` | ✅ | Validée le 22 déc. par enregistrement TXT chez GoDaddy (couvre www, hlc, orbit) |
 | L1-11 | Dans Search Console : envoyer `sitemap.xml`, demander l'indexation de `/services`, `/learning-center`, `/contact` | 👤 | Puis suivre le rapport « Pages » sous 1 à 3 jours |
-| L2-1 | Migration vers Eleventy : gabarits d'en-tête et de pied de page, une page = un fichier, sitemap généré | ⏳ | Remplace webpack |
-| L2-2 | Retirer Bootstrap CSS et Font Awesome : feuille de style courte, icônes SVG locales | ⏳ | T7 |
-| L2-3 | Ménage des images : doublons, fichiers `~`, inutilisées, `<picture>`, `width`/`height` | ⏳ | T8 ; 14 Mo aujourd'hui |
-| L2-4 | GoatCounter (sans cookie), clics « Essayer Orbit » et « Devis » | ⏳ | A5 |
-| L2-5 | Contraste des boutons : blanc sur `#ff6200` ≈ 3:1, sous le minimum AA (4,5:1) ; orange plus foncé pour le texte et les boutons | ⏳ | Constat du lot 1 |
-| L2-6 | `README.md` et `LICENSE.txt` à jour | ⏳ | T9 |
+| L2-1 | Migration vers Eleventy : gabarits d'en-tête et de pied de page, une page = un fichier, sitemap généré | 🔧 | Remplace webpack |
+| L2-2 | Retirer Bootstrap CSS et Font Awesome : feuille de style courte, icônes SVG locales | 🔧 | T7 ; accueil : 1,2 Mo → 46 Ko hors images |
+| L2-3 | Ménage des images : doublons, fichiers `~`, inutilisées, AVIF, `width`/`height` | 🔧 | T8 ; 14 Mo → 1,2 Mo. Pas de `<picture>` de repli : AVIF est lu par tous les navigateurs récents |
+| L2-4 | GoatCounter (sans cookie) : **créer le compte** sur goatcounter.com (par ex. `helioso`), puis renseigner `goatcounter` dans `src/_data/site.js` | 👤 | A5 ; code prêt, clics SpacePlan et formulaire déjà marqués ; clics « Essayer Orbit » et « Devis » à marquer au lot 3 |
+| L2-5 | Contraste des boutons : `--primary-strong` `#c84a00` (4,7:1) pour le texte blanc sur orange | 🔧 | — |
+| L2-6 | `README.md` et `LICENSE.txt` à jour | 🔧 | T9 |
+| L2-7 | **Mise en ligne du lot 2** (`npm run deploy`, qui lance maintenant aussi les vérifications) | 👤 | Accord de l'utilisateur |
 | L3-1 | Structure FR (`/`) et EN (`/en/`), `hreflang`, sélecteur de langue | ⏳ | Q2 |
 | L3-2 | Nouvel accueil en 5 blocs | ⏳ | C4, C5, C6 |
 | L3-3 | `<h1>` visibles, titres et descriptions, Open Graph, données structurées | ⏳ | S2, S3, S4 |
@@ -392,6 +404,7 @@ Menu principal : **Orbit · Services · À propos · Contact** (le Learning Cent
 | L3-6 | Page À propos et bloc « Nos projets » (Fontainebleau Live) | ⏳ | §7, Q6 |
 | L3-7 | Page `/orbit` : promesse, démo, chapitre gratuit, devis | ⏳ | Dépend de la mise en ligne d'Orbit (S3) |
 | L3-8 | Grille à la place du carrousel, `<a>` boutons, séparateurs retirés | ⏳ | A1, A2, C6 |
+| L3-9 | Vérifier le débordement horizontal sur mobile (texte coupé à droite sur les captures à 390 px, avant comme après le lot 2 ; peut venir de la largeur minimale de Chrome en mode capture) | ⏳ | Constat du lot 2 |
 | L4-1 | Choisir l'adresse publique | ✅ | Q8 : adresse personnelle, seulement sur les pages et documents légaux |
 | L4-2 | Mentions légales, confidentialité, CGV (FR/EN) ; relecture juriste avec la licence d'Orbit | ⏳ | C2 ; après L4-1 |
 | L4-3 | Formulaire : objet, mention RGPD, anti-spam, erreurs dans la page | ⏳ | A4 |
