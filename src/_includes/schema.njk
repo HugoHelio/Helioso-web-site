@@ -1,0 +1,49 @@
+{#- Données structurées (schema.org, JSON-LD) pour Google : Helioso (Organization) et son site (WebSite) sur l'accueil,
+    Hugues Ricour (Person) sur la page À propos. Seulement des faits déjà présents sur le site. -#}
+{%- set fr = (lang or site.lang) == 'fr' -%}
+{%- set orgId = site.url + '/#organization' -%}
+{%- set personId = site.url + '/#hugues-ricour' -%}
+{%- set orgDescription = "Business games, formation et conseil pour les écoles et les entreprises, par Hugues Ricour, ancien d'Ubisoft et d'Electronic Arts." if fr else "Business games, training and consulting for schools and companies, by Hugues Ricour, formerly at Ubisoft and Electronic Arts." -%}
+{%- if here == '/' or here == '/en' %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": {{ orgId | dump | safe }},
+        "name": "Helioso",
+        "url": {{ (site.url + '/') | dump | safe }},
+        "logo": {{ (site.url + '/assets/img/brand/LogoNew_Helioso_v1.png') | dump | safe }},
+        "email": {{ site.email | dump | safe }},
+        "description": {{ orgDescription | dump | safe }},
+        "address": { "@type": "PostalAddress", "addressLocality": "Fontainebleau", "addressCountry": "FR" },
+        "founder": { "@id": {{ personId | dump | safe }} },
+        "sameAs": [ {{ site.linkedin.helioso | dump | safe }} ]
+      },
+      {
+        "@type": "WebSite",
+        "name": "Helioso",
+        "url": {{ (site.url + '/') | dump | safe }},
+        "inLanguage": ["fr", "en"],
+        "publisher": { "@id": {{ orgId | dump | safe }} }
+      }
+    ]
+  }
+  </script>
+{%- elif here == '/a-propos' or here == '/en/about' %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "@id": {{ personId | dump | safe }},
+    "name": "Hugues Ricour",
+    "jobTitle": {{ ("Fondateur d'Helioso" if fr else "Founder of Helioso") | dump | safe }},
+    "image": {{ (site.url + '/assets/img/hugues/PhotowebHugo7.avif') | dump | safe }},
+    "url": {{ (site.url + here) | dump | safe }},
+    "worksFor": { "@type": "Organization", "@id": {{ orgId | dump | safe }}, "name": "Helioso" },
+    "knowsAbout": {{ (["Business games", "Gestion de projet", "Gestion de produit", "Game design", "Gamification", "Intelligence artificielle"] if fr else ["Business games", "Project management", "Product management", "Game design", "Gamification", "Artificial intelligence"]) | dump | safe }},
+    "sameAs": [ {{ site.linkedin.hugues | dump | safe }} ]
+  }
+  </script>
+{%- endif %}

@@ -12,6 +12,8 @@ module.exports = {
   // Identité de l'éditeur (pages légales). Pas d'adresse postale ici : elle n'ira que dans les mentions légales.
   publisher: 'Hugues Ricour, entrepreneur individuel',
   siren: '933 662 553',
+  // Entité enregistrée à Singapour, nommée « Helioso » : elle facture les clients établis hors de France.
+  singaporeUen: '53428687M',
   // Adresse légale (LCEN, art. 6) : elle n'apparaît QUE sur la page Mentions légales.
   // Vide = la page affiche « à compléter » et npm run test-hosting refuse la mise en ligne.
   legalAddress: '128 rue de France, 77300 Fontainebleau, France',

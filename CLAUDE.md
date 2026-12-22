@@ -27,6 +27,7 @@ L'utilisateur prépare aussi le projet en discussion avec Claude (chat), que Cla
 | `src/_includes/layouts/base.njk` | Gabarit commun : `<head>` (titre, description, canonical, CSS, GoatCounter), en-tête, `<main>`, pied de page, script |
 | `src/_includes/header.njk`, `footer.njk` | En-tête (menu Nos jeux · Services · À propos · Contact, lien actif via la variable `nav` de la page) et pied de page : **un seul endroit à modifier** |
 | `src/_includes/logo-orbit.njk` | Le logo d'Helioso Orbit en SVG (couleurs par les classes `.logo-orbit …` de la feuille de style) |
+| `src/_includes/schema.njk` | Données structurées JSON-LD : `Organization` et `WebSite` sur l'accueil, `Person` sur À propos |
 | `src/_includes/icons.njk` | Sprite SVG : Bootstrap Icons et Font Awesome Free (`<svg class="fa"><use href="#fa-rocket"/></svg>`). Pour une nouvelle icône, ajouter son `<symbol>` ici |
 | `src/_data/site.js` | Données communes : nom, URL, langue (`fr`), éditeur et SIREN (pages légales), adresse légale (`legalAddress` : **seulement** pour la page Mentions légales ; pas de téléphone, décision de l'utilisateur), GoatCounter (`helioso`, tableau de bord https://helioso.goatcounter.com ; vide = désactivé), liens LinkedIn, adresse e-mail publique `contact@helioso.com` (`site.email`) |
 | `src/src.11tydata.json` | Toutes les pages utilisent `layouts/base.njk` |
@@ -58,7 +59,7 @@ Pour comparer l'aspect avant et après un changement : captures avec Chrome sans
 
 - **Langue :** documents, commentaires et messages de commit en français. Noms de fichiers et de variables en anglais. Le site : **français d'abord**, anglais ensuite (décidé le 22 déc. 2026, appliqué au lot 3).
 - **Le dépôt peut être public** (`github.com/HugoHelio/Helioso-web-site`) : jamais de secret, de donnée personnelle, de contact de prospection ni de chiffre interne (prix en test, revenus) dans le dépôt. La configuration Firebase web (`apiKey`…) n'est pas un secret, mais une clé Stripe secrète, un `.env` ou un compte de service le sont.
-- **Nom :** « Helioso », jamais « Helioso Consulting ». Helioso est l'activité de l'entreprise individuelle de Hugues Ricour (détails au §6.4 du document de design).
+- **Nom :** « Helioso », jamais « Helioso Consulting ». Helioso est l'activité de l'entreprise individuelle de Hugues Ricour (détails au §6.4 du document de design). Une entité Helioso enregistrée à Singapour facture les clients étrangers : Singapour peut apparaître dans les documents, surtout en anglais (§6.4).
 - **Adresse :** l'adresse personnelle de l'utilisateur sert d'adresse légale (décision du 22 déc. 2026), mais elle n'apparaît **que sur les pages et documents exigés par la loi** (mentions légales, CGV, devis, factures). Partout ailleurs (pied de page, À propos, documents de travail), on écrit « Fontainebleau ».
 - **Mise en ligne :** `helioso.com` est en production. Ne jamais déployer, modifier le DNS ou la configuration Firebase sans accord explicite de l'utilisateur.
 - **Images :** AVIF, avec `width` et `height` (dimensions réelles, ou largeur d'affichage et hauteur proportionnelle), nommées en minuscules sans espaces ; pas de fichiers `~` ni d'images inutilisées dans `src/assets` (l'historique git garde les anciennes).

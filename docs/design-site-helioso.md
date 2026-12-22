@@ -240,6 +240,7 @@ Calendrier : le plan Orbit prévoit le vrai code de licence en S2 (18–31 janv.
 - Helioso n'est **pas une société** : c'est le nom d'une activité de l'**entreprise individuelle (EI) de Hugues Ricour**, SIREN 933 662 553. Le nom est déposé à l'INPI (marque ou nom commercial : à vérifier).
 - L'activité Helioso est l'établissement **SIRET 933 662 553 00033** (programmation informatique, APE 62.01Z), créé le 12 janv. 2026, au **domicile** de l'utilisateur ; régime **micro-BIC** (option pour le réel possible jusqu'au printemps 2027), **TVA en franchise en base**.
 - L'autre établissement de l'EI (00025, siège) est une location meublée, sans lien avec le site.
+- **Une entité Helioso enregistrée à Singapour existe toujours** nommée « Helioso », UEN 53428687M (confirmés par l'utilisateur le 22 déc. 2026) : elle facturera les clients étrangers (décision du 22 déc. 2026). Les clients français sont facturés par l'EI.
 - *Ce document ne contient aucune adresse postale : le dépôt peut être public.*
 
 **La contrainte.** L'utilisateur ne veut pas afficher son adresse personnelle. Mais :
@@ -391,6 +392,10 @@ Menu principal : **Orbit · Services · À propos · Contact** (le Learning Cent
 | 2026-12-22 | **Pas de numéro de téléphone** dans les mentions légales | Décision de l'utilisateur : aucune vente en ligne pour l'instant, contact par e-mail et formulaire. Le texte de la LCEN cite le téléphone pour une personne physique : à revoir avec le juriste au moment des CGV et de la vente (L4-2) |
 | 2026-12-22 | **Images de partage** (Open Graph, 1200 × 630, JPEG car LinkedIn ne lit pas l'AVIF) : « Helioso » (accroche de l'accueil, photo d'équipe) pour toutes les pages, « Orbit » (titre du jeu, écran titre) pour la page Nos jeux, chacune en français et en anglais (`src/assets/img/partage/`). Une page choisit la sienne par `ogImage` et `ogImageAlt` dans son front matter. Modèle : `design/partage/partage.html`, rendu par Chrome sans interface : `chrome --headless=new --allow-file-access-from-files --force-device-scale-factor=1 --window-size=1200,630 --screenshot=<v>.png "file:///…/design/partage/partage.html?v=<helioso-fr|helioso-en|orbit-fr|orbit-en>"`, puis conversion en JPEG (qualité 88) | L3-3 ; une image par public plutôt qu'une par page, pour rester simple |
 | 2026-12-22 | Formulaire de contact testé par l'utilisateur : les messages arrivent | L4-3 |
+| 2026-12-22 | **Données structurées** (JSON-LD, `src/_includes/schema.njk`) : `Organization` (Helioso, logo, e-mail, Fontainebleau, LinkedIn, fondateur) et `WebSite` sur l'accueil FR et EN ; `Person` (Hugues Ricour, fondateur, LinkedIn) sur À propos. Seulement des faits déjà sur le site | L3-3 ; aide Google à relier Helioso, son site et son fondateur |
+| 2026-12-22 | **Structure singapourienne conservée** : l'utilisateur garde une entité Helioso enregistrée à Singapour nommée « Helioso », UEN 53428687M (confirmés par l'utilisateur), qui facturera les clients étrangers ; l'activité en France reste celle de l'EI. Singapour peut donc figurer dans les documents, notamment la version anglaise des pages légales | À intégrer avec les CGV et le parcours devis (L4-2, L4-4) : quelle entité facture quel client |
+| 2026-12-22 | Mentions légales FR et EN : section « Clients hors de France » (facturation possible par Helioso, Singapour, UEN dans `site.singaporeUen`) | Décision de l'utilisateur ; formulation « peuvent être facturées » en attendant les CGV |
+| 2026-12-22 | Search Console : sitemap envoyé par l'utilisateur, 8 pages lues (lecture antérieure aux pages À propos et légales) ; le fichier en ligne en compte 16. Renvoyer le sitemap ou attendre la prochaine lecture de Google | L1-11 |
 
 ---
 
@@ -433,7 +438,7 @@ Menu principal : **Orbit · Services · À propos · Contact** (le Learning Cent
 | L2-7 | Mise en ligne du lot 2 (`npm run deploy`, build + 17 vérifications + envoi) | ✅ | 22 déc. ; vérifié en ligne : pages, 301, 404, CSS/JS versionnés en cache un an, images, rendu |
 | L3-1 | Structure FR (`/`) et EN (`/en`), `hreflang`, sélecteur de langue | ✅ en ligne | Q2 |
 | L3-2 | Nouvel accueil en 5 blocs, plus Services, Learning Center et Contact au même visuel, en français | ✅ codé, pas encore en ligne | C4, C5, C6 ; maquettes validées le 22 déc. |
-| L3-3 | `<h1>` visibles, titres et descriptions, Open Graph, données structurées | 🔄 `<h1>`, titres, descriptions, Open Graph et images de partage faits ; restent les données structurées | S2, S3, S4 |
+| L3-3 | `<h1>` visibles, titres et descriptions, Open Graph, données structurées | ✅ `<h1>`, titres, descriptions, Open Graph, images de partage, données structurées | S2, S3, S4 |
 | L3-4 | Retirer SpacePlan ; page Learning Center qui présente Orbit en détail (catalogue au 2ᵉ jeu) | ✅ codé ; reste à rediriger hlc.helioso.com plus tard | C1, Q3, Q11 |
 | L3-5 | Identité « Helioso » partout, plus « Singapore – Paris » | ✅ codé | C3, Q4 |
 | L3-6 | Page À propos et bloc « Nos projets » (Fontainebleau Live) | ✅ « Nos projets » (accueil, pied de page) ; page À propos `/a-propos` et `/en/about` | §7, Q6 |
