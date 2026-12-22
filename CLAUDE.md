@@ -23,12 +23,12 @@ L'utilisateur prépare aussi le projet en discussion avec Claude (chat), que Cla
 
 | Élément | Rôle |
 |---|---|
-| `eleventy.config.js` | Configuration : dossiers, copies, filtres `versioned` (empreinte `?v=` des CSS/JS), `cleanUrl`, `toEn` / `toFr` (adresse de la page dans l'autre langue ; table `enNames` pour les pages dont le nom change, comme `/a-propos` ↔ `/en/about`, `/conditions-utilisation` ↔ `/en/terms`, `/confidentialite` ↔ `/en/privacy`), shortcode `year` (« © », 2027 au minimum), serveur de développement avec les adresses propres |
+| `eleventy.config.js` | Configuration : dossiers, copies, filtres `versioned` (empreinte `?v=` des CSS/JS), `cleanUrl`, `toEn` / `toFr` (adresse de la page dans l'autre langue ; table `enNames` pour les pages dont le nom change, comme `/a-propos` ↔ `/en/about`, `/conditions-utilisation` ↔ `/en/terms`, `/confidentialite` ↔ `/en/privacy`, `/mentions-legales` ↔ `/en/legal-notice`), shortcode `year` (« © », 2027 au minimum), serveur de développement avec les adresses propres |
 | `src/_includes/layouts/base.njk` | Gabarit commun : `<head>` (titre, description, canonical, CSS, GoatCounter), en-tête, `<main>`, pied de page, script |
 | `src/_includes/header.njk`, `footer.njk` | En-tête (menu Nos jeux · Services · À propos · Contact, lien actif via la variable `nav` de la page) et pied de page : **un seul endroit à modifier** |
 | `src/_includes/logo-orbit.njk` | Le logo d'Helioso Orbit en SVG (couleurs par les classes `.logo-orbit …` de la feuille de style) |
 | `src/_includes/icons.njk` | Sprite SVG : Bootstrap Icons et Font Awesome Free (`<svg class="fa"><use href="#fa-rocket"/></svg>`). Pour une nouvelle icône, ajouter son `<symbol>` ici |
-| `src/_data/site.js` | Données communes : nom, URL, langue (`fr`), éditeur et SIREN (pages légales), GoatCounter (`helioso`, tableau de bord https://helioso.goatcounter.com ; vide = désactivé), liens LinkedIn, adresse e-mail publique `contact@helioso.com` (`site.email`) |
+| `src/_data/site.js` | Données communes : nom, URL, langue (`fr`), éditeur et SIREN (pages légales), adresse légale (`legalAddress` : **seulement** pour la page Mentions légales ; pas de téléphone, décision de l'utilisateur), GoatCounter (`helioso`, tableau de bord https://helioso.goatcounter.com ; vide = désactivé), liens LinkedIn, adresse e-mail publique `contact@helioso.com` (`site.email`) |
 | `src/src.11tydata.json` | Toutes les pages utilisent `layouts/base.njk` |
 | `src/index.njk`, `services.njk`, `learning-center.njk`, `contact.njk` | Les pages en français : front matter (`title`, `description`, `permalink`, `nav`) puis le HTML propre à la page |
 | `src/en/` | Les mêmes pages en anglais (`lang: en` par `en.11tydata.json`) : accueil `permalink: en.html` (servi à `/en`), autres `en/<nom>.html` |
@@ -49,7 +49,7 @@ Une nouvelle page = un fichier `src/<nom>.njk` avec `permalink: <nom>.html` **et
 |---|---|
 | `npm start` | Site en local sur http://localhost:5500 (mêmes adresses qu'en ligne), rechargé à chaque modification |
 | `npm run build` | Vide puis régénère `dist/` (rien d’autre ne doit y être rangé) |
-| `npm run test-hosting` | Après le build : vérifie pages, 301, 404 et cache. L'émulateur Firebase ne convient pas sous Windows (il ignore redirections et en-têtes) |
+| `npm run test-hosting` | Après le build : vérifie pages, 301, 404 et cache, et refuse des mentions légales « à compléter ». L'émulateur Firebase ne convient pas sous Windows (il ignore redirections et en-têtes) |
 | `npm run deploy` | Build, vérifications, puis `firebase deploy --only hosting` : **met le site en ligne**, à ne lancer qu'avec l'accord de l'utilisateur. Si la CLI répond 401 : `firebase login --reauth` (action de l'utilisateur) |
 
 Pour comparer l'aspect avant et après un changement : captures avec Chrome sans interface (`chrome --headless=new --screenshot=… --window-size=1366,3400 <url>`), puis comparaison des images.

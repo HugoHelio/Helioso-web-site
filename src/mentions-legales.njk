@@ -1,0 +1,43 @@
+---
+title: "Mentions légales – Helioso"
+description: "Mentions légales du site helioso.com : éditeur, directeur de la publication, hébergeur."
+permalink: mentions-legales.html
+nav: ""
+---
+{%- set aCompleter = '<strong class="a-completer">[à compléter]</strong>' -%}
+
+  <section class="entete-page">
+    <div class="cadre">
+      <p class="surtitre">Informations légales</p>
+      <h1>Mentions légales</h1>
+      <p class="chapeau">Informations prévues par l'article 6 de la loi pour la confiance dans l'économie
+         numérique (LCEN). Dernière mise à jour : 22 décembre 2026.</p>
+    </div>
+  </section>
+
+  <section class="bloc bloc-legal">
+    <div class="cadre">
+     <div class="texte-legal">
+      <h2>Éditeur du site</h2>
+      <p>Le site helioso.com est édité par <strong>Hugues Ricour</strong>, entrepreneur individuel,
+         sous le nom commercial <strong>Helioso</strong>.</p>
+      <ul>
+        <li>Adresse : {{ site.legalAddress or aCompleter | safe }}</li>
+        <li>E-mail : <a href="mailto:{{ site.email }}">{{ site.email }}</a></li>
+        <li>SIREN : {{ site.siren }}, immatriculé au Registre national des entreprises (RNE)</li>
+        <li>TVA : non applicable, franchise en base (article 293 B du code général des impôts)</li>
+      </ul>
+
+      <h2>Directeur de la publication</h2>
+      <p>Hugues Ricour.</p>
+
+      <h2>Hébergeur</h2>
+      <p>Firebase Hosting, service de Google LLC, 1600 Amphitheatre Parkway, Mountain View, CA 94043,
+         États-Unis. Téléphone : +1 650 253 0000.</p>
+
+      <h2>Propriété intellectuelle et données personnelles</h2>
+      <p>Voir les <a href="/conditions-utilisation">conditions d'utilisation</a> et la
+         <a href="/confidentialite">politique de confidentialité</a>.</p>
+     </div>
+    </div>
+  </section>

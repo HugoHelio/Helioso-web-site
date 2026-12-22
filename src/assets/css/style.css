@@ -163,6 +163,7 @@ h2 { font-size: 1.8rem; }
 .texte-legal ul { padding-left: 1.2rem; }
 .texte-legal li { margin-bottom: .5rem; }
 .texte-legal a { color: var(--orange-fort); }
+.a-completer { color: #b00020; }
 
 /* Contact */
 .contact { display: grid; grid-template-columns: 1.3fr .7fr; gap: 3.5rem; align-items: start; }

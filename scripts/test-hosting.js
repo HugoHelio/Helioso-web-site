@@ -40,6 +40,8 @@ const checks = [
   ['/confidentialite', 200],
   ['/en/terms', 200],
   ['/en/privacy', 200],
+  ['/mentions-legales', 200],
+  ['/en/legal-notice', 200],
   ['/en.html', 301, '/en'],
   ['/en/services.html', 301, '/en/services'],
   ['/index.html', 301, '/'],
@@ -68,6 +70,13 @@ const server = superstatic.server({
     const ok = r.status === status && (!location || loc === location);
     if (!ok) failures += 1;
     console.log(`${ok ? '✅' : '❌'} ${url.padEnd(28)} ${r.status} ${loc.padEnd(17)} ${r.headers.get('cache-control') || '-'}`);
+  }
+  // Aucune page ne part en ligne avec un champ légal « à compléter » (adresse).
+  for (const url of ['/mentions-legales', '/en/legal-notice']) {
+    const html = await (await fetch(`http://127.0.0.1:${PORT}${url}`)).text();
+    const ok = !html.includes('a-completer');
+    if (!ok) failures += 1;
+    console.log(`${ok ? '✅' : '❌'} ${url.padEnd(28)} ${ok ? 'complète' : 'champ « à compléter » : renseigner site.js'}`);
   }
   console.log(failures ? `\n${failures} vérification(s) en échec` : '\nTout est bon.');
   server.close();

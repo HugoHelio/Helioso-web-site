@@ -1,0 +1,42 @@
+---
+title: "Legal notice – Helioso"
+description: "Legal notice of the helioso.com website: publisher, publication director, host."
+permalink: en/legal-notice.html
+nav: ""
+---
+{%- set toComplete = '<strong class="a-completer">[to be completed]</strong>' -%}
+
+  <section class="entete-page">
+    <div class="cadre">
+      <p class="surtitre">Legal information</p>
+      <h1>Legal notice</h1>
+      <p class="chapeau">Information required by article 6 of the French law on confidence in the digital
+         economy (LCEN). Last updated: 22 December 2026. The French version prevails.</p>
+    </div>
+  </section>
+
+  <section class="bloc bloc-legal">
+    <div class="cadre">
+     <div class="texte-legal">
+      <h2>Publisher</h2>
+      <p>The helioso.com website is published by <strong>Hugues Ricour</strong>, sole proprietor
+         (entrepreneur individuel), under the trade name <strong>Helioso</strong>.</p>
+      <ul>
+        <li>Address: {{ site.legalAddress or toComplete | safe }}</li>
+        <li>Email: <a href="mailto:{{ site.email }}">{{ site.email }}</a></li>
+        <li>SIREN: {{ site.siren }}, registered with the French national business register (RNE)</li>
+        <li>VAT: not applicable, VAT exemption for small businesses (article 293 B of the French tax code)</li>
+      </ul>
+
+      <h2>Publication director</h2>
+      <p>Hugues Ricour.</p>
+
+      <h2>Host</h2>
+      <p>Firebase Hosting, a service of Google LLC, 1600 Amphitheatre Parkway, Mountain View, CA 94043,
+         United States. Phone: +1 650 253 0000.</p>
+
+      <h2>Intellectual property and personal data</h2>
+      <p>See the <a href="/en/terms">terms of use</a> and the <a href="/en/privacy">privacy policy</a>.</p>
+     </div>
+    </div>
+  </section>
