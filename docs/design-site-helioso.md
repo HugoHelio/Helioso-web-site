@@ -343,6 +343,7 @@ Menu principal : **Orbit · Services · À propos · Contact** (le Learning Cent
 | 2026-12-22 | **Réserver helioso.fr** et le rediriger en 301 vers `https://www.helioso.com` (Q9) | Protection de la marque et des écoles contre l'usurpation ; helioso.com reste l'adresse principale |
 | 2026-12-22 | **Lot 1 codé** : routage sans réécriture, 404, adresses `/services`, `/learning-center`, `/contact` avec 301, build de production réel, cache par type de fichier, SDK Firebase et Bootstrap JS retirés, `npm run test-hosting` | Corrige T1 à T6 et S6 ; vérifié en local (16 vérifications), pas encore en ligne |
 | 2026-12-22 | **Lot 1 en ligne**, vérifié sur www.helioso.com | Les sous-pages sont enfin indexables ; les anciennes adresses redirigent |
+| 2026-12-22 | **Google Search Console** : propriété de type Domaine pour helioso.com | Une seule propriété pour le site et les futurs sous-domaines (orbit, hlc) |
 | 2026-12-22 | Les pages restent en anglais jusqu'au lot 3 | Le lot 1 ne touche pas au contenu ; la version française arrive avec la refonte Eleventy |
 
 ---
@@ -375,7 +376,8 @@ Menu principal : **Orbit · Services · À propos · Contact** (le Learning Cent
 | L1-7 | En-têtes de sécurité de base | ✅ | — |
 | L1-8 | `npm run test-hosting` : 16 vérifications de `firebase.json` en local | ✅ | Contourne le bug Windows de l'émulateur |
 | L1-9 | Mise en ligne du lot 1 (`firebase login --reauth`, puis `npm run deploy`) | ✅ | 22 déc. ; vérifié en ligne : 4 pages en 200, 8 redirections 301, 404, cache et en-têtes conformes |
-| L1-10 | Soumettre le nouveau sitemap dans Google Search Console et demander l'indexation de `/services`, `/learning-center`, `/contact` | 👤 | Accès à Search Console à confirmer |
+| L1-10 | Google Search Console : propriété **Domaine** `helioso.com` | ✅ | Validée le 22 déc. par enregistrement TXT chez GoDaddy (couvre www, hlc, orbit) |
+| L1-11 | Dans Search Console : envoyer `sitemap.xml`, demander l'indexation de `/services`, `/learning-center`, `/contact` | 👤 | Puis suivre le rapport « Pages » sous 1 à 3 jours |
 | L2-1 | Migration vers Eleventy : gabarits d'en-tête et de pied de page, une page = un fichier, sitemap généré | ⏳ | Remplace webpack |
 | L2-2 | Retirer Bootstrap CSS et Font Awesome : feuille de style courte, icônes SVG locales | ⏳ | T7 |
 | L2-3 | Ménage des images : doublons, fichiers `~`, inutilisées, `<picture>`, `width`/`height` | ⏳ | T8 ; 14 Mo aujourd'hui |
