@@ -68,14 +68,17 @@ nav: ""
       <div>
         <p class="surtitre">Nos jeux</p>
         <div class="nom">{% include "logo-orbit.njk" %} Helioso Orbit</div>
-        <span class="dispo">Début 2027 · premier chapitre gratuit</span>
+        <span class="dispo">Bêta ouverte · jouable gratuitement</span>
         <h2>Le jeu où l'on joue à ce que l'équipe et ses IA ont vraiment livré, bugs compris.</h2>
         <ul class="puces">
           <li>Trois joueurs, trois heures, cinq cycles de production</li>
           <li>Des agents IA dans l'équipe, avec leurs forces et leurs ratés</li>
           <li>Une fiche pour l'animateur, prête pour la séance</li>
         </ul>
-        <a href="/learning-center" class="bouton bouton-orbit">Découvrir Orbit</a>
+        <div class="boutons">
+          <a href="{{ site.orbitUrl }}" class="bouton bouton-orbit" data-goatcounter-click="orbit-jouer-accueil" data-goatcounter-title="Orbit : jouer (accueil)"><span aria-hidden="true">▶</span>&nbsp; Jouer gratuitement</a>
+          <a href="/learning-center" class="bouton bouton-trait">Découvrir Orbit</a>
+        </div>
         <p class="suite">Le premier jeu du Helioso Learning Center ; d'autres suivront.</p>
       </div>
       <figure class="capture">

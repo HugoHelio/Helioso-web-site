@@ -90,6 +90,8 @@ h2 { font-size: 1.8rem; }
 .orbit .dispo { display: inline-block; font-size: .85rem; font-weight: 600; color: var(--orbit-ambre); border: 1px solid rgba(251, 171, 0, .45); border-radius: 99px; padding: .2rem .8rem; margin-bottom: 1.4rem; }
 .orbit .bouton-orbit { background: var(--orbit-ambre); color: #1b1300; }
 .orbit .bouton-orbit:hover { background: #ffc23d; }
+.orbit .bouton-jouer { font-size: 1.2rem; padding: 1rem 1.9rem; box-shadow: 0 0 0 6px rgba(251, 171, 0, .18); }
+.orbit .jouer-note { font-size: .88rem; color: #93aeb2; margin: .8rem 0 1.4rem; }
 .orbit .bouton-trait { border-color: #cfe3e6; color: #fff; }
 .orbit .bouton-trait:hover { background: #fff; color: var(--orbit-nuit); }
 .orbit .surtitre { color: #cfe3e6; }

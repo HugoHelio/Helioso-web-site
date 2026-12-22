@@ -19,6 +19,9 @@ module.exports = {
   legalAddress: '128 rue de France, 77300 Fontainebleau, France',
   // Adresse de contact publique (renvoie vers la boîte professionnelle de l'utilisateur).
   email: 'contact@helioso.com',
+  // Le jeu Helioso Orbit, en bêta ouverte (site Firebase « helioso-orbit » du projet helioso-virtual-center).
+  // /play ouvre la version anglaise.
+  orbitUrl: 'https://orbit.helioso.com',
   linkedin: {
     hugues: 'https://www.linkedin.com/in/publicprofilehricour/',
     helioso: 'https://www.linkedin.com/company/helioso/',

@@ -198,6 +198,8 @@ Même aspect visuel, base saine. Comparaison par captures d'écran avant/après 
 
 **Recommandation : le jeu reste sur `orbit.helioso.com`, le site le présente sur `helioso.com/orbit`.**
 
+**Mis en œuvre le 22 déc. 2026 (bêta publique, GDD 1.19 d'Orbit)** : le jeu est sur le site Firebase `helioso-orbit` du projet `helioso-virtual-center` (celui du Helioso Learning Center), https://helioso-orbit.web.app, bientôt `orbit.helioso.com` ; la page de présentation reste `/learning-center` tant qu'il n'y a qu'un jeu (Q11).
+
 - Le jeu est une application installable qui fonctionne hors ligne (service worker, état en local) : il lui faut son propre domaine, son propre cache et son propre rythme de mise en ligne. Le mélanger au site vitrine compliquerait les deux.
 - Le dépôt Orbit est public et déjà prévu pour `orbit.helioso.com` (plan de sprints, décision du 26 nov.). Hébergement possible : un deuxième site Firebase Hosting dans le même projet, ou GitHub Pages depuis le dépôt Orbit.
 - Le site garde ce qui sert à vendre : la présentation, la vidéo ou la démo courte, les publics, le déroulé d'une séance, les tarifs (quand ils seront validés), l'achat et le devis.
@@ -206,7 +208,7 @@ Même aspect visuel, base saine. Comparaison par captures d'écran avant/après 
 
 - **`/learning-center`** (ou `/jeux`) : le catalogue, une carte par jeu. Au début une seule carte, Orbit : Studio, puis *Média local* et *Industrie* « bientôt ».
 - **`/orbit`** : la page produit. Blocs : promesse (« Pilotez une équipe humains + agents IA, en 3 heures ») ; démo courte intégrée ou en vidéo ; *Essayer le chapitre gratuit* → `orbit.helioso.com` ; pour qui (écoles d'ingénieurs, IUT, puis business schools) ; ce que les étudiants apprennent (les 3 leçons, sans tout dévoiler) ; comment se passe une séance (3 heures, équipes de 3, animateur) ; licence et séminaires → *Acheter* / *Demander un devis*.
-- **SpacePlan et hlc.helioso.com** : SpacePlan est l'ancêtre d'Orbit. Recommandation : ne plus le promouvoir, laisser `hlc.helioso.com` en ligne le temps de prévenir les éventuels utilisateurs, puis le rediriger vers `/learning-center`. *À décider (§9, Q3).*
+- **SpacePlan et hlc.helioso.com** : SpacePlan est l'ancêtre d'Orbit. **Fait le 22 déc. 2026** : aucun compte actif ni crédit payé (accès offerts pendant les playtests, confirmé par l'utilisateur), donc `hlc.helioso.com` redirige en 301 vers `/learning-center`, ses anciennes pages légales vers `/en/terms` et `/en/privacy`. **Le HLC est maintenu** : le projet Firebase `helioso-virtual-center` (comptes, base de données, fonctions) sert à Orbit (licences, multijoueur), et `hlc.helioso.com` pourra redevenir l'espace client. La configuration vit dans le dépôt Orbit (`firebase.json`, cibles `orbit` et `hlc`) ; ne plus déployer l'hébergement depuis les dépôts HLC.
 - Le jeu renvoie vers le site : son écran de fin a un lien « Helioso » (GDD 1.10) ; le faire pointer vers `helioso.com/orbit`.
 
 ### 6.3 Paiement et licences
@@ -396,6 +398,9 @@ Menu principal : **Orbit · Services · À propos · Contact** (le Learning Cent
 | 2026-12-22 | **Structure singapourienne conservée** : l'utilisateur garde une entité Helioso enregistrée à Singapour nommée « Helioso », UEN 53428687M (confirmés par l'utilisateur), qui facturera les clients étrangers ; l'activité en France reste celle de l'EI. Singapour peut donc figurer dans les documents, notamment la version anglaise des pages légales | À intégrer avec les CGV et le parcours devis (L4-2, L4-4) : quelle entité facture quel client |
 | 2026-12-22 | Mentions légales FR et EN : section « Clients hors de France » (facturation possible par Helioso, Singapour, UEN dans `site.singaporeUen`) | Décision de l'utilisateur ; formulation « peuvent être facturées » en attendant les CGV |
 | 2026-12-22 | Search Console : sitemap envoyé par l'utilisateur, 8 pages lues (lecture antérieure aux pages À propos et légales) ; le fichier en ligne en compte 16. Renvoyer le sitemap ou attendre la prochaine lecture de Google | L1-11 |
+| 2026-12-22 | **Orbit en bêta publique** : le jeu en ligne sur le site Firebase `helioso-orbit` (projet `helioso-virtual-center`), bientôt `orbit.helioso.com` ; tout le jeu gratuit pendant la bêta (« Bêta · Continuer gratuitement ») ; bouton « Donner mon avis sur la bêta » → Formspree → contact@helioso.com (GDD 1.19 d'Orbit) | Décision de l'utilisateur : le jeu est montrable, on le met en ligne et on itère |
+| 2026-12-22 | **Le HLC est maintenu** (projet Firebase `helioso-virtual-center`, base des licences et du multijoueur) ; **hlc.helioso.com redirige** vers `/learning-center` (ses anciennes pages légales vers `/en/terms` et `/en/privacy`) | Aucun compte actif ni crédit payé sur SpacePlan ; l'ancien site citait Singapour, SpacePlan et une ancienne adresse e-mail |
+| 2026-12-22 | **Bouton « Jouer à Orbit gratuitement »** (page Nos jeux, ambre, grand) et « Jouer gratuitement » (accueil), FR et EN (`/play` pour l'anglais) ; badge « Bêta ouverte · jouable gratuitement » ; « Demander une démo » et « Licence et devis » en boutons secondaires ; clics comptés dans GoatCounter (`orbit-jouer…`) ; `site.orbitUrl` | Idée de l'utilisateur : aller droit au jeu depuis le site. Maquette validée le 22 déc. |
 
 ---
 
@@ -442,7 +447,14 @@ Menu principal : **Orbit · Services · À propos · Contact** (le Learning Cent
 | L3-4 | Retirer SpacePlan ; page Learning Center qui présente Orbit en détail (catalogue au 2ᵉ jeu) | ✅ codé ; reste à rediriger hlc.helioso.com plus tard | C1, Q3, Q11 |
 | L3-5 | Identité « Helioso » partout, plus « Singapore – Paris » | ✅ codé | C3, Q4 |
 | L3-6 | Page À propos et bloc « Nos projets » (Fontainebleau Live) | ✅ « Nos projets » (accueil, pied de page) ; page À propos `/a-propos` et `/en/about` | §7, Q6 |
-| L3-7 | Page `/orbit` : promesse, démo, chapitre gratuit, devis | ⏳ | Dépend de la mise en ligne d'Orbit (S3) |
+| L3-7 | Page `/orbit` : promesse, démo, chapitre gratuit, devis | 💡 | La page Nos jeux (`/learning-center`) joue ce rôle tant qu'il n'y a qu'un jeu (Q11) |
+| O-1 | Orbit en ligne : site Firebase `helioso-orbit` (projet `helioso-virtual-center`), dossier préparé par `hebergement/preparer.js` du dépôt Orbit | ✅ | 22 déc. : https://helioso-orbit.web.app |
+| O-2 | Domaine **orbit.helioso.com** (domaine personnalisé du site `helioso-orbit`, enregistrement DNS chez GoDaddy) | 👤 | L'utilisateur, guidé par Claude Code ; puis vérification |
+| O-3 | Bouton « Jouer à Orbit gratuitement » (Nos jeux, accueil ; FR et EN) | 🔄 | Codé ; en ligne dès que orbit.helioso.com répond |
+| O-4 | hlc.helioso.com redirigé vers `/learning-center` (anciennes pages légales vers `/en/terms`, `/en/privacy`) | ✅ | 22 déc. ; projet HLC gardé |
+| O-5 | Avis de la bêta (bouton dans le jeu → contact@helioso.com) : vérifier la réception du premier avis | ⏳ | Formspree, même formulaire que le site |
+| O-6 | Fin de la bêta : code de licence, cadenas après le cycle 2, texte du site (« Bêta ouverte » → licence) | 💡 | Avec L4-4 à L4-6 |
+| O-7 | La fiche de l'animateur sur le site (page Nos jeux) | 💡 | Demandé côté Orbit (P3) |
 | L3-8 | Grille à la place du carrousel, `<a>` boutons, séparateurs retirés | ✅ codé | A1, A2, C6 |
 | L3-9 | Vérifier le débordement horizontal sur mobile (texte coupé à droite sur les captures à 390 px, avant comme après le lot 2 ; peut venir de la largeur minimale de Chrome en mode capture) | ✅ nouveau visuel vérifié à 500 px, sans débordement | Constat du lot 2 |
 | L4-1 | Choisir l'adresse publique | ✅ | Q8 : adresse personnelle, seulement sur les pages et documents légaux |
