@@ -80,6 +80,7 @@ h2 { font-size: 1.8rem; }
 
 /* Orbit, aux couleurs du jeu */
 .orbit { background: var(--orbit-nuit); color: #d7e6e8; padding-block: 4.5rem; }
+.orbit-suite { background: #15363f; } /* deuxième bande Orbit à la suite de la première */
 .orbit .deux { display: grid; grid-template-columns: .9fr 1.1fr; gap: 3rem; align-items: center; }
 .orbit h1, .orbit h2, .orbit h3 { color: #fff; }
 .orbit h1, .orbit .deux h2 { font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.2rem); }
