@@ -407,6 +407,7 @@ Menu principal : **Orbit · Services · À propos · Contact** (le Learning Cent
 | 2026-12-22 | **Page « Demander un devis »** (`/devis`, `/en/quote`) : les 4 étapes (demande, devis sous 3 jours ouvrés, commande, facture et accès), formulaire Formspree (établissement, type, offre, nombre d'apprenants, période) ; les liens « Demander un devis », « Organiser un séminaire » et « Organiser une session » y mènent avec l'offre choisie d'avance (`?offre=`) | Choix de l'utilisateur : une page dédiée plutôt que l'objet du formulaire de contact ; le client voit le parcours, et la demande arrive complète |
 | 2026-12-22 | **Devis et factures dans Tiime** (plateforme agréée, dépôt sur Chorus Pro), et non dans Stripe Invoicing ; Stripe reste pour la carte, plus tard ; modèle rédigé dans `docs/vente/devis-et-factures.md` | Tiime est déjà l'outil de facturation électronique de l'utilisateur ; une seule source pour les factures et la comptabilité |
 | 2026-12-25 | **SpacePlan mobile sur Nos jeux** (FR et EN) : encart « En solo, sur téléphone » vers `helioso-spaceplan-mobile.web.app` (`site.spaceplanMobileUrl`) ; l'archive de 2024 reste en bas de page | Demande de l'utilisateur : version simplifiée, gratuite et sans compte ; révise le retrait de SpacePlan (Q3). À trancher : garder ou non le nom SpacePlan (constat C1) |
+| 2026-12-25 | **Orbelle Live sur Nos jeux** (FR et EN) : l'encart « À venir » du média local devient une présentation du jeu en ligne, en bêta, au même visuel qu'Orbit, avec une capture de la carte d'Orbelle ; lien vers `/orbelle` en français, vers le jeu en anglais sur la page anglaise | Demande de l'utilisateur : le scénario est fait et en ligne |
 
 ---
 
@@ -460,6 +461,7 @@ Menu principal : **Orbit · Services · À propos · Contact** (le Learning Cent
 | O-4 | Racine de hlc.helioso.com redirigée vers `/learning-center` | ✅ | 22 déc. ; projet HLC gardé |
 | O-8 | **SpacePlan en archive** sur `hlc.helioso.com/spaceplan` (dépôt Orbit : `hebergement/preparer-hlc.js`, cible `hlc` ; version du 16 févr. 2026) ; encart « Archives » sur Nos jeux et ligne dans À propos (FR, EN) | ✅ | Archive et encart en ligne le 22 déc. |
 | O-10 | **SpacePlan mobile** : site Firebase `helioso-spaceplan-mobile`, encart sur Nos jeux (FR, EN) | ✅ | 25 déc. ; premier chapitre, la suite est en cours ; mettre à jour le texte de l'encart avec les chapitres |
+| O-11 | **Orbelle Live** (Orbit, version média local) : présentation sur Nos jeux (FR, EN), à la place de l'encart « À venir » | ✅ | 25 déc. ; le jeu est en bêta sur orbit.helioso.com/orbelle |
 | O-9 | Préparer l'avenir des données : une politique de confidentialité pour les jeux du HLC (comptes, progression, scores : SpacePlan, puis Orbit), et le nettoyage des anciennes pages de SpacePlan (tarifs, Singapour, gmail) ; retirer l'offre cosmétique pour les universités | 💡 | Avec L4-2 |
 | O-5 | Avis de la bêta (bouton dans le jeu → contact@helioso.com) : vérifier la réception du premier avis | ⏳ | Formspree, même formulaire que le site |
 | O-6 | Fin de la bêta : code de licence, cadenas après le cycle 2, texte du site (« Bêta ouverte » → licence) | 💡 | Avec L4-4 à L4-6 |

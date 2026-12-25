@@ -116,9 +116,6 @@ h2 { font-size: 1.8rem; }
 .etapes li::before { content: counter(etape); display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--orbit-nuit); color: #fff; font-weight: 700; margin-bottom: .8rem; }
 .etapes strong { display: block; color: var(--anthracite); margin-bottom: .3rem; }
 .acheter { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; margin-top: 2rem; }
-.a-venir { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.4rem; margin-top: 2rem; }
-.a-venir .carte { background: transparent; border-style: dashed; }
-.etiquette { align-self: flex-start; font-size: .78rem; font-weight: 700; color: var(--gris); border: 1px solid var(--ligne); border-radius: 99px; padding: .1rem .7rem; margin-bottom: .8rem; background: #fff; }
 
 /* Services */
 .citation { margin: 0; padding: 2.5rem 0; text-align: center; }
@@ -201,7 +198,7 @@ h2 { font-size: 1.8rem; }
   .accroche { padding-block: 2.5rem 3rem; }
   .accroche .photo { order: -1; }
   .accroche .photo img { aspect-ratio: 16 / 10; object-position: 50% 40%; }
-  .grille-3, .realisations, .acheter, .a-venir { grid-template-columns: 1fr; }
+  .grille-3, .realisations, .acheter { grid-template-columns: 1fr; }
   .bloc { padding-block: 3.2rem; }
   .entete-page { padding-block: 2.5rem 2rem; }
   .menu { gap: 1rem; }
