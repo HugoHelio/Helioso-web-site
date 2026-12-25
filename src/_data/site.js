@@ -22,6 +22,8 @@ module.exports = {
   // Le jeu Helioso Orbit, en bêta ouverte (site Firebase « helioso-orbit » du projet helioso-virtual-center).
   // /play ouvre la version anglaise.
   orbitUrl: 'https://orbit.helioso.com',
+  // SpacePlan mobile (site Firebase « helioso-spaceplan-mobile » du projet helioso-virtual-center).
+  spaceplanMobileUrl: 'https://helioso-spaceplan-mobile.web.app',
   linkedin: {
     hugues: 'https://www.linkedin.com/in/publicprofilehricour/',
     helioso: 'https://www.linkedin.com/company/helioso/',
