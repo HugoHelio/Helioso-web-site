@@ -147,6 +147,7 @@ h2 { font-size: 1.8rem; }
 .projet .pastille { flex: none; width: 64px; height: 64px; }
 .projet h3 { font-size: 1.2rem; margin-bottom: .2rem; }
 .projet p { margin: 0; }
+.projet .dispo { display: inline-block; font-size: .8rem; font-weight: 600; color: var(--orange-fort); border: 1px solid currentColor; border-radius: 99px; padding: .1rem .7rem; margin-bottom: .5rem; }
 .projet .lien-fleche { margin-left: auto; white-space: nowrap; }
 /* Page À propos */
 .portrait { display: grid; grid-template-columns: 200px 1fr; gap: 3rem; align-items: start; max-width: 900px; }
