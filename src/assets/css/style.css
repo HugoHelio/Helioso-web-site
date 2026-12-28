@@ -96,6 +96,8 @@ h2 { font-size: 1.8rem; }
 .orbit .bouton-trait { border-color: #cfe3e6; color: #fff; }
 .orbit .bouton-trait:hover { background: #fff; color: var(--orbit-nuit); }
 .orbit .surtitre { color: #cfe3e6; }
+.orbit .surtitre a, .orbit .suite a { color: inherit; }
+.orbit .nom img { border-radius: 12px; }
 .orbit .surtitre::before { background: var(--orbit-sarcelle); }
 .orbit .suite { font-size: .9rem; color: #93aeb2; margin: 1.2rem 0 0; }
 .orbit .capture { margin: 0; }

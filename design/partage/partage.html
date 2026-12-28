@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!-- Modèle des images de partage (Open Graph : LinkedIn, Facebook, messageries), 1200 × 630.
      Pas une page du site : on l'ouvre avec Chrome sans interface pour produire les JPEG de src/assets/img/partage/.
-     Variantes : ?v=helioso-fr, helioso-en, orbit-fr, orbit-en. Commande : voir docs/design-site-helioso.md (L3-3). -->
+     Variantes : ?v=helioso-fr, helioso-en, orbit-fr, orbit-en, spaceplan-fr, spaceplan-en, orbelle-fr, orbelle-en. Commande : voir docs/design-site-helioso.md (L3-3). -->
 <html lang="fr">
 <head>
 <meta charset="utf-8">
@@ -53,6 +53,8 @@
   const img = '../../src/assets/img/';
   const logoHelioso = `<img src="${img}brand/LogoNew_Helioso_v1.png" alt="">HELIOSO`;
   const logoOrbit = `<svg viewBox="-6 0 76 64"><circle cx="32" cy="32" r="12" class="halo"/><g transform="rotate(-20 32 32)"><path d="M-1.0,32.0A33,15 0 0 1 65.0,32.0" class="tr"/><circle cx="15.5" cy="19.0" r="2.8" class="pl"/><circle cx="65.0" cy="32.0" r="2.8" class="pl"/><circle cx="48.5" cy="19.0" r="2.8" class="pl"/><circle cx="32" cy="32" r="8.5" class="sun"/><path d="M65.0,32.0A33,15 0 0 1 -1.0,32.0" class="tr"/><circle cx="48.5" cy="45.0" r="4.6" class="on"/><circle cx="15.5" cy="45.0" r="3.8" class="pl"/><circle cx="-1.0" cy="32.0" r="3.8" class="pl"/></g></svg>Helioso Orbit`;
+  const logoOrbelle = logoOrbit.replace('Helioso Orbit', 'Orbelle Live');
+  const logoSpaceplan = `<img src="${img}presentation/spaceplan-mobile.avif" alt="" style="border-radius:14px">SpacePlan mobile`;
   const variantes = {
     'helioso-fr': { marque: logoHelioso, surtitre: 'Business games · Formation · Conseil',
       titre: 'Faire grandir les équipes, <em>par le jeu</em> et le numérique.', url: 'helioso.com',
@@ -66,6 +68,18 @@
     'orbit-en': { orbit: true, marque: logoOrbit, surtitre: 'Helioso\u2019s business game',
       titre: 'Lead a team of humans and <em>AI agents</em>, in three hours.', url: 'helioso.com/en/learning-center',
       capture: 'presentation/orbit-accueil-en.avif' },
+    'spaceplan-fr': { orbit: true, marque: logoSpaceplan, surtitre: 'Gratuit, sur téléphone',
+      titre: 'Apprendre la <em>gestion de projet</em> en 28 niveaux courts.', url: 'helioso.com/spaceplan-mobile',
+      capture: 'presentation/spaceplan-mobile-ecrans.avif' },
+    'spaceplan-en': { orbit: true, marque: logoSpaceplan, surtitre: 'Free, on your phone',
+      titre: 'Learn <em>project management</em> in 28 short levels.', url: 'helioso.com/en/spaceplan-mobile',
+      capture: 'presentation/spaceplan-mobile-ecrans-en.avif' },
+    'orbelle-fr': { orbit: true, marque: logoOrbelle, surtitre: 'Le jeu sérieux du projet numérique',
+      titre: 'Créer l\u2019agenda d\u2019une ville, avec des <em>agents IA</em>.', url: 'helioso.com/orbelle-live',
+      capture: 'presentation/orbelle-carte.avif' },
+    'orbelle-en': { orbit: true, marque: logoOrbelle, surtitre: 'A serious game about digital projects',
+      titre: 'Build a town\u2019s events guide, with <em>AI agents</em>.', url: 'helioso.com/en/orbelle-live',
+      capture: 'presentation/orbelle-carte-en.avif' },
   };
   const v = variantes[new URLSearchParams(location.search).get('v')] || variantes['helioso-fr'];
   if (v.orbit) document.body.classList.add('orbit');

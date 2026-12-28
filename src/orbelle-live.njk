@@ -1,0 +1,75 @@
+---
+title: "Orbelle Live, le jeu sérieux du projet numérique – Helioso"
+description: "Un jeu sérieux pour vivre un projet numérique : en équipe, créez l'agenda en ligne d'une ville avec des agents IA, puis aidez ses habitants avec votre propre site. Gratuit en bêta."
+permalink: orbelle-live.html
+nav: "jeux"
+jeuSchema: "orbelle"
+ogImage: "/assets/img/partage/orbelle-fr.jpg"
+ogImageAlt: "Orbelle Live : créer l'agenda en ligne d'une ville, avec des agents IA"
+---
+
+  <!-- 1. Le jeu -->
+  <section class="orbit">
+    <div class="cadre deux">
+      <div>
+        <p class="surtitre"><a href="/learning-center">Nos jeux</a></p>
+        <div class="nom">{% include "logo-orbit.njk" %} Orbelle Live</div>
+        <span class="dispo">Bêta ouverte · jouable gratuitement</span>
+        <h1>Le jeu sérieux où l'on mène un projet numérique pour une ville.</h1>
+        <p>La mairie d'Orbelle, une petite ville inventée, vous commande l'agenda en ligne de ses sorties. Vous avez cinq cycles, une petite équipe et des agents IA pour le construire avant la Nuit des Entrepreneurs.</p>
+        <ul class="puces">
+          <li>Un site web à construire version après version</li>
+          <li>Des habitants à aider, avec le site que vous avez livré</li>
+          <li>Les règles d'Orbit, sans aucune culture du jeu vidéo</li>
+        </ul>
+        <a href="{{ site.orbitUrl }}/orbelle" class="bouton bouton-orbit bouton-jouer" data-goatcounter-click="orbelle-jouer-page" data-goatcounter-title="Orbelle Live : jouer (page du jeu)"><span aria-hidden="true">▶</span>&nbsp; Jouer à Orbelle Live</a>
+        <p class="jouer-note">Gratuit pendant la bêta · sur ordinateur, dans le navigateur · en français et en anglais</p>
+      </div>
+      <figure class="capture">
+        <a href="/assets/img/presentation/orbelle-carte.avif" class="agrandir"><img src="/assets/img/presentation/orbelle-carte.avif" width="1600" height="1000"
+             alt="Le site Orbelle Live dans le jeu : la liste des événements à gauche, la carte de la ville à droite"></a>
+        <figcaption>Le site que l'équipe construit, avec la carte d'Orbelle</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="bloc orbit-clair">
+    <div class="cadre">
+      <p class="surtitre">Cycle après cycle</p>
+      <h2>De la page d'accueil à la grande soirée</h2>
+      <ol class="etapes">
+        <li><strong>Le premier site</strong>L'accueil, la liste des sorties, la fiche d'un événement, sans oublier les mentions légales.</li>
+        <li><strong>Les premiers visiteurs</strong>Les habitants écrivent : que faire ce week-end, et à quel prix ? Il faut écouter, trier et réparer.</li>
+        <li><strong>L'IA accélère</strong>Un robot remplit l'agenda. Plus de sources, mais aussi plus de doublons à repérer.</li>
+        <li><strong>Le conseil, puis la soirée</strong>Une démonstration devant les élus, puis toute la ville ouvre le site le même soir.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="bloc ">
+    <div class="cadre">
+      <p class="surtitre">Ce que les joueurs apprennent</p>
+      <h2>Un site se remplit vite ; la confiance, elle, se vérifie</h2>
+      <div class="grille-3">
+        <article class="carte">
+          <svg class="icone" aria-hidden="true"><use href="#fa-bullseye"/></svg>
+          <h3>Choisir l'indispensable</h3>
+          <p>Sortir une première version utile, au lieu de tout promettre à la mairie.</p>
+        </article>
+        <article class="carte">
+          <svg class="icone" aria-hidden="true"><use href="#fa-shuffle"/></svg>
+          <h3>Vérifier l'information</h3>
+          <p>Un horaire faux envoie un habitant au mauvais endroit. L'équipe décide quoi contrôler, et quand.</p>
+        </article>
+        <article class="carte">
+          <svg class="icone" aria-hidden="true"><use href="#fa-users"/></svg>
+          <h3>Partir des usagers</h3>
+          <p>À chaque version, vous cherchez une sortie pour un habitant avec votre site. Ses défauts se voient tout de suite.</p>
+        </article>
+      </div>
+      <p style="margin-top:2rem"><strong>Pour qui :</strong> les formations en gestion, commerce, communication et métiers du web (BUT GEA, TC, MMI, Info-Com), et les équipes qui lancent un site ou un service en ligne.</p>
+      <p style="margin-top:2rem"><a href="/devis?offre=licence" class="lien-fleche">Demander un devis pour votre établissement</a></p>
+    </div>
+  </section>
+
+  {% set jeu = "orbelle" %}{% include "autres-jeux.njk" %}

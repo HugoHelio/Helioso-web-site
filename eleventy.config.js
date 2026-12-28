@@ -12,6 +12,7 @@ module.exports = function (eleventyConfig) {
   // Copiés tels quels dans dist/
   eleventyConfig.addPassthroughCopy({ 'src/assets': 'assets' });
   eleventyConfig.addPassthroughCopy({ 'src/robots.txt': 'robots.txt' });
+  eleventyConfig.addPassthroughCopy({ 'src/favicon.ico': 'favicon.ico' });
   eleventyConfig.ignores.add('src/assets/**');
 
   // URL d'un fichier statique avec une empreinte de son contenu : /assets/css/style.css?v=3f2a9c1b.

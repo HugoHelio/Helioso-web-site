@@ -1,0 +1,19 @@
+{#- Bas des pages de jeu : les autres jeux (src/_data/jeux.js), en français ou en anglais. La page donne sa clé dans « jeu ». -#}
+{%- set l = lang or site.lang -%}
+<section class="bloc bloc-doux">
+    <div class="cadre">
+      <p class="surtitre">{{ "Nos autres jeux" if l == "fr" else "Our other games" }}</p>
+      <h2>{{ "Continuer avec un autre projet" if l == "fr" else "Carry on with another project" }}</h2>
+      {%- for cle, j in jeux %}{% if cle != jeu %}
+      <div class="projet">
+        {% if j.pastille %}<img class="pastille" src="{{ j.pastille }}" width="64" height="64" alt="" loading="lazy">
+        {%- else %}<span class="pastille pastille-orbit" aria-hidden="true">{% include "logo-orbit.njk" %}</span>{% endif %}
+        <div>
+          <h3>{{ j.nom }}</h3>
+          <p>{{ j[l] }}</p>
+        </div>
+        <a href="{{ i18n[l].prefix }}{{ j.page }}" class="lien-fleche">{{ "Découvrir le jeu" if l == "fr" else "Discover the game" }}</a>
+      </div>
+      {%- endif %}{% endfor %}
+    </div>
+  </section>

@@ -305,6 +305,8 @@ Comment :
 ```
 /                     Accueil (FR)
 /orbit                Helioso Orbit : présentation, essai gratuit, devis, achat
+/spaceplan-mobile     SpacePlan mobile : le jeu en solo
+/orbelle-live         Orbelle Live : le jeu sérieux du projet numérique
 /learning-center      Catalogue des jeux (HLC)
 /services             Formation IA, séminaires, conseil et mentoring
 /a-propos             Hugues Ricour, Helioso, nos projets (Fontainebleau Live)
@@ -412,6 +414,8 @@ Menu principal : **Orbit · Services · À propos · Contact** (le Learning Cent
 | 2026-12-25 | **Les jeux en ligne dans les pages légales** (FR et EN) : section « Nos jeux en ligne » dans Confidentialité (partie gardée sur l'appareil, avis de la bêta par Formspree, site fictif d'Orbelle Live) ; orbit.helioso.com et SpacePlan mobile cités dans les mentions légales et les conditions ; seule l'archive SpacePlan (2024) garde ses propres conditions | Demande de l'utilisateur, avant d'inviter des joueurs. Texte vérifié dans le code des jeux : **le revoir si un jeu ajoute un compte, une mesure d'audience ou un envoi de données** |
 | 2026-12-26 | **SpacePlan mobile complet** (FR et EN) : l'encart de Nos jeux annonce la version bêta gratuite avec tous les chapitres (4 chapitres, 28 niveaux) et porte l'étiquette « Bêta ouverte », comme Orbit et Orbelle Live ; « D'autres chapitres arrivent » est retiré | Demande de l'utilisateur : tous les chapitres sont en ligne. Le jeu reste en français seulement, la page anglaise le dit |
 | 2026-12-28 | **Présentation du fondateur sans « ancien » ni « former »** (accueil, À propos, descriptions, données structurées ; FR et EN) : « producteur de jeux vidéo (Ubisoft, Electronic Arts) » | Formulation plus simple ; Ubisoft et le lien LinkedIn restent (choix de l'utilisateur) |
+| 2026-12-28 | **Une page par jeu**, en français et en anglais : `/spaceplan-mobile`, `/orbit` (Orbit Star Squadron), `/orbelle-live`, avec données structurées `VideoGame`, image de partage et liens entre les jeux. Nos jeux (`/learning-center`) garde l'offre et devient le catalogue : nouveau titre avec « gestion de projet » ; le déroulé d'une séance passe sur `/orbit` ; SpacePlan mobile annoncé en français et en anglais | Demande de l'utilisateur, plan de promotion validé le 28 déc. : une page par recherche visée dans Google. Q11 prévoyait `/orbit` dès le 2ᵉ jeu |
+| 2026-12-28 | **Adresses en 404** : redirections ajoutées pour `/contact-copy` (ancien lien du site), `/HLC.html` et `/HLCpage.html` ; `favicon.ico` à la racine ; logo Lingokids renommé `logo-lingokids.avif` | E-mail de Search Console du 27 déc. (« Introuvable (404) »), sans la liste des adresses : à compléter avec l'export de l'utilisateur. Le nom du logo différait par ses majuscules entre git et le PC : image cassée si le site était construit ailleurs |
 
 ---
 
@@ -458,7 +462,9 @@ Menu principal : **Orbit · Services · À propos · Contact** (le Learning Cent
 | L3-4 | Retirer SpacePlan ; page Learning Center qui présente Orbit en détail (catalogue au 2ᵉ jeu) | ✅ en ligne ; hlc.helioso.com redirigé (O-4), SpacePlan en archive (O-8) | C1, Q3, Q11 |
 | L3-5 | Identité « Helioso » partout, plus « Singapore – Paris » | ✅ en ligne | C3, Q4 |
 | L3-6 | Page À propos et bloc « Nos projets » (Fontainebleau Live) | ✅ « Nos projets » (accueil, pied de page) ; page À propos `/a-propos` et `/en/about` | §7, Q6 |
-| L3-7 | Page `/orbit` : promesse, démo, chapitre gratuit, devis | 💡 | La page Nos jeux (`/learning-center`) joue ce rôle tant qu'il n'y a qu'un jeu (Q11) |
+| L3-7 | Une page par jeu : `/orbit`, `/spaceplan-mobile`, `/orbelle-live` (FR, EN) | ✅ | 28 déc. ; pages reprises du plan de promotion, avec données structurées |
+| L3-10 | Search Console : traiter la liste des pages en 404, puis demander l'indexation des six pages de jeu | 🔄 | Trois anciennes adresses déjà redirigées (28 déc.) ; 👤 export de la liste |
+| L3-11 | Guide pour enseignants : animer un cours de gestion de projet par le jeu | 💡 | Quatrième page du plan de promotion |
 | O-1 | Orbit en ligne : site Firebase `helioso-orbit` (projet `helioso-virtual-center`), dossier préparé par `hebergement/preparer.js` du dépôt Orbit | ✅ | 22 déc. : https://helioso-orbit.web.app |
 | O-2 | Domaine **orbit.helioso.com** (domaine personnalisé du site `helioso-orbit`, enregistrement DNS chez GoDaddy) | ✅ | CNAME `orbit` → `helioso-orbit.web.app`, https actif, vérifié le 22 déc. |
 | O-3 | Bouton « Jouer à Orbit gratuitement » (Nos jeux, accueil ; FR et EN) | ✅ | En ligne le 22 déc. (FR vers orbit.helioso.com, EN vers /play) |

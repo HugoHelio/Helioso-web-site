@@ -1,5 +1,5 @@
 {#- Données structurées (schema.org, JSON-LD) pour Google : Helioso (Organization) et son site (WebSite) sur l'accueil,
-    Hugues Ricour (Person) sur la page À propos. Seulement des faits déjà présents sur le site. -#}
+    Hugues Ricour (Person) sur la page À propos, chaque jeu (VideoGame) sur sa page (« jeuSchema »). Seulement des faits déjà présents sur le site. -#}
 {%- set fr = (lang or site.lang) == 'fr' -%}
 {%- set orgId = site.url + '/#organization' -%}
 {%- set personId = site.url + '/#hugues-ricour' -%}
@@ -44,6 +44,38 @@
     "worksFor": { "@type": "Organization", "@id": {{ orgId | dump | safe }}, "name": "Helioso" },
     "knowsAbout": {{ (["Business games", "Gestion de projet", "Gestion de produit", "Game design", "Gamification", "Intelligence artificielle"] if fr else ["Business games", "Project management", "Product management", "Game design", "Gamification", "Artificial intelligence"]) | dump | safe }},
     "sameAs": [ {{ site.linkedin.hugues | dump | safe }} ]
+  }
+  </script>
+{%- elif jeuSchema %}
+{%- set j = jeux[jeuSchema] %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "VideoGame",
+        "name": {{ j.nom | dump | safe }},
+        "description": {{ description | dump | safe }},
+        "url": {{ (site.url + here) | dump | safe }},
+        "image": {{ (site.url + j.image + ('-fr' if fr else '-en') + '.jpg') | dump | safe }},
+        "genre": {{ ("Jeu sérieux" if fr else "Serious game") | dump | safe }},
+        "about": {{ ("Gestion de projet" if fr else "Project management") | dump | safe }},
+        "applicationCategory": "GameApplication",
+        "operatingSystem": "Web",
+        "gamePlatform": {{ j.support | dump | safe }},
+        "numberOfPlayers": { "@type": "QuantitativeValue", "value": {{ j.joueurs }} },
+        "inLanguage": ["fr", "en"],
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+        "publisher": { "@type": "Organization", "@id": {{ orgId | dump | safe }}, "name": "Helioso" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": {{ i18n[lang or site.lang].nav.jeux | dump | safe }}, "item": {{ (site.url + i18n[lang or site.lang].prefix + '/learning-center') | dump | safe }} },
+          { "@type": "ListItem", "position": 2, "name": {{ j.nom | dump | safe }} }
+        ]
+      }
+    ]
   }
   </script>
 {%- endif %}

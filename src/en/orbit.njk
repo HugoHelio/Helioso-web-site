@@ -1,0 +1,78 @@
+---
+title: "Orbit Star Squadron, a project management business game with AI"
+description: "A project management business game: in teams of three, run a video game studio with AI agents. A three-hour session for schools, universities and companies."
+permalink: en/orbit.html
+nav: "jeux"
+jeuSchema: "orbit"
+ogImage: "/assets/img/partage/orbit-en.jpg"
+ogImageAlt: "Helioso Orbit: lead a team of humans and AI agents, in three hours"
+---
+
+  <!-- 1. Le jeu -->
+  <section class="orbit">
+    <div class="cadre deux">
+      <div>
+        <p class="surtitre"><a href="/en/learning-center">Our games</a></p>
+        <div class="nom">{% include "logo-orbit.njk" %} Orbit Star Squadron</div>
+        <span class="dispo">Open beta · free to play</span>
+        <h1>A project management business game, with AI agents on the team.</h1>
+        <p>You run Orbital Studio, a small studio making Star Squadron, a space shooter. In five cycles, you must deliver the beta to the Nebulous Festival. With each version, the team plays the game it really shipped, bugs included.</p>
+        <ul class="puces">
+          <li>Three players per team: project manager, designer, programmer</li>
+          <li>PIX, the agent that codes, and SCAN, the agent that tests</li>
+          <li>A three-hour session, with a sheet for the facilitator</li>
+        </ul>
+        <a href="{{ site.orbitUrl }}/play" class="bouton bouton-orbit bouton-jouer" data-goatcounter-click="orbit-jouer-page-en" data-goatcounter-title="Orbit : jouer (page du jeu, EN)"><span aria-hidden="true">▶</span>&nbsp; Play Star Squadron</a>
+        <p class="jouer-note">Free during the beta · on a computer, in the browser · in English and French</p>
+        <div class="boutons">
+          <a href="/en/quote?offre=licence" class="bouton bouton-trait">Licence and quote</a>
+          <a href="/en/contact" class="bouton bouton-trait">Request a demo</a>
+        </div>
+      </div>
+      <figure class="capture">
+        <a href="/assets/img/presentation/orbit-plateau-en.avif" class="agrandir"><img src="/assets/img/presentation/orbit-plateau-en.avif" width="1600" height="1000"
+             alt="The Orbit Star Squadron board: the six steps of a cycle, the three team members, the PIX and SCAN agents, the rating and the score"></a>
+        <figcaption>The game board during a game</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="bloc orbit-clair">
+    <div class="cadre">
+      <p class="surtitre">A production cycle</p>
+      <h2>The same rhythm as a real product team</h2>
+      <div class="grille-3">
+        <article class="carte">
+          <svg class="icone" aria-hidden="true"><use href="#fa-diagram-project"/></svg>
+          <h3>Brief and planning</h3>
+          <p>Listen to the publisher, sort the feedback, choose the features, then decide who makes them: the team or AI.</p>
+        </article>
+        <article class="carte">
+          <svg class="icone" aria-hidden="true"><use href="#fa-shuffle"/></svg>
+          <h3>Build and test</h3>
+          <p>Write the agent's instructions, code the rest, then check. Checking everything takes time, and there is never enough.</p>
+        </article>
+        <article class="carte">
+          <svg class="icone" aria-hidden="true"><use href="#fa-bullseye"/></svg>
+          <h3>Release and review</h3>
+          <p>Ship, fix or wait. Players react, the rating moves, and the team looks at where it got stuck.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloc">
+    <div class="cadre">
+      <p class="surtitre">A session</p>
+      <h2>Three hours, from the first game to the debrief</h2>
+      <ol class="etapes">
+        <li><strong>Learn by playing</strong>No rules to read: a short intro, then a guided first cycle.</li>
+        <li><strong>Five production cycles</strong>Brief, planning, build, test, release, review: about twenty minutes each.</li>
+        <li><strong>A mini debrief each cycle</strong>Where the team got stuck, and what AI changed.</li>
+        <li><strong>The festival, then the debrief</strong>The games are judged; the facilitator draws the lessons with their sheet.</li>
+      </ol>
+      <p style="margin-top:2rem"><strong>Who it's for:</strong> engineering schools, universities, business schools, and companies training their project managers. No programming skills needed.</p>
+    </div>
+  </section>
+
+  {% set jeu = "orbit" %}{% include "autres-jeux.njk" %}

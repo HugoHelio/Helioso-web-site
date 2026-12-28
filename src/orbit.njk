@@ -1,0 +1,78 @@
+---
+title: "Orbit Star Squadron, business game de gestion de projet avec l'IA"
+description: "Un business game de gestion de projet : à trois, dirigez un studio de jeu vidéo avec des agents IA. Une séance de trois heures pour les écoles, les IUT et les entreprises."
+permalink: orbit.html
+nav: "jeux"
+jeuSchema: "orbit"
+ogImage: "/assets/img/partage/orbit-fr.jpg"
+ogImageAlt: "Helioso Orbit : piloter une équipe d'humains et d'agents IA, en trois heures"
+---
+
+  <!-- 1. Le jeu -->
+  <section class="orbit">
+    <div class="cadre deux">
+      <div>
+        <p class="surtitre"><a href="/learning-center">Nos jeux</a></p>
+        <div class="nom">{% include "logo-orbit.njk" %} Orbit Star Squadron</div>
+        <span class="dispo">Bêta ouverte · jouable gratuitement</span>
+        <h1>Un business game de gestion de projet, avec des agents IA dans l'équipe.</h1>
+        <p>Vous dirigez Orbital Studio, un petit studio qui crée Star Squadron, un jeu de tir spatial. En cinq cycles, il faut livrer la bêta au Nebulous Festival. À chaque version, l'équipe joue au jeu qu'elle a vraiment livré, bugs compris.</p>
+        <ul class="puces">
+          <li>Trois joueurs par équipe : chef de projet, designer, programmeur</li>
+          <li>PIX, l'agent qui code, et SCAN, l'agent qui teste</li>
+          <li>Une séance de trois heures, avec une fiche pour l'animateur</li>
+        </ul>
+        <a href="{{ site.orbitUrl }}/star-squadron" class="bouton bouton-orbit bouton-jouer" data-goatcounter-click="orbit-jouer-page" data-goatcounter-title="Orbit : jouer (page du jeu)"><span aria-hidden="true">▶</span>&nbsp; Jouer à Star Squadron</a>
+        <p class="jouer-note">Gratuit pendant la bêta · sur ordinateur, dans le navigateur · en français et en anglais</p>
+        <div class="boutons">
+          <a href="/devis?offre=licence" class="bouton bouton-trait">Licence et devis</a>
+          <a href="/contact" class="bouton bouton-trait">Demander une démo</a>
+        </div>
+      </div>
+      <figure class="capture">
+        <a href="/assets/img/presentation/orbit-plateau.avif" class="agrandir"><img src="/assets/img/presentation/orbit-plateau.avif" width="1600" height="1000"
+             alt="Le plateau d'Orbit Star Squadron : les six étapes d'un cycle, les trois membres de l'équipe, les agents PIX et SCAN, la note et le score"></a>
+        <figcaption>Le plateau du jeu, au début du deuxième cycle</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="bloc orbit-clair">
+    <div class="cadre">
+      <p class="surtitre">Un cycle de production</p>
+      <h2>Le même rythme qu'une vraie équipe produit</h2>
+      <div class="grille-3">
+        <article class="carte">
+          <svg class="icone" aria-hidden="true"><use href="#fa-diagram-project"/></svg>
+          <h3>Brief et planning</h3>
+          <p>Écouter l'éditrice, trier les retours, choisir les fonctionnalités, puis décider qui les fait : l'équipe ou l'IA.</p>
+        </article>
+        <article class="carte">
+          <svg class="icone" aria-hidden="true"><use href="#fa-shuffle"/></svg>
+          <h3>Build et test</h3>
+          <p>Écrire les consignes de l'agent, coder le reste, puis vérifier. Tout vérifier prend du temps, et il en manque.</p>
+        </article>
+        <article class="carte">
+          <svg class="icone" aria-hidden="true"><use href="#fa-bullseye"/></svg>
+          <h3>Release et review</h3>
+          <p>Publier, corriger ou attendre. Les joueurs réagissent, la note bouge, et l'équipe regarde où elle a bloqué.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloc">
+    <div class="cadre">
+      <p class="surtitre">Une séance</p>
+      <h2>Trois heures, de la première partie au débrief</h2>
+      <ol class="etapes">
+        <li><strong>Le jeu s'apprend en jouant</strong>Pas de règles à lire : une courte intro, puis un premier cycle guidé.</li>
+        <li><strong>Cinq cycles de production</strong>Brief, planning, build, test, release, review : une vingtaine de minutes chacun.</li>
+        <li><strong>Un mini débrief par cycle</strong>Où l'équipe a bloqué, et ce que l'IA a changé.</li>
+        <li><strong>Le festival, puis le débrief</strong>Les jeux sont jugés ; l'animateur tire les leçons avec sa fiche.</li>
+      </ol>
+      <p style="margin-top:2rem"><strong>Pour qui :</strong> écoles d'ingénieurs, IUT, business schools, et entreprises qui forment leurs chefs de projet. Il n'est pas nécessaire de savoir programmer.</p>
+    </div>
+  </section>
+
+  {% set jeu = "orbit" %}{% include "autres-jeux.njk" %}

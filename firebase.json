@@ -55,6 +55,21 @@
         "source": "/HLCpage",
         "destination": "/learning-center",
         "type": 301
+      },
+      {
+        "source": "/HLC.html",
+        "destination": "/learning-center",
+        "type": 301
+      },
+      {
+        "source": "/HLCpage.html",
+        "destination": "/learning-center",
+        "type": 301
+      },
+      {
+        "source": "/contact-copy",
+        "destination": "/contact",
+        "type": 301
       }
     ],
     "headers": [
