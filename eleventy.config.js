@@ -36,7 +36,7 @@ module.exports = function (eleventyConfig) {
   // Les deux arborescences sont symétriques : /services <-> /en/services, / <-> /en.
   // Ces filtres prennent une adresse publique (après cleanUrl) et donnent celle de l'autre langue.
   // Pages dont l'adresse change d'une langue à l'autre (les autres gardent le même nom, préfixé par /en).
-  const enNames = { '/a-propos': '/en/about', '/conditions-utilisation': '/en/terms', '/confidentialite': '/en/privacy', '/mentions-legales': '/en/legal-notice', '/cgv': '/en/terms-of-sale', '/devis': '/en/quote' };
+  const enNames = { '/a-propos': '/en/about', '/conditions-utilisation': '/en/terms', '/confidentialite': '/en/privacy', '/mentions-legales': '/en/legal-notice', '/cgv': '/en/terms-of-sale', '/devis': '/en/quote', '/guide-enseignants': '/en/teacher-guide' };
   const frNames = Object.fromEntries(Object.entries(enNames).map(([fr, en]) => [en, fr]));
   const toEn = (url) => (url === '/' ? '/en' : url.startsWith('/en/') || url === '/en' ? url : enNames[url] || `/en${url}`);
   const toFr = (url) => (url === '/en' ? '/' : frNames[url] || (url.startsWith('/en/') ? url.slice(3) : url));
